@@ -1,0 +1,35 @@
+/* People-led editorial stories for Creative. */
+.site-inner #main .cr-page .cr-hero-copy h1{font-size:clamp(38px,4.3vw,68px);line-height:1.07}
+.cr-scene-script>p:lang(si){font-family:'Noto Sans Sinhala',sans-serif;font-size:16px;line-height:1.8}
+.cr-opportunity-note{font-size:12px;line-height:1.7;color:#171717;border-top:1px solid #dfe5eb;padding-top:22px;margin-top:12px!important;max-width:780px}
+.cr-human-stories .cr-use-copy{display:flex;flex-direction:column;align-items:flex-start}
+.cr-human-stories .cr-use-grid article{display:flex;flex-direction:column}.cr-human-stories .cr-use-art{flex-shrink:0}
+.cr-human-stories .cr-use-copy{flex:1}.cr-human-stories .cr-use-copy button{margin-top:auto}
+.cr-human-stories .cr-use-copy p{padding-bottom:4px}
+.cr-page .cr-human-stories{padding-block:80px;background:white}
+.cr-human-stories .cr-section-heading{gap:48px;margin-bottom:38px}
+.site-inner #main .cr-human-stories h2{font-size:clamp(36px,3.7vw,56px);letter-spacing:-.045em;line-height:1.1}
+.cr-human-stories h2>span{color:#171717}
+.cr-human-stories .cr-section-heading>p{max-width:340px;color:#171717;line-height:1.75}
+.cr-human-stories .cr-use-grid{gap:26px}
+.cr-human-stories .cr-use-grid article{background:transparent;border:0;border-radius:0;overflow:visible;min-width:0}
+.cr-human-stories .cr-use-art{height:auto;aspect-ratio:4/5;border-radius:16px;background:#eeeae5;isolation:isolate}
+.cr-human-stories .cr-use-art:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#16233130,transparent 28%);pointer-events:none}
+.cr-human-stories .cr-use-art img{object-position:50% 38%}
+.cr-photo-label{position:absolute;top:22px;left:22px;z-index:1;color:#fff;font-size:9px;letter-spacing:.1em;text-shadow:0 1px 5px #0005}
+.cr-human-stories .cr-use-copy{padding:25px 0 0}
+.site-inner #main .cr-human-stories .cr-use-copy h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.035em;line-height:1.2}
+.cr-human-stories .cr-use-copy p{font-size:14px;line-height:1.7;color:#171717;min-height:48px;margin:12px 0 20px;max-width:360px}
+.cr-human-stories .cr-use-copy button{display:inline-flex;align-items:center;gap:22px;border:1px solid #dce3e9;border-radius:999px;padding:10px 17px;color:#171717;font-size:12px;min-height:44px;transition:transform .2s,background .2s}
+.cr-human-stories .cr-use-copy button[aria-pressed=true]{background:#eef6ff;border-color:#83b8ea;color:#171717}
+.cr-listen-bars{display:flex;align-items:center;gap:3px;height:16px;color:#171717}
+.cr-listen-bars i{display:block;width:2px;height:7px;background:currentColor;border-radius:2px}
+.cr-listen-bars i:nth-child(2){height:15px}.cr-listen-bars i:nth-child(3){height:11px}
+.cr-human-footer{display:flex;justify-content:space-between;align-items:center;gap:28px;border-top:1px solid #dfe5eb;margin-top:38px;padding-top:26px}
+.cr-human-footer p{display:flex;flex-direction:column;gap:7px}.cr-human-footer strong{font-size:15px;font-weight:500;color:#171717}
+.cr-human-footer p>span{font-size:12px;line-height:1.7;color:#171717;max-width:570px}.cr-human-footer>a{flex-shrink:0}
+.cr-page .cr-button{transition:transform .22s ease,background .2s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.cr-page .cr-button:hover,.cr-human-stories .cr-use-copy button:hover{transform:scale(1.035)}.cr-human-stories .cr-use-copy button:hover{background:#f1f7fc}}
+@media(prefers-reduced-motion:no-preference){.cr-use-copy button[aria-pressed=true] .cr-listen-bars i{animation:cr-human-listen .7s ease-in-out infinite alternate}.cr-use-copy button[aria-pressed=true] .cr-listen-bars i:nth-child(2n){animation-delay:-.4s}@keyframes cr-human-listen{to{transform:scaleY(.4)}}}
+@media(min-width:801px) and (max-width:1100px){.cr-human-stories .cr-use-grid{gap:18px}.cr-human-stories .cr-use-copy p{min-height:72px}.cr-photo-label{font-size:8px;left:15px;top:17px}}
+@media(max-width:800px){.cr-page .cr-human-stories{padding-block:52px}.cr-human-stories .cr-section-heading{margin-bottom:30px}.cr-human-stories .cr-section-heading>p{margin-top:18px}.cr-human-stories .cr-use-grid{gap:36px}.cr-human-stories .cr-use-art{aspect-ratio:4/4.3;max-height:530px}.cr-human-stories .cr-use-copy{padding-top:20px}.cr-human-stories .cr-use-copy p{min-height:0;max-width:440px;margin-bottom:16px}.cr-human-footer{align-items:flex-start;flex-direction:column;margin-top:30px;padding-top:24px;gap:18px}.cr-photo-label{top:18px;left:18px}}

@@ -1,0 +1,17 @@
+/* Shared white canvas for the public site's content sections. */
+body.public-view{
+  --paper:#fff;
+  --bg:#fff;
+  --r-paper:#fff;
+  --suite-paper:#fff;
+  background:#fff;
+}
+body.public-view :is(
+  .app-shell,.h-sheet,.h-footer,.r-page,
+  .cr-page,.ap-page,.ip-page,.sl-page,.rp-page,.pr-page,.cs-page,
+  .hd-developer-band,.aj-band,.h-feature-band,.r-usecase-band,
+  .cr-story-copy,.ap-team,.sl-language-strip,.rp-tint,.rp-sections,
+  .pr-partner,.cs-final,.site-next
+){background:#fff}
+/* Timeline labels sit directly on the same canvas as their section. */
+body.public-view .aj-time>span{background:#fff}

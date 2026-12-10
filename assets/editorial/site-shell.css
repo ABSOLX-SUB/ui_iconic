@@ -1,0 +1,66 @@
+/* Shared with the Colombo landing page: blue, white, charcoal. */
+.site-inner,.site-workspace{--brand:#026dcc;--brand-deep:#0059ac;--ink:#272b2f;--muted:#6d747a;--line:#dce4ea;--paper:#f8f8f8;--bg:#f8f8f8;--font:Inter,'Noto Sans Sinhala','Noto Sans Tamil',Arial,sans-serif;background:#f8f8f8;color:#171717;font-family:var(--font)}
+.site-inner #public-nav{position:sticky;top:0;left:0;transform:none;max-width:none;width:100%;height:82px;padding:0 max(34px,calc((100vw - 1340px)/2));margin:0;display:flex;align-items:center;gap:36px;background:#ffffffed;backdrop-filter:blur(16px);color:#171717;border:0;border-bottom:1px solid #dce4ea;z-index:50}
+.site-inner #public-nav .h-desktop-nav{margin-left:auto;display:flex;align-items:center;gap:28px;font-size:12px}
+.site-inner #public-nav .h-logo{color:#171717;font:700 29px/1 Inter,Arial,sans-serif;letter-spacing:-1.8px;gap:10px}
+.site-inner #public-nav .h-logo svg{color:inherit;width:26px;height:26px}
+.site-inner #public-nav .h-nav-cta{border-radius:8px;background:#272b2f;color:white;padding:11px 17px;font-size:12px}
+.site-inner #public-nav .h-nav-cta:hover{background:#026dcc;color:white}
+.site-inner #public-nav a[aria-current=page]{color:#171717}
+.site-inner #main{max-width:1280px;width:100%;margin:auto;padding:0 48px;overflow:visible}
+.site-inner .app-shell{padding:0;overflow:visible;background:#f8f8f8}
+.site-inner #main h1,.site-inner #main h2,.site-inner #main h3{font-family:var(--font);font-weight:450;letter-spacing:-.045em;color:#171717}
+.site-inner .public-intro,.site-inner .suite-intro{padding:76px 0 62px;margin:0;max-width:940px}
+.site-inner .public-intro h1,.site-inner .suite-intro h1{font-size:clamp(40px,5vw,72px);line-height:1.08;margin:24px 0;letter-spacing:-.05em}
+.site-inner .public-intro p,.site-inner .suite-intro p{max-width:620px;font-size:16px;line-height:1.75;color:#171717;margin:0}
+.site-inner .eyebrow{font:550 10px/1.5 var(--font);letter-spacing:.12em;color:#171717}
+.site-inner .public-section,.site-inner .offering-pricing{margin:0;padding:80px 0}
+.site-inner .section-heading{margin-bottom:42px;gap:45px}
+.site-inner .section-heading h2{font-size:clamp(32px,3.8vw,52px);line-height:1.1}
+.site-inner .section-heading p,.site-inner .feature-list p,.site-inner .call-scope-grid p,.site-inner .agent-benefit-grid p,.site-inner .call-scope-cta p{color:#171717;line-height:1.75}
+.site-inner .btn,.site-workspace .btn{border-radius:8px;font-family:var(--font);font-weight:500;min-height:44px}
+.site-inner .btn.dark,.site-workspace .btn.dark{background:#272b2f;color:white;border-color:#272b2f}
+.site-inner .btn.lime,.site-workspace .btn.lime{background:#026dcc;border-color:#026dcc;color:#fff}
+.site-inner .btn.light,.site-workspace .btn.light{background:white;border-color:#dce4ea;color:#171717}
+.site-inner .btn:hover,.site-workspace .btn.dark:hover{background:#026dcc;color:white;border-color:#026dcc}
+.site-inner .product-tile{border:1px solid #dce4ea;border-radius:16px;padding:30px;min-height:330px}
+.site-inner .product-tile.tone-0{background:linear-gradient(140deg,#0089f1,#026dcc);color:white;border-color:#026dcc}
+.site-inner .product-tile.tone-1{background:#202b36;color:white;border-color:#202b36}
+.site-inner .product-tile.tone-2{background:#e8f2fa;color:#171717}
+.site-inner .product-tile h3{font-size:32px;color:inherit!important}.site-inner .product-tile p{color:inherit;font-size:14px}
+.site-inner .product-tile:hover{box-shadow:0 16px 35px #123e6012}
+.site-inner .customer-steps article{border:0;border-top:1px solid #dce4ea;background:transparent;border-radius:0;padding:25px 20px 15px 0;color:#171717}
+.site-inner .customer-steps article:first-child{background:transparent;border-color:#026dcc;color:#171717}.site-inner .customer-steps article>span{color:#171717}.site-inner .customer-steps p,.site-inner .customer-steps article:first-child p{color:#171717}
+.site-inner .price-card,.site-inner .suite-plan,.site-inner .call-scope-grid article{border-color:#dce4ea;border-radius:14px;box-shadow:none}
+.site-inner .price-card.featured{background:#026dcc;border-color:#026dcc;color:white}.site-inner .price-card.featured h3,.site-inner .price-card.featured p,.site-inner .price-card.featured .price-badge{color:white}.site-inner .price-card li:before{color:#171717}.site-inner .price-card.featured li:before{color:#c4eaff}
+.site-inner .price-card.featured .btn{background:white;color:#171717;border-color:white}
+.site-inner .pricing-product-nav a,.site-inner .call-language-pills span{border-color:#dce4ea;border-radius:8px;color:#171717;background:#fff}
+.site-inner .pricing-currency,.site-inner .pricing-footnote{color:#171717}
+.site-inner .api-pricing,.site-inner .call-pricing{padding:48px;border-radius:16px;background:#edf4fa;color:#171717;margin:30px 0 55px;gap:48px}
+.site-inner .api-pricing .eyebrow,.site-inner .api-rate,.site-inner .service-detail-number,.site-inner .call-scope-grid article>span{color:#171717}
+.site-inner .api-estimator,.site-inner .selected-offering,.site-inner .detail-aside{background:white;border:1px solid #dce4ea;border-radius:14px;color:#171717}.site-inner .detail-aside{background:#edf4fa}
+.site-inner .closing-banner,.site-inner .contact-card{background:#026dcc;color:white;border-radius:16px}.site-inner .closing-banner h2,.site-inner .contact-card h2,.site-inner .contact-card h3{color:white!important}.site-inner .closing-banner .btn{background:white;color:#171717}
+.site-inner .agent-product-page,.site-inner .agent-product-hero,.site-inner .agent-subnav,.site-inner .agent-language-strip{border-color:#dce4ea}
+.site-inner .agent-product-copy h1{font-weight:450;line-height:1.08}.site-inner .agent-product-copy h1 span{color:#171717}.site-inner .agent-product-copy p,.site-inner .agent-product-copy>small,.site-inner .agent-final-cta p{color:#171717}
+.site-inner .agent-demo-stage{background:#eaf4fc}.site-inner .agent-demo-stage .agent-orb,.site-inner .mini-orb,.site-workspace .mini-orb{background:radial-gradient(circle at 28% 23%,#d9f7ff,transparent 45%),radial-gradient(circle at 65% 75%,#00458e,transparent 55%),linear-gradient(130deg,#69d5ff,#0985ec 55%,#026dcc);box-shadow:inset -12px -16px 28px #073d7430,0 20px 45px #026dcc20}
+.site-inner .agent-product-page .public-section{padding:75px 40px;border-color:#dce4ea}.site-inner .agent-benefit-grid svg{color:#171717}
+.site-inner .agent-language-feature{background:#026dcc;color:white}.site-inner .agent-language-feature h2{color:white}.site-inner .agent-language-feature p,.site-inner .agent-language-feature .eyebrow,.site-inner .language-art>span:nth-child(2){color:#d5edff}
+.site-inner .agent-final-cta{background:linear-gradient(0deg,#e5f3ff,transparent);border-radius:0 0 16px 16px}
+.site-inner .suite-page{padding-bottom:0}.site-inner .suite-notice{background:#f0f5f9;border-color:#dce4ea;border-radius:8px;color:#171717;font-size:12px;line-height:1.7}
+.site-inner .suite-subnav{margin:24px 0}.site-inner .suite-voice-grid{margin:0 0 30px;gap:18px}.site-inner .suite-voice-grid .h-voice-art{height:235px}
+.site-inner .suite-docnav a{font-size:13px}.site-inner .suite-docnav{top:112px}.site-inner .suite-endpoint h2{font-size:30px}.site-inner .suite-legal{max-width:820px;margin:auto}.site-inner .suite-legal h2{margin-top:42px}
+.site-next{position:relative;isolation:isolate;overflow:hidden;min-height:390px;padding:55px;margin:85px 0 65px;border-radius:16px;background:#026dcc url('./colombo-hero-v3.png') center 68%/cover;color:white;display:flex;align-items:center}
+.site-next:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0059acfa,#0059acb0 48%,#0059ac10)}
+.site-inner .site-next h2{font-size:clamp(32px,3.7vw,52px);line-height:1.08;max-width:560px;color:white;margin:0 0 28px}.site-next .h-kicker{color:#e1f1ff}.site-next .h-button{background:white;color:#171717}
+.site-inner .h-footer{padding:65px 0 28px;margin-top:70px;border-top:1px solid #dce4ea}.site-inner .site-next+.h-footer{margin-top:0}.site-inner .h-footer p{color:#171717}.h-footer-top>div:last-child>a{display:inline-block;font-size:11px;color:#171717;margin:12px 12px 0 0}.h-footer a:hover{color:#171717}
+.site-account-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;padding-top:65px!important;align-items:start}.site-inner .suite-auth{max-width:none;width:100%;margin:0}.site-inner .suite-auth .suite-intro{padding:0 0 28px}.site-inner .suite-auth h1{font-size:48px}.site-inner .suite-auth .panel{padding:0;background:transparent;border:0;box-shadow:none}.site-account-art{min-height:660px;border-radius:16px;padding:40px;background:#026dcc url('./colombo-hero-v3.png') 65% bottom/auto 100%;color:white;position:sticky;top:112px}.site-inner .site-account-art h2{color:white;font-size:43px;line-height:1.1;margin:0 0 24px}.site-inner .site-account-art p{color:#e6f4ff}.site-account-art .h-kicker{font-size:9px}
+.site-workspace .sidebar{background:#fff;border-color:#dce4ea}.site-workspace .side-nav a.active{background:#e9f4ff;color:#171717}.site-workspace .heading h1,.site-workspace .page-heading h1{font-weight:450;letter-spacing:-.045em}.site-workspace .panel,.site-workspace .agent-card{border-radius:14px;border-color:#dce4ea;box-shadow:none}
+.site-inner :focus-visible{outline:3px solid #83bff5;outline-offset:4px}
+.site-inner #main .site-account-art h2,.site-inner #main .site-next h2,.site-inner #main .agent-language-feature h2,.site-inner #main .price-card.featured h3{color:white}
+.site-inner .case-preview,.site-inner .workflow-layout .case-preview{background:#eaf4fc;border-color:#dce4ea}.site-inner .case-bubble.customer{background:white;color:#171717}.site-inner .case-bubble.agent{background:#026dcc;color:white}.site-inner .case-bubble.agent p{color:white}
+.site-inner .orb-one{background:#62c5ff}.site-inner .orb-two{background:#0b7bcc}.site-inner .orb-three{background:#d8f5ff}.site-inner .agent-demo-stage .orb-layer{mix-blend-mode:soft-light}
+.site-workspace .workspace-welcome{background:linear-gradient(115deg,#026dcc,#0097ed);border-radius:16px}.site-workspace .workspace-welcome h2{font-weight:450;letter-spacing:-.045em}.site-workspace .workspace-welcome svg{color:#ccecff}
+#h-mobile-menu{max-height:calc(100dvh - 72px);overflow-y:auto}
+@media(max-width:1050px){.site-inner #public-nav{padding:0 27px;gap:24px}.site-inner #public-nav .h-desktop-nav{gap:20px}.site-inner #main{padding:0 32px}.site-account-layout{gap:35px}.site-account-art{padding:28px}.site-inner .site-account-art h2{font-size:35px}.site-inner .public-intro,.site-inner .suite-intro{padding:60px 0 48px}}
+@media(max-width:760px){.site-inner #public-nav{height:72px;padding:0 22px;gap:18px}.site-inner #public-nav .h-desktop-nav{display:none}.site-inner #public-nav .h-logo{font-size:25px}.site-inner #public-nav .h-nav-cta{font-size:10px;padding:9px 12px;gap:12px}.site-inner #public-nav #h-mobile-menu:not([hidden]){display:flex!important}.site-inner #main{padding:0 23px}.site-inner .public-intro,.site-inner .suite-intro{padding:45px 0 36px}.site-inner .public-intro h1,.site-inner .suite-intro h1{font-size:40px;margin:20px 0}.site-inner .public-intro p,.site-inner .suite-intro p{font-size:14px}.site-inner .public-section,.site-inner .offering-pricing{padding:55px 0}.site-inner .api-pricing,.site-inner .call-pricing{padding:26px;gap:28px}.site-inner .product-tile{min-height:270px;padding:27px}.site-inner .agent-product-page .public-section{padding:55px 23px}.site-inner .suite-voice-grid .h-voice-art{height:190px}.site-next{min-height:360px;margin:55px 0 40px;padding:30px}.site-inner .h-footer{padding:42px 0 24px;margin-top:50px}.site-account-layout{grid-template-columns:1fr;gap:38px;padding-top:38px!important}.site-account-art{position:relative;top:auto;min-height:310px;background-size:cover;background-position:center 70%;order:-1}.site-inner .site-account-art h2{font-size:32px;max-width:300px}.site-inner .suite-auth h1{font-size:38px}.site-inner .suite-auth .suite-intro{padding:0 0 25px}}
+@media(prefers-reduced-motion:no-preference){.site-inner .public-intro,.site-inner .suite-intro{animation:site-enter .45s ease-out both}@keyframes site-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}

@@ -1,0 +1,29 @@
+/* Keep the masthead on the image at the top; surface it only when returning. */
+body.public-view #public-nav.h-scroll-nav{position:fixed!important;inset:0 0 auto;z-index:1000;transform:translateY(0);transition:transform .24s ease,background-color .2s ease,box-shadow .2s ease}
+body.public-view #public-nav.h-scroll-nav.h-scroll-surface{background:#0069cf!important;box-shadow:0 3px 18px #003e7b18;border-bottom:1px solid #ffffff24}
+body.public-view #public-nav.h-scroll-nav.h-scroll-hidden{transform:translateY(calc(-100% - 8px));pointer-events:none}
+.vc-widget{font-family:Inter,Arial,sans-serif;color:#171717;--vc-blue:#0069cf}
+.vc-launcher{position:fixed;z-index:950;right:28px;bottom:max(24px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:13px;min-height:66px;padding:10px 23px 10px 12px;border:1px solid #e2e7eb;border-radius:999px;background:#fff;color:#171717;box-shadow:0 4px 20px #13385415;font:500 16px Inter,Arial,sans-serif;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.vc-launcher:hover{transform:translateY(-2px);box-shadow:0 7px 25px #13385425}
+.vc-orb{display:block;flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(ellipse at 32% 24%,#e8f8d9 0%,transparent 40%),radial-gradient(ellipse at 76% 63%,#e2f8ff 0%,transparent 39%),radial-gradient(ellipse at 20% 80%,#0e6fbd,transparent 60%),linear-gradient(135deg,#76b698,#199cd6 52%,#0f5ca6);box-shadow:inset 0 0 10px #ffffff44}
+dialog.vc-panel{position:fixed;inset:auto 24px 102px auto;margin:0;padding:0;width:390px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 125px);border:1px solid #dbe4eb;border-radius:24px;background:#fff;color:#171717;box-shadow:0 24px 80px #12385030;overflow:auto;font:14px/1.55 Inter,Arial,sans-serif}
+.vc-panel::backdrop{background:#102d4b12;backdrop-filter:none}
+.vc-panel[open]{display:flex;flex-direction:column;overflow:hidden;animation:vc-appear .2s ease-out}
+.vc-panel> :not(.vc-log){flex-shrink:0}
+.vc-heading{display:flex;align-items:center;gap:12px;padding:21px 20px;border-bottom:1px solid #e9eef2}
+.vc-heading h2{font-size:19px;letter-spacing:-.5px;margin:0;font-weight:550}.vc-heading p{font-size:11px;color:#171717;margin:3px 0 0}
+.vc-close{margin-left:auto;border:0;border-radius:50%;background:#f1f5f8;color:#171717;font-size:25px;width:40px;height:40px;flex:none;cursor:pointer}
+.vc-log{flex:0 1 auto;max-height:285px;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px;display:flex;flex-direction:column;gap:14px}
+.vc-message{border-radius:16px;padding:13px 15px;background:#f1f5f8;max-width:95%;flex:none}.vc-message small{font-size:9px;letter-spacing:.1em;color:#171717}.vc-message p{margin:5px 0 0;font-size:14px;line-height:1.6}.vc-message a{display:inline-block;margin-top:10px;color:#171717;text-decoration:underline;text-underline-offset:4px}.vc-user{align-self:flex-end;background:#e8f3ff}
+.vc-prompts{padding:0 20px 12px;display:flex;gap:7px;flex-wrap:wrap}.vc-prompts button{border:1px solid #dce5ed;border-radius:999px;background:#fff;padding:8px 12px;min-height:40px;font:12px Inter,Arial,sans-serif;color:#171717;cursor:pointer}
+.vc-form{padding:0 20px}.vc-form label{display:block;font-size:12px;margin-bottom:6px;color:#171717}.vc-form>div{display:flex;gap:8px}.vc-form input{width:100%;min-width:0;border:1px solid #d4e0e9;border-radius:12px;padding:12px;font:14px Inter,Arial,sans-serif;background:white;color:#171717}.vc-form button{border:0;border-radius:12px;background:var(--vc-blue);color:white;padding:10px 16px;font:500 13px Inter,Arial,sans-serif;cursor:pointer}
+.vc-controls{display:flex;gap:8px;padding:12px 20px 0}.vc-controls button{flex:1;min-height:44px;border:1px solid #dce5ed;border-radius:12px;background:#f5f9fc;color:#171717;font:12px Inter,Arial,sans-serif;cursor:pointer}.vc-controls [aria-pressed=true]{background:#e4f2ff;border-color:#86b9e5;color:#171717}.vc-controls button:disabled{opacity:.55;cursor:default}
+.vc-status{padding:0 20px;margin:12px 0 8px;color:#171717;font-size:12px}.vc-note{padding:0 20px 18px;margin:0;font-size:10px;color:#171717;line-height:1.5}
+.vc-widget :is(button,input,a):focus-visible{outline:3px solid #62b4ff;outline-offset:3px}
+.vc-speaking .vc-heading .vc-orb,.vc-listening .vc-heading .vc-orb{animation:vc-pulse 1.3s ease-in-out infinite}
+@keyframes vc-pulse{50%{transform:scale(1.09);box-shadow:0 0 0 7px #d5edff80}}
+@keyframes vc-appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:540px){.vc-launcher{right:16px;bottom:max(16px,env(safe-area-inset-bottom));min-height:56px;padding:8px 17px 8px 9px;font-size:14px;gap:10px}.vc-launcher .vc-orb{width:36px;height:36px}dialog.vc-panel{right:16px;bottom:max(84px,calc(env(safe-area-inset-bottom) + 76px));max-height:calc(100dvh - 110px)}.vc-log{max-height:230px}.vc-form input{font-size:16px}}
+@media(prefers-reduced-motion:reduce){body.public-view #public-nav.h-scroll-nav,.vc-launcher{transition:none}.vc-panel[open],.vc-speaking .vc-heading .vc-orb,.vc-listening .vc-heading .vc-orb{animation:none}}
+@media(max-height:500px){dialog.vc-panel[open]{bottom:12px;max-height:calc(100dvh - 24px);overflow:auto}.vc-log{flex-shrink:0;max-height:160px}}
+@media(max-width:540px){dialog.vc-panel{width:calc(100% - 32px);max-width:390px}}

@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Polish layer — glass surfaces, livelier voice orbs, softer section rhythm.
+   Loaded after redesign.css. Purely presentational: no markup or behaviour
+   depends on it, so removing the <link> restores the previous look.
+   ========================================================================== */
+:root{
+  --g-light:rgba(255,255,255,.62);
+  --g-light-strong:rgba(255,255,255,.78);
+  --g-on-sky:rgba(255,255,255,.14);
+  --g-edge:rgba(255,255,255,.7);
+  --g-edge-sky:rgba(255,255,255,.42);
+  --g-blur:blur(22px) saturate(170%);
+  --g-blur-soft:blur(14px) saturate(150%);
+  --g-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 24px 60px -28px rgba(6,52,110,.32);
+  --g-shadow-sky:0 1px 0 rgba(255,255,255,.35) inset,0 18px 40px -22px rgba(0,30,80,.45);
+  --sky-wash:#eef5fb;
+}
+
+/* ---------- Navigation ---------------------------------------------------- */
+.motion-home #public-nav.h-nav-solid,
+.motion-home #public-nav.h-menu-open,
+.motion-home #public-nav:has(details[open]),
+.motion-home #public-nav.h-nav-solid:has(details[open]),
+.site-inner #public-nav{
+  background:rgba(246,250,254,.66);
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  color:var(--r-ink,#101824);
+  box-shadow:0 1px 0 rgba(16,40,70,.07),0 10px 30px -20px rgba(6,52,110,.25);
+  border-bottom:1px solid rgba(255,255,255,.6);
+}
+.motion-home #public-nav:has(details[open]) .h-nav-cta{background:#101824;color:#fff;border-color:#101824}
+/* Over the sky the workspace button becomes a frosted pill. */
+.motion-home #public-nav:not(.h-nav-solid):not(.h-menu-open):not(:has(details[open])) .h-nav-cta{
+  background:var(--g-on-sky);border-color:var(--g-edge-sky);
+  -webkit-backdrop-filter:var(--g-blur-soft);backdrop-filter:var(--g-blur-soft);
+  box-shadow:var(--g-shadow-sky);
+}
+/* Menus live inside the blurred nav, where a nested backdrop-filter cannot
+   see the page, so they stay near-opaque to keep text legible. */
+.public-view .h-dropdown-panel{
+  background:rgba(250,252,255,.97);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  border-bottom:1px solid rgba(255,255,255,.7);
+}
+.public-view .h-dropdown-panel a:hover{background:rgba(2,109,204,.08)}
+.public-view #h-mobile-menu{
+  background:rgba(248,251,255,.97);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  border-top:1px solid rgba(255,255,255,.7);
+}
+
+/* ---------- Hero ---------------------------------------------------------- */
+.r-hero .r-button-white{box-shadow:0 14px 34px -14px rgba(0,40,100,.55);transition:background .2s,box-shadow .25s,transform .25s}
+.r-hero .r-button-white:hover{transform:translateY(-2px);background:#fff;box-shadow:0 20px 40px -16px rgba(0,40,100,.6)}
+.r-hero .r-button-white:hover>span{background:var(--r-blue)}
+.r-hero-link{
+  min-height:52px;padding:0 20px 0 22px!important;border-radius:10px;
+  border:1px solid var(--g-edge-sky)!important;background:var(--g-on-sky)!important;
+  -webkit-backdrop-filter:var(--g-blur-soft);backdrop-filter:var(--g-blur-soft);
+  box-shadow:var(--g-shadow-sky);align-items:center;transition:background .2s,border-color .2s;
+}
+.r-hero-link:hover{background:rgba(255,255,255,.24)!important;border-color:rgba(255,255,255,.7)!important}
+.r-hero-bottom{bottom:88px}
+.r-hero-bottom>button:last-of-type{
+  background:var(--g-on-sky);border-color:var(--g-edge-sky);
+  -webkit-backdrop-filter:var(--g-blur-soft);backdrop-filter:var(--g-blur-soft);box-shadow:var(--g-shadow-sky);
+}
+
+/* The first content sheet rises over the meadow as frosted glass, so the
+   scene hands over to the calmer sections instead of ending on a hard edge. */
+.r-home .r-intro{
+  position:relative;isolation:isolate;z-index:2;margin-top:-60px;
+  border-radius:32px 32px 0 0;
+  background:linear-gradient(var(--sky-wash),var(--r-paper,#f7f8f9)) 0 60px/100% calc(100% - 60px) no-repeat;
+}
+.r-home .r-intro:before{
+  content:'';position:absolute;z-index:-1;inset:0 0 auto;height:61px;border-radius:inherit;
+  background:linear-gradient(rgba(240,247,253,.8),var(--sky-wash));
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.r-home .r-intro:after{ /* small grab-handle detail, echoing a sheet */
+  content:'';position:absolute;top:14px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:4px;background:rgba(16,40,70,.12);
+}
+
+/* ---------- Voice orbs ---------------------------------------------------- */
+.r-orb-experience{
+  position:relative;isolation:isolate;border-radius:28px;
+  border:1px solid rgba(255,255,255,.9);
+  background:
+    radial-gradient(55% 65% at 50% 38%,#fff 0,rgba(255,255,255,0) 70%),
+    radial-gradient(38% 55% at 12% 85%,rgba(190,178,255,.32),transparent 70%),
+    radial-gradient(38% 55% at 88% 15%,rgba(120,196,255,.34),transparent 70%),
+    radial-gradient(30% 40% at 90% 90%,rgba(255,205,170,.28),transparent 70%),
+    linear-gradient(#f2f6fa,#edf2f7);
+  box-shadow:inset 0 1px 0 #fff,0 40px 80px -60px rgba(6,52,110,.35);
+}
+.r-orb-sphere{
+  box-shadow:inset -18px -22px 40px rgba(16,53,104,.2),inset 8px 10px 26px rgba(255,255,255,.55),
+             0 46px 60px -38px rgba(18,70,150,.55),
+             0 0 calc(var(--energy,0)*90px) calc(var(--energy,0)*8px) rgba(70,160,255,.45);
+}
+/* A slow internal swirl gives each sphere the soft, painted depth of the reference. */
+.r-orb-sphere:before{
+  content:'';position:absolute;inset:-25%;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--sw1,#8fd8ff),var(--sw2,#b7a9ff),var(--sw3,#ffd0b5),var(--sw4,#3d8df0),var(--sw1,#8fd8ff));
+  filter:blur(26px);opacity:var(--sw-alpha,.55);mix-blend-mode:soft-light;
+}
+.r-orb-sphere:after{opacity:.42;mix-blend-mode:overlay}
+.r-orb-1 .r-orb-sphere{--sw1:#ffb7e3;--sw2:#8f8cff;--sw3:#ffd6bd;--sw4:#6aa8ff}
+.r-orb-2 .r-orb-sphere{--sw1:#9ff2ef;--sw2:#2f8fc4;--sw3:#d8fff7;--sw4:#13618f}
+.r-orb-3 .r-orb-sphere{--sw1:#fff1d8;--sw2:#c9d4ee;--sw3:#a7c2c0;--sw4:#e9e0ff;--sw-alpha:.45}
+.r-orb-4 .r-orb-sphere{--sw1:#ffe6cf;--sw2:#9fd8f0;--sw3:#c9b8f0;--sw4:#5aa6dd}
+@media (prefers-reduced-motion:no-preference){
+  .r-orb-choice[aria-pressed=true] .r-orb-sphere:before{animation:r-swirl 22s linear infinite;will-change:transform}
+  [data-state=playing] .r-orb-choice[aria-pressed=true] .r-orb-sphere:before{animation-duration:7s}
+}
+@keyframes r-swirl{to{transform:rotate(1turn)}}
+.r-orb-choice{transition:transform .65s cubic-bezier(.2,.7,.2,1),opacity .5s,scale .65s cubic-bezier(.2,.7,.2,1)}
+.r-orb-choice:not([aria-pressed=true]):hover{opacity:.95}
+.r-orb-label{font-size:12px;letter-spacing:.02em;color:#171717}
+.r-orb-caption>button{
+  background:var(--g-light);border-color:var(--g-edge);
+  -webkit-backdrop-filter:var(--g-blur-soft);backdrop-filter:var(--g-blur-soft);
+  box-shadow:var(--g-shadow);transition:background .2s,transform .2s;
+}
+.r-orb-caption>button:hover{background:#fff;transform:translateY(-1px)}
+.r-player{
+  width:max-content;max-width:100%;margin:0 auto;padding:8px 18px 8px 8px;border-radius:16px;
+  background:var(--g-light);border:1px solid var(--g-edge);
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-shadow);
+}
+.r-player [role=status]{min-width:9ch}
+.r-player [data-orb-play]{min-width:172px}
+
+/* ---------- Capabilities -------------------------------------------------- */
+.r-capability-grid>a{position:relative;padding:24px 18px 22px;margin:0 -18px;border-radius:0 0 18px 18px;transition:border-color .2s,background .3s,box-shadow .3s}
+.r-capability-grid>a:hover{
+  background:linear-gradient(rgba(2,109,204,.06),rgba(255,255,255,.55));
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.9),0 26px 50px -36px rgba(6,52,110,.35);
+}
+.r-capability-grid{gap:36px}
+
+/* ---------- Product stories (glass window over the landscape) ------------- */
+.r-product-landscape{border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(0,50,110,.55)}
+.r-product-window{
+  background:rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(26px) saturate(165%);backdrop-filter:blur(26px) saturate(165%);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 34px 80px -34px rgba(0,36,90,.55);
+}
+.r-window-bar{background:rgba(255,255,255,.42);border-bottom-color:rgba(255,255,255,.6)}
+.r-script,.r-api-flow>div:not(.r-api-engine){background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.9)}
+.r-api-flow .r-api-engine{background:linear-gradient(140deg,#1d8cf0,#025fb5);box-shadow:0 18px 36px -18px rgba(2,95,181,.8)}
+.r-product-tabs button{transition:color .25s}
+.r-product-tabs [aria-selected=true] b{background:linear-gradient(90deg,var(--r-ink) 60%,#2f5f93);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- Knowledge ----------------------------------------------------- */
+.r-knowledge-art{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:24px;border:1px solid rgba(255,255,255,.9);
+  background:
+    radial-gradient(45% 50% at 85% 85%,rgba(160,150,255,.28),transparent 70%),
+    radial-gradient(50% 60% at 10% 10%,rgba(110,190,255,.32),transparent 70%),
+    linear-gradient(165deg,#e6f1fb,#eef2fb 60%,#f6f0f7);
+}
+.r-knowledge-answer{
+  background:var(--g-light);border:1px solid var(--g-edge);
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-shadow);border-radius:18px;
+}
+.r-source-row{transition:padding .25s}
+.r-source-row:hover{padding-left:6px}
+
+/* ---------- Use cases ----------------------------------------------------- */
+.r-usecase-band{
+  background:
+    radial-gradient(40% 55% at 82% 35%,rgba(80,165,255,.28),transparent 70%),
+    radial-gradient(34% 45% at 62% 95%,rgba(190,175,255,.3),transparent 70%),
+    radial-gradient(30% 40% at 98% 90%,rgba(255,206,178,.25),transparent 70%),
+    linear-gradient(#e9f2f9,#eef4fa);
+}
+.r-conversation{
+  background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);
+  -webkit-backdrop-filter:blur(26px) saturate(165%);backdrop-filter:blur(26px) saturate(165%);
+  box-shadow:0 1px 0 #fff inset,0 40px 80px -40px rgba(6,52,110,.4);
+}
+.r-conversation .r-window-bar{background:rgba(255,255,255,.4)}
+.r-message{background:rgba(255,255,255,.82);border-color:rgba(255,255,255,.95);box-shadow:0 8px 22px -16px rgba(6,52,110,.35)}
+.r-message-blue{background:rgba(222,239,255,.85);border-color:rgba(255,255,255,.95)}
+.r-scenario-tabs button{transition:color .25s,padding .25s}
+.r-scenario-tabs button:hover{color:var(--r-ink);padding-left:4px}
+
+/* ---------- FAQ ----------------------------------------------------------- */
+.r-faq summary{transition:color .2s}
+.r-faq summary:hover{color:var(--r-ink)}
+.r-faq summary span{transition:transform .25s}
+
+/* ---------- Closing ------------------------------------------------------- */
+.r-closing{padding:130px 24px 140px}
+.r-closing:before{opacity:.95}
+.r-closing:after{
+  content:'';position:absolute;z-index:-1;left:50%;top:50%;width:min(940px,calc(100% - 32px));height:calc(100% - 120px);
+  transform:translate(-50%,-50%);border-radius:32px;
+  background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.06));
+  -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+  border:1px solid rgba(255,255,255,.4);box-shadow:var(--g-shadow-sky);
+}
+
+/* ---------- Footer -------------------------------------------------------- */
+.r-footer-wordmark{
+  max-width:1360px;text-align:center;font-size:clamp(96px,25vw,400px);line-height:.86;margin-top:70px;
+  background:linear-gradient(180deg,#c9dff2 10%,rgba(214,230,244,.15) 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* ---------- Inner pages --------------------------------------------------- */
+.r-workspace-tour a{border-radius:18px;background:linear-gradient(160deg,#eaf3fb,#f1f2fb);border-color:rgba(255,255,255,.9);transition:background .25s,box-shadow .25s,transform .25s}
+.r-workspace-tour a:hover{transform:translateY(-2px);box-shadow:0 24px 50px -34px rgba(6,52,110,.45)}
+
+/* ---------- Rendering cost ------------------------------------------------ */
+/* Sections below the scroll targets skip layout/paint until near the viewport. */
+.r-home>.r-products~section,.r-home>.h-footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+/* ---------- Responsive ---------------------------------------------------- */
+@media(max-width:700px){
+  .r-home .r-intro{margin-top:-40px;border-radius:24px 24px 0 0;background-position:0 40px;background-size:100% calc(100% - 40px)}
+  .r-home .r-intro:before{height:41px}
+  .r-home .r-intro:after{top:11px}
+  .r-hero-bottom{bottom:62px}
+  .r-hero-link{width:100%;max-width:310px;justify-content:center}
+  .r-hero .r-button-white{width:100%;max-width:310px}
+  .r-orb-experience{border-radius:0;border-inline:0}
+  .r-player{width:100%;padding:8px;justify-content:center}
+  .r-capability-grid>a{margin:0;padding:22px 0 18px;border-radius:0}
+  .r-capability-grid>a:hover{background:none;box-shadow:none}
+  .r-product-landscape{border-radius:18px}
+  .r-closing{padding:90px 18px 100px}
+  .r-closing:after{height:calc(100% - 70px);border-radius:24px}
+  .r-footer-wordmark{font-size:25vw;margin-top:40px}
+}
+
+/* ---------- Fallbacks ----------------------------------------------------- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .motion-home #public-nav.h-nav-solid,.motion-home #public-nav.h-menu-open,.site-inner #public-nav{background:rgba(248,251,255,.97)}
+  .r-product-window,.r-conversation,.r-knowledge-answer,.r-player{background:rgba(255,255,255,.95)}
+  .r-hero-link,.r-hero-bottom>button:last-of-type{background:rgba(10,70,140,.35)!important}
+  .r-closing:after{background:rgba(0,70,150,.35)}
+}
+@media(prefers-reduced-motion:reduce){
+  .r-orb-sphere:before{animation:none!important}
+  .r-capability-grid>a,.r-source-row,.r-scenario-tabs button{transition:none}
+}

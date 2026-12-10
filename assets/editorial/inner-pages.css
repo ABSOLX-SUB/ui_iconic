@@ -1,0 +1,176 @@
+/* Inner-page design system. Never target .motion-home or unscoped elements.
+   DM Sans is locally hosted under the SIL Open Font License. The alias prevents
+   it from changing legacy font stacks elsewhere, including the landing page. */
+@font-face{font-family:'Icorenic Display';src:url('../fonts/DM-Sans-Latin.woff2') format('woff2');font-style:normal;font-weight:300 700;font-display:swap}
+
+:is(.site-inner,.site-workspace){--font:Inter,'Noto Sans Sinhala','Noto Sans Tamil',Arial,sans-serif;--display:'Icorenic Display',Inter,'Noto Sans Sinhala','Noto Sans Tamil',Arial,sans-serif;--ink:#18191b;--muted:#66696e;--line:#e5e5e5;--paper:#fafafa;--bg:#fafafa;--brand:#026dcc;--brand-deep:#0059ac;--suite-ink:var(--ink);--suite-paper:var(--paper);--suite-line:var(--line);--suite-muted:var(--muted);--suite-radius:20px;--suite-type:var(--font);background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.6}
+:is(.site-inner,.site-workspace) :is(h1,h2,h3,h4){font-family:var(--display);font-weight:400;letter-spacing:-.025em;line-height:1.16;text-wrap:balance}
+.site-inner #main :is(h1,h2,h3){font-family:var(--display);font-weight:400;letter-spacing:-.025em}
+:is(.site-inner,.site-workspace) :is(button,input,textarea,select){font-family:var(--font)}
+:is(.site-inner,.site-workspace) :is(pre,code,kbd,.code-editor){font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+:is(.site-inner,.site-workspace) ::selection{background:#d8eaff;color:#171717}
+:is(.site-inner,.site-workspace) :focus-visible{outline:2px solid #026dcc;outline-offset:4px}
+:is(.site-inner,.site-workspace) :is(.eyebrow,.nav-group-title){font-size:10px;line-height:1.5;letter-spacing:.09em;font-weight:500;color:#171717}
+
+/* Shared public chrome and readable editorial scale. */
+.site-inner #public-nav{height:80px;background:#ffffffed;border-color:var(--line);padding-inline:max(28px,calc((100vw - 1280px)/2));gap:32px}
+.site-inner #public-nav .h-desktop-nav{font-size:13px;gap:26px}
+.site-inner #public-nav .h-nav-cta{border-radius:999px;background:#18191b;font-size:12px;min-height:44px;align-items:center;padding:12px 19px}
+.site-inner #main{max-width:1280px;padding-inline:48px}
+.site-inner .app-shell{background:var(--paper)}
+.site-inner :is(.public-intro,.suite-intro){padding:76px 0 48px;max-width:880px}
+.site-inner :is(.public-intro,.suite-intro) h1{font-size:clamp(38px,4.4vw,60px);line-height:1.08;letter-spacing:-.035em;margin:18px 0 24px;font-weight:400;max-width:850px}
+.site-inner :is(.public-intro,.suite-intro) p{font-size:17px;line-height:1.65;color:var(--muted);max-width:660px}
+.site-inner :is(.public-section,.offering-pricing){padding-block:64px}
+.site-inner .section-heading{gap:48px;margin-bottom:36px;align-items:start}
+.site-inner .section-heading h2{font-size:clamp(30px,3vw,44px);line-height:1.14;letter-spacing:-.03em}
+.site-inner :is(.section-heading p,.feature-list p,.call-scope-grid p,.agent-benefit-grid p,.call-scope-cta p){color:var(--muted);font-size:15px;line-height:1.7}
+
+/* Pill actions, understated surfaces, and predictable focus/hover feedback. */
+:is(.site-inner,.site-workspace) .btn{font-size:13px;line-height:1.4;font-weight:500;border-radius:999px;min-height:44px;padding:12px 20px;gap:12px;border:1px solid transparent;box-shadow:none;transition:background .18s,border-color .18s,color .18s;white-space:normal;text-align:center}
+:is(.site-inner,.site-workspace) .btn:hover{transform:none}
+:is(.site-inner,.site-workspace) .btn.dark{background:#18191b;border-color:#18191b;color:#fff}
+:is(.site-inner,.site-workspace) .btn.dark:hover{background:#35373b;border-color:#35373b}
+:is(.site-inner,.site-workspace) .btn.light{background:#fff;border-color:#dedfe1;color:#242629;box-shadow:0 2px 3px #15151505}
+:is(.site-inner,.site-workspace) .btn.light:hover{background:#f2f3f4;border-color:#c7cbd0;color:#18191b}
+:is(.site-inner,.site-workspace) .btn.lime{background:#026dcc;color:#fff;border-color:#026dcc}
+:is(.site-inner,.site-workspace) .btn.lime:hover{background:#0059ac;border-color:#0059ac}
+:is(.site-inner,.site-workspace) .btn.purple{background:#edf5ff;color:#171717;border-color:#dae9f8}
+:is(.site-inner,.site-workspace) .btn.small{font-size:12px;min-height:36px;padding:8px 14px}
+:is(.site-inner,.site-workspace) :is(.panel,.agent-card,.draft-card,.roadmap-card,.table-wrap,.suite-plan){border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 2px 3px #15151502}
+:is(.site-inner,.site-workspace) .panel{padding:28px}
+:is(.site-inner,.site-workspace) .panel :is(h2,h3){margin-bottom:16px}
+:is(.site-inner,.site-workspace) .panel h2{font-size:26px}
+:is(.site-inner,.site-workspace) .panel h3{font-size:21px}
+:is(.site-inner,.site-workspace) :is(.suite-notice,.notice,.integration-note){background:#f1f5f9;border:1px solid #e0e7ed;color:#171717;border-radius:12px;font-size:12px;line-height:1.7;padding:14px 18px}
+:is(.site-inner,.site-workspace) :is(.field>span,.field>label){font-size:13px;color:#171717;font-weight:500}
+:is(.site-inner,.site-workspace) :is(.field input,.field textarea,.field select,.suite-page input,.suite-page textarea,.suite-page select,.record-tools input){border:1px solid #d9dde2;border-radius:12px;background:#fff;color:#171717;padding:12px 14px;font-size:14px;min-height:46px;max-width:100%;box-shadow:0 1px 2px #12121203;transition:border-color .18s,box-shadow .18s}
+:is(.site-inner,.site-workspace) :is(input,textarea,select):focus{border-color:#589cdd;box-shadow:0 0 0 3px #026dcc10}
+:is(.site-inner,.site-workspace) :is(input,textarea)::placeholder{color:#171717}
+:is(.site-inner,.site-workspace) .suite-check input,:is(.site-inner,.site-workspace) .platform-check input{min-height:18px;width:18px;padding:0;accent-color:#026dcc}
+:is(.site-inner,.site-workspace) input[type=range]{min-height:24px;padding:0;box-shadow:none;accent-color:#026dcc}
+:is(.site-inner,.site-workspace) :is(.pill,.suite-tag){font-size:11px;border-radius:999px;padding:5px 10px;line-height:1.4}
+:is(.site-inner,.site-workspace) .suite-tag{color:#171717;background:#edf4fa}
+
+/* Product and pricing pages use quiet cards rather than large colour blocks. */
+.site-inner .product-tile{border-radius:24px;min-height:320px;padding:32px;background:#f3f3f2;color:#18191b;border-color:#e5e5e3;transition:background .18s,border-color .18s}
+.site-inner .product-tile.tone-0{background:#f1f6fa;color:#18191b;border-color:#dfe8ef}
+.site-inner .product-tile.tone-1{background:#f4f4f3;color:#18191b;border-color:#e5e5e3}
+.site-inner .product-tile.tone-2{background:#f0f4f8;color:#18191b;border-color:#e0e6ed}
+.site-inner .product-tile:hover{background:#eaf2f9;box-shadow:none;border-color:#a8c7e2}
+.site-inner .product-tile h3{font-size:30px;font-weight:400}
+.site-inner .product-tile p{font-size:15px;line-height:1.7;color:var(--muted)}
+.site-inner :is(.price-card,.suite-plan,.call-scope-grid article){border-radius:22px;border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:none;padding:30px}
+.site-inner .price-card.featured{background:#f0f6fc;border-color:#a8c8e6;color:#18191b}
+.site-inner #main .price-card.featured h3,.site-inner .price-card.featured p{color:#18191b}
+.site-inner .price-card.featured .price-badge{background:#dfedfb;color:#171717}
+.site-inner .price-card.featured .price{color:#18191b}
+.site-inner .price-card.featured .price :is(.price-currency,small){color:#171717}
+.site-inner .price-card .price-badge{align-self:flex-start;display:inline-flex;width:fit-content;border-radius:999px;padding:5px 10px;font-size:9px;line-height:1.3}
+.site-inner .price-card.featured li:before{color:#171717}
+.site-inner .price-card.featured .btn{background:#026dcc;color:white;border-color:#026dcc}
+.site-inner :is(.price-card h3,.suite-plan h2){font-size:27px;letter-spacing:-.025em}
+.site-inner :is(.pricing-product-nav a,.suite-subnav a,.call-language-pills span){border-radius:999px;border-color:#e0e2e5;padding:10px 17px;background:#fff;color:#171717;font-size:13px}
+.site-inner .pricing-product-nav a:hover,.site-inner .suite-subnav a:hover{background:#edf5ff;color:#171717}
+.site-inner :is(.api-pricing,.call-pricing){border:1px solid var(--line);border-radius:24px;background:#f4f5f6;padding:40px;color:var(--ink);gap:40px}
+.site-inner :is(.api-estimator,.selected-offering,.detail-aside){border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink)}
+.site-inner .industry-tile{background:#f3f5f7;border:1px solid var(--line);color:var(--ink);border-radius:22px;padding:30px}
+.site-inner .industry-tile p{color:var(--muted);font-size:15px;line-height:1.7}
+.site-inner .agent-product-copy h1{font-size:clamp(38px,4.2vw,60px);line-height:1.1;letter-spacing:-.035em}
+.site-inner .agent-demo-stage{background:#f2f5f8;border-radius:24px;border:1px solid #e1e6eb}
+.site-inner .agent-benefit-grid article{padding:28px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.site-inner .agent-product-page .public-section{padding:64px 36px}
+.site-inner :is(.customer-faq details,.customer-faq article){border-color:var(--line)}
+.site-inner .site-next{background:#f1f4f7;border:1px solid #e0e6ec;border-radius:24px;min-height:290px;margin:72px 0 48px;padding:44px}
+.site-inner .site-next:before{display:none}
+.site-inner #main .site-next h2{color:#18191b;font-size:clamp(30px,3.2vw,44px);letter-spacing:-.03em}
+.site-inner .site-next .h-kicker{color:#171717}
+.site-inner .site-next .h-button{border-radius:999px;background:#18191b;color:#fff;padding:13px 22px}
+.site-inner .h-footer{border-color:var(--line);font-family:var(--font)}
+.site-inner .h-footer p{font-family:var(--display);font-size:26px;line-height:1.2;letter-spacing:-.025em}
+
+/* Voice samples, account and documentation share the same type and surfaces. */
+.site-inner .suite-voice-grid{gap:20px}
+.site-inner .suite-voice-grid .h-voice-tile{background:#f2f3f4;border:1px solid #e3e5e8;border-radius:24px;overflow:hidden;text-align:left}
+.site-inner .suite-voice-grid .h-voice-tile:hover{background:#eaf2f9;border-color:#bdd2e4}
+.site-inner .suite-voice-grid .h-voice-info strong{font-family:var(--display);font-size:22px;font-weight:450;letter-spacing:-.02em}
+.site-inner .suite-voice-grid .h-voice-info small{font-size:13px;line-height:1.6;color:var(--muted)}
+.site-inner .suite-auth h1{font-size:44px}
+.site-inner .site-account-layout{gap:70px;padding-top:64px!important}
+.site-inner .site-account-art{border-radius:24px;min-height:590px;padding:40px;overflow:hidden}
+.site-inner #main .site-account-art h2{font-family:var(--display);font-weight:400;letter-spacing:-.03em;line-height:1.12}
+.site-inner .suite-auth .suite-actions{font-size:13px;line-height:1.6;gap:14px}
+.site-inner .suite-auth .suite-check{font-size:12px;color:var(--muted);align-items:flex-start}
+.site-inner .suite-auth .suite-check input{margin-top:2px}
+.site-inner .suite-auth a:not(.btn){color:#171717}
+.site-inner .suite-docnav{gap:5px;padding:10px 12px 10px 0;border-right:1px solid var(--line)}
+.site-inner .suite-docnav a{padding:9px 12px;font-size:13px;border-radius:9px;color:#171717}
+.site-inner .suite-docnav a:hover{background:#edf4fc;color:#171717}
+.site-inner .suite-endpoint h2{font-size:28px}
+:is(.site-inner,.site-workspace) .suite-page pre{background:#f3f4f5;color:#171717;border:1px solid #e0e3e6;border-radius:14px;padding:22px;font-size:12px;line-height:1.8}
+.site-inner .suite-legal{max-width:790px}
+.site-inner .suite-legal :is(p,li){font-size:16px;line-height:1.8;color:#171717}
+.site-inner .suite-legal h2{font-size:28px;margin:38px 0 16px}
+
+/* The workspace stays compact and usable, with the same visual language. */
+.site-workspace.suite-view .sidebar{background:#f8f9fa;border-right:1px solid #e5e7e9;padding-top:24px}
+.site-workspace .topbar{background:#ffffffed;border-color:#e7e8ea;backdrop-filter:blur(12px)}
+.site-workspace .app-shell{background:#fff}
+.site-workspace :is(.nav-item,.side-settings,.website-switch){font-size:12px;color:#171717;border-radius:9px}
+.site-workspace .nav-item:hover{background:#eef0f2;color:#171717}
+.site-workspace.suite-view .sidebar .nav-item.active,.site-workspace .side-nav a.active{background:#e8f2fc;color:#171717;box-shadow:none;font-weight:500}
+.site-workspace .nav-group-title{font-size:9px;color:#171717;letter-spacing:.06em}
+.site-workspace .workspace-switch{border-color:#e0e3e7;background:#fff;border-radius:12px}
+.site-workspace.suite-view .sidebar .workspace-icon{background:#e7f2fe;color:#171717;font-family:var(--display);font-size:21px}
+.site-workspace .avatar{background:#e8f2fc;color:#171717;border:1px solid #d8e7f6}
+.site-workspace .search-trigger{background:#f6f7f8;border:1px solid #e7e9eb;border-radius:999px;color:#171717;min-height:38px}
+.site-workspace .icon-button{border-radius:10px;color:#171717}
+.site-workspace .icon-button:hover{background:#edf2f7}
+.site-workspace.suite-view .sidebar .plan-teaser{background:#edf3f9;color:#171717;border:1px solid #dce6ef;border-radius:14px}
+.site-workspace .plan-teaser:before,.site-workspace .plan-teaser:after{display:none}
+.site-workspace .plan-teaser small{color:#171717}
+.site-workspace :is(.page-heading,.heading){margin-bottom:32px;gap:22px}
+.site-workspace :is(.page-heading,.heading) h1{font-family:var(--display);font-size:clamp(30px,3vw,42px);font-weight:400;letter-spacing:-.03em;line-height:1.15}
+.site-workspace :is(.page-heading,.heading)>div>p{font-size:14px;line-height:1.7;color:var(--muted);margin-top:10px;max-width:650px}
+.site-workspace .suite-intro{padding:12px 0 32px}
+.site-workspace .suite-intro h1{font-family:var(--display);font-size:clamp(30px,3vw,42px);font-weight:400;letter-spacing:-.03em;line-height:1.15}
+.site-workspace .suite-intro p{font-size:14px;line-height:1.7;color:var(--muted)}
+.site-workspace .workspace-welcome{background:#f1f6fb;color:#171717;border:1px solid #dce7f0;border-radius:24px;padding:36px}
+.site-workspace .workspace-welcome h2{font-family:var(--display);font-size:clamp(30px,3vw,44px);font-weight:400;letter-spacing:-.03em}
+.site-workspace .workspace-welcome p{color:#171717}
+.site-workspace .workspace-welcome .eyebrow{color:#171717}
+.site-workspace .workspace-welcome svg{color:#171717}
+.site-workspace .workspace-welcome .btn svg{color:inherit}
+.site-workspace .workspace-starts>a{background:#ffffffc9;border:1px solid #dae5ef;border-radius:14px;padding:20px}
+.site-workspace .workspace-starts>a:hover{background:#fff;border-color:#a8c8e4}
+.site-workspace .workspace-starts strong{font-size:16px;font-weight:500}
+.site-workspace :is(.workspace-solution-0,.workspace-solution-1,.workspace-solution-2,.workspace-solution-3){background:#f4f6f8;color:var(--ink)}
+.site-workspace :is(.stat,.stat-card){background:#f8f9fa;border:1px solid #e4e7eb;border-radius:16px;padding:24px}
+.site-workspace :is(.stat strong,.stat-card strong,.suite-stat){font-family:var(--display);font-weight:400;letter-spacing:-.025em}
+.site-workspace :is(.empty,.module-empty){background:#f7f9fb;border:1px dashed #cdd8e3;border-radius:18px;color:#171717;padding:48px 24px}
+.site-workspace :is(.empty,.module-empty) h2,.site-workspace :is(.empty,.module-empty) h3{color:#171717}
+.site-workspace :is(.empty,.module-empty) p{color:#171717}
+.site-workspace :is(.empty,.module-empty)>svg{color:#171717}
+.site-workspace :is(.workspace-tabs,.suite-subnav){gap:8px;border-color:var(--line)}
+.site-workspace :is(.workspace-tabs button,.suite-subnav a){border:1px solid #e0e3e7;border-radius:999px;padding:10px 16px;background:#fff;font-size:12px;color:#171717;min-height:40px}
+.site-workspace .workspace-tabs button.active{background:#e9f3fd;color:#171717;border-color:#c3dcf3}
+.site-workspace table{font-size:13px}
+.site-workspace th{background:#f6f7f8;color:#171717;font-size:11px;letter-spacing:.025em;font-weight:500;border-color:var(--line);padding:14px 18px}
+.site-workspace td{border-color:#eceef0;padding:17px 18px;color:#171717}
+.site-workspace tbody tr:hover{background:#f9fbfd}
+.site-workspace .table-wrap{overflow-x:auto}
+.site-workspace .studio-editor #script-title{color:#171717;font-size:14px}
+.site-workspace .studio-editor #speech-text{background:#fcfcfd;color:#171717;font-size:17px;line-height:1.85;border-radius:12px}
+.site-workspace .script-chips{display:flex;flex-wrap:wrap;gap:6px}
+.site-workspace .script-chips button{color:#171717;background:#f6f8fa;border:1px solid #e1e6eb;border-radius:999px;font-size:11px;padding:8px 12px;min-height:36px}
+.site-workspace .script-chips button:hover{color:#171717;background:#eaf3fc;border-color:#bfd7ed}
+.site-workspace :is(.editor-header,.editor-tools,.studio-player){border-color:#e5e8ec}
+.site-workspace :is(#char-count,.range-ends,.studio-player small,.draft-card>small,.record-status,.record-tools label){color:#171717}
+.site-workspace :is(.draft-card>p,.feature-checks li,.widget-preview p){color:#171717}
+.site-workspace .app-footer{color:#171717;border-color:var(--line);font-size:11px}
+:is(.site-inner,.site-workspace) .modal{border:1px solid #e1e5e9;border-radius:24px;background:#fff;box-shadow:0 24px 80px #16283e24}
+:is(.site-inner,.site-workspace) .modal h2{font-family:var(--display);font-size:28px;font-weight:400;letter-spacing:-.025em}
+
+@media(max-width:1050px){.site-inner #main{padding-inline:32px}.site-inner .site-account-layout{gap:36px}.site-inner .site-account-art{padding:30px}.site-workspace .workspace-welcome{padding:28px;gap:28px}}
+@media(max-width:760px){.site-inner #public-nav{height:72px;padding-inline:22px;gap:18px}.site-inner #public-nav .h-desktop-nav{display:none}.site-inner #public-nav .h-nav-cta{font-size:11px;padding:10px 14px}.site-inner #main{padding-inline:23px}.site-inner :is(.public-intro,.suite-intro){padding:46px 0 34px}.site-inner :is(.public-intro,.suite-intro) h1{font-size:38px;line-height:1.12;margin:16px 0 20px}.site-inner :is(.public-intro,.suite-intro) p{font-size:15px}.site-inner :is(.public-section,.offering-pricing){padding-block:44px}.site-inner .section-heading{gap:22px}.site-inner :is(.api-pricing,.call-pricing){padding:24px;gap:25px}.site-inner :is(.price-card,.suite-plan,.product-tile,.call-scope-grid article){padding:26px;border-radius:20px}.site-inner .agent-product-page .public-section{padding:44px 22px}.site-inner .site-next{padding:30px;min-height:260px;margin:48px 0 30px}.site-inner .site-account-layout{padding-top:38px!important;gap:32px}.site-inner .site-account-art{min-height:290px;padding:28px}.site-inner .suite-auth h1{font-size:36px}.site-inner .suite-docnav{border:0;padding:0;gap:4px}.site-inner .suite-docnav a{border:1px solid #e3e6e9;font-size:12px;padding:8px 11px;background:#fff}.site-inner .suite-legal :is(p,li){font-size:15px}.site-workspace :is(.page-heading,.heading){gap:18px}.site-workspace .suite-intro h1{font-size:32px}.site-workspace .workspace-welcome{padding:25px}.site-workspace .workspace-welcome h2{font-size:32px}:is(.site-inner,.site-workspace) .panel{padding:22px}:is(.site-inner,.site-workspace) :is(.field input,.field textarea,.field select,.suite-page input,.suite-page select,.suite-page textarea){font-size:16px}.site-workspace .btn.small{min-height:44px}.site-inner .suite-check input,.site-workspace .suite-check input{font-size:14px}}
+@media(prefers-reduced-motion:reduce){:is(.site-inner,.site-workspace) .btn,:is(.site-inner,.site-workspace) :is(input,select,textarea){transition:none}}

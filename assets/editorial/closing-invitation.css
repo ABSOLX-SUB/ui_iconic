@@ -1,0 +1,26 @@
+/* Keep the animated artwork inside the site's rails; outer gutters stay white. */
+.h-home .h-final{position:relative;padding:0;background:#fff;color:#171717}
+.h-final-panel{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:100%;max-width:var(--site-frame,1440px);margin-inline:auto;background:#fff linear-gradient(32deg,#fff 0%,#fff 18%,#5667ff 18%,#5667ff 37.5%,#78b8f9 42.18%,#78b8f9 73.82%,#4d2ff9 78.5%,#4d2ff9 100%)}
+.h-final-gradient{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.h-final-panel:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#fffffff0 0%,#ffffffe0 20%,#ffffffd9 50%,#ffffff75 75%,#ffffff26 100%)}
+.h-final-inner{padding:30px var(--site-gutter,48px) 0}
+.h-final-top{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px;color:#171717;font-size:9px;letter-spacing:.13em}
+.h-final-top button{padding:12px 0 12px 14px;min-height:44px;border:0;background:none;color:#171717;font:inherit;font-size:11px;letter-spacing:0;cursor:pointer}
+.h-final-main{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:66px 20px 85px}
+.h-final-eyebrow{font-size:10px;line-height:1.6;letter-spacing:.15em;color:#171717;margin-bottom:26px}
+.h-home .h-final h2{margin:0;color:#171717;font-size:clamp(48px,5.3vw,78px);font-weight:450;letter-spacing:-.055em;line-height:1.07;max-width:1000px;text-wrap:balance}
+.h-final h2>span{color:#171717}
+.h-home .h-final-main>p{margin:26px 0 0;color:#171717;font-size:16px;line-height:1.75;max-width:480px;text-wrap:balance}
+.h-final-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+.h-final-actions>a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:14px 25px;border-radius:999px;font-size:13px;font-weight:500;text-decoration:none;transition:background .2s,border-color .2s}
+.h-final-actions .h-final-primary{background:#101d3b;border:1px solid #101d3b;color:white}
+.h-final-actions .h-final-secondary{background:#ffffffd9;border:1px solid #677a9b66;color:#171717}
+.h-final-bottom{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid #20335b26;padding:18px 0 20px}
+.h-home .h-final-bottom>p{margin:0;color:#171717;font-size:12px;line-height:1.7}
+.h-final-bottom nav{display:flex;align-items:center;gap:30px;padding:0 18px;border-radius:999px;background:#ffffffd9}
+.h-final-bottom a{display:inline-flex;align-items:center;min-height:44px;color:#171717;font-size:12px;text-decoration:none}
+.h-final a:focus-visible,.h-final button:focus-visible{outline:2px solid #101d3b;outline-offset:5px}
+@media(hover:hover){.h-final-actions .h-final-primary:hover{background:#243e6b;border-color:#243e6b}.h-final-actions .h-final-secondary:hover{background:#fff;border-color:#667da5}.h-final-bottom a:hover,.h-final-top button:hover{text-decoration:underline;text-underline-offset:4px}}
+@media(max-width:1050px){.h-final-main{padding-block:58px 72px}.h-home .h-final h2{font-size:64px}}
+@media(max-width:760px){.h-final-panel{width:calc(100% - 20px)}.h-final-inner{padding:18px 20px 0}.h-final-top{gap:12px;font-size:8px;letter-spacing:.08em}.h-final-top button{font-size:10px;flex-shrink:0;padding-left:0}.h-final-main{padding:48px 0 64px}.h-final-eyebrow{font-size:8px;letter-spacing:.1em;margin-bottom:23px}.h-home .h-final h2{font-size:clamp(34px,8vw,52px)}.h-home .h-final-main>p{font-size:14px;margin-top:22px;max-width:320px}.h-final-main>p br{display:none}.h-final-actions{gap:10px;margin-top:27px}.h-final-actions>a{font-size:12px;padding-inline:18px;min-height:48px}.h-final-bottom{flex-direction:column;gap:10px;padding-block:21px}.h-home .h-final-bottom>p{font-size:11px}.h-final-bottom nav{gap:32px}.h-final-panel:before{background:linear-gradient(180deg,#fffffff0 0%,#ffffffe0 25%,#ffffffd9 55%,#ffffff75 80%,#ffffff40 100%)}}
+@media(prefers-reduced-motion:reduce){.h-final-actions>a{transition:none}}

@@ -1,0 +1,25 @@
+/* The image is the masthead: navigation occupies no separate layout row. */
+.site-hero-nav:is(.site-inner,.motion-home) #public-nav,
+.site-hero-nav.motion-home #public-nav:is(.h-nav-solid,.h-menu-open){
+ position:absolute;inset:0 0 auto;width:100%;max-width:none;
+ background:transparent;border:0;box-shadow:none;backdrop-filter:none;
+ color:#fff;
+}
+.site-hero-nav #public-nav .h-desktop-nav{margin-left:auto}
+.site-hero-nav #public-nav .h-nav-actions{margin-left:0}
+.site-hero-nav #public-nav .h-solutions-panel{position:absolute;top:71px}
+.site-hero-nav .sl-hero{padding-top:110px}
+@media(min-width:801px){
+ .site-hero-nav .ps-journey{--ps-pin-top:0px}
+ .site-hero-nav .ip-journey{--ip-pin-top:0px}
+ .site-hero-nav .ps-journey .ps-hero,
+ .site-hero-nav .ip-journey .ip-hero{padding-top:100px}
+}
+@media(max-width:1199px){
+ .site-hero-nav #public-nav .h-nav-actions{margin-left:auto}
+}
+@media(max-width:800px){
+ .site-hero-nav :is(.cr-hero,.ap-hero,.ip-hero){padding-top:120px}
+ .site-hero-nav .sl-overview-hero{padding-top:120px}
+ .site-hero-nav .sl-hero{padding-top:100px}
+}

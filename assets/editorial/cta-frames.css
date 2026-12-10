@@ -1,0 +1,17 @@
+/* Quiet CTA motion: a slight zoom, soft press, and brief click accent. */
+body.public-view :is(.h-button,.h-nav-cta,.h-nav-sales,.hd-duo-primary,.cs-primary,.v-product-cta,.proof-source,.h-final-primary,.h-final-secondary,.r-button,.suite-auth .btn.dark){
+ transform:scale(1);box-shadow:none;transform-origin:center;
+ transition:transform .24s cubic-bezier(.2,.7,.25,1),background-color .2s ease;
+}
+@media(hover:hover){
+ body.public-view :is(.h-button,.h-nav-cta,.h-nav-sales,.hd-duo-primary,.cs-primary,.v-product-cta,.proof-source,.h-final-primary,.h-final-secondary,.r-button,.suite-auth .btn.dark):hover{transform:scale(1.035);box-shadow:none}
+}
+body.public-view :is(.h-button,.h-nav-cta,.h-nav-sales,.hd-duo-primary,.cs-primary,.v-product-cta,.proof-source,.h-final-primary,.h-final-secondary,.r-button,.suite-auth .btn.dark):active{transform:scale(.975)}
+body.public-view :is(.h-button,.h-nav-cta,.h-nav-sales,.hd-duo-primary,.cs-primary,.v-product-cta,.proof-source,.h-final-primary,.h-final-secondary,.r-button,.suite-auth .btn.dark):focus-visible{outline:2px solid #0072da;outline-offset:5px}
+.cta-click-burst{position:fixed;z-index:1000;pointer-events:none;width:0;height:0}
+.cta-click-burst i{position:absolute;width:4px;height:6px;border-radius:1px;background:var(--particle-color);animation:cta-click-spark .65s cubic-bezier(.16,.7,.35,1) forwards}
+@keyframes cta-click-spark{0%{opacity:0;transform:translate(var(--start-x),0) scale(.5)}15%{opacity:.8}100%{opacity:0;transform:translate(var(--end-x),var(--end-y)) rotate(var(--turn)) scale(.6)}}
+@media(prefers-reduced-motion:reduce){
+ body.public-view :is(.h-button,.h-nav-cta,.h-nav-sales,.hd-duo-primary,.cs-primary,.v-product-cta,.proof-source,.h-final-primary,.h-final-secondary,.r-button,.suite-auth .btn.dark){transition:none;transform:none!important}
+ .cta-click-burst{display:none}
+}

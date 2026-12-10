@@ -1,0 +1,23 @@
+.ht-heading{text-align:center;max-width:720px;margin-inline:auto}
+.ht-heading .h-kicker{color:#171717;letter-spacing:.14em}
+.h-home .ht-heading h2{font-size:clamp(38px,4vw,54px);line-height:1.1;letter-spacing:-.045em;font-weight:450;margin:0}
+.h-home .ht-heading>p{font-size:15px;line-height:1.8;color:#171717;margin:24px 0 16px}
+.ht-sample-note{display:inline-block;color:#171717;font-size:11px;line-height:1.6;border:1px solid #e6e9ee;border-radius:999px;padding:6px 13px}
+.ht-wall{height:610px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px;overflow:hidden;margin-top:44px;mask-image:linear-gradient(transparent,#000 12%,#000 87%,transparent)}
+.ht-column{min-width:0;overflow:hidden}
+.ht-track{will-change:transform}
+.ht-group{display:flex;flex-direction:column;gap:22px;padding-bottom:22px}
+.ht-card{margin:0;background:#fff;border:1px solid #e3e7ed;border-radius:22px;padding:30px;box-shadow:0 8px 24px #172b4d06}
+.ht-product{display:block;color:#171717;font-size:10px;letter-spacing:.06em;margin-bottom:22px}
+.ht-card .ht-message{font-size:18px;line-height:1.65;letter-spacing:-.015em;color:#171717;margin:0;text-wrap:pretty}
+.ht-card figcaption{display:flex;align-items:center;gap:12px;margin-top:27px}
+.ht-avatar{display:grid;place-items:center;flex-shrink:0;width:42px;height:42px;border-radius:50%;font-size:12px;font-weight:500;color:#171717;background:#edf2fc}
+.ht-avatar-agent{color:#171717;background:#f3eef9}.ht-avatar-api{color:#346c63;background:#eaf5f1}
+.ht-card cite{display:block;font-style:normal;font-size:13px;font-weight:550;line-height:1.5;color:#171717}
+.ht-card figcaption small{display:block;font-size:11px;color:#171717;line-height:1.6;margin-top:2px}
+.ht-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:16px;color:#171717;font-size:11px;line-height:1.7}
+.ht-reduced .ht-wall{height:auto;mask-image:none;overflow:visible}.ht-reduced .ht-clone{display:none}.ht-reduced .ht-track{will-change:auto}
+@media(max-width:1050px){.ht-card{padding:25px}.ht-wall{gap:18px}.ht-card .ht-message{font-size:16px}}
+@media(max-width:600px){.ht-wall{height:540px;margin-top:28px}.ht-card{padding:26px;border-radius:20px}.ht-card .ht-message{font-size:17px}.h-home .ht-heading h2{font-size:36px}.h-home .ht-heading>p{font-size:14px}.ht-heading>p br{display:none}.ht-sample-note{font-size:10px}.ht-foot>span{max-width:240px}}
+
+.ht-card .ht-message-title{margin:24px 0 0;font-size:12px;line-height:1.5;font-weight:550;color:#52636b}

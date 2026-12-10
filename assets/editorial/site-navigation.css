@@ -1,0 +1,70 @@
+/* Shared public navigation. */
+:is(.site-inner,.motion-home) #public-nav .h-solutions-panel{position:absolute;top:68px;left:50%;transform:translateX(-50%);width:min(1000px,calc(100vw - 64px));display:grid;grid-template-columns:1.2fr 1.1fr .7fr;gap:24px 40px;padding:28px 36px 34px;animation:none;border-radius:20px}
+:is(.site-inner,.motion-home) #public-nav .h-solutions-all{grid-column:1/-1;border-bottom:1px solid #e7eaee;border-radius:0;padding:0 0 22px}
+:is(.site-inner,.motion-home) #public-nav .h-solutions-group{display:flex;flex-direction:column;gap:3px}
+:is(.site-inner,.motion-home) #public-nav .h-solutions-group>strong{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:#171717;margin-bottom:12px;padding:0 10px}
+:is(.site-inner,.motion-home) #public-nav .h-solutions-group>a{font-size:14px;padding:9px 10px;border-radius:7px;min-height:38px}
+:is(.site-inner,.motion-home) #public-nav .h-solutions-group>a:hover{background:#f2f6fa}
+#public-nav .h-mobile-solutions{border-bottom:1px solid #eceef0}
+#public-nav .h-mobile-solutions>summary{padding:15px 0;font-size:16px;cursor:pointer}
+#public-nav .h-mobile-solutions>div{display:flex;flex-direction:column;padding:0 0 14px 16px}
+#public-nav #h-mobile-menu .h-mobile-solutions a{font-size:14px;border:0;padding:11px 0}
+:is(.site-inner,.motion-home) #public-nav,
+.motion-home #public-nav.h-nav-solid,.motion-home #public-nav.h-menu-open{
+ height:92px;padding:0 40px;gap:58px;background:#fdfdfd;color:#101113;
+ border:0;border-bottom:1px solid #e7e7e7;box-shadow:none;backdrop-filter:none;
+ font-family:Inter,Arial,sans-serif;
+}
+:is(.site-inner,.motion-home) #public-nav .h-logo{font-size:31px;font-weight:700;letter-spacing:-1.6px;gap:9px;color:#101113;flex-shrink:0}
+:is(.site-inner,.motion-home) #public-nav .h-logo svg{width:27px;height:29px}
+:is(.site-inner,.motion-home) #public-nav .h-desktop-nav{margin-left:0;display:flex;gap:32px;font-size:17px;font-weight:400}
+#public-nav .h-desktop-nav>a,#public-nav .h-nav-dropdown>summary{min-height:44px;display:flex;align-items:center}
+#public-nav .h-nav-actions{display:flex;align-items:center;gap:12px;margin-left:auto;flex-shrink:0}
+:is(.site-inner,.motion-home) #public-nav :is(.h-nav-cta,.h-nav-sales){display:inline-flex;align-items:center;justify-content:center;border-radius:999px;min-height:50px;padding:12px 23px;font-size:16px;font-weight:400;line-height:1.4;white-space:nowrap;text-decoration:none}
+:is(.site-inner,.motion-home) #public-nav .h-nav-sales{background:#fff;border:1px solid #dedee0;color:#101113;box-shadow:0 2px 3px #00000006}
+:is(.site-inner,.motion-home) #public-nav .h-nav-cta{margin:0;background:#101113;border:1px solid #101113;color:#fff}
+:is(.site-inner,.motion-home) #public-nav .h-nav-cta:hover{background:#303237;color:#fff;border-color:#303237}
+#public-nav .h-nav-sales:hover{background:#f2f4f6}
+#public-nav .h-desktop-nav :is(a,summary):hover{color:#171717}
+#public-nav .h-dropdown-panel{top:55px;font-size:15px;border-radius:20px;padding:12px;box-shadow:0 16px 45px #10111312}
+#public-nav .h-dropdown-panel small{font-size:12px}
+@media(min-width:1200px){#public-nav #h-mobile-menu{display:none!important}}
+@media(min-width:1600px){:is(.site-inner,.motion-home) #public-nav{gap:70px}:is(.site-inner,.motion-home) #public-nav .h-desktop-nav{font-size:20px;gap:36px}:is(.site-inner,.motion-home) #public-nav :is(.h-nav-cta,.h-nav-sales){font-size:18px}}
+@media(max-width:1199px){
+ :is(.site-inner,.motion-home) #public-nav{padding-inline:24px;gap:20px;height:78px}
+ :is(.site-inner,.motion-home) #public-nav .h-desktop-nav{display:none}
+ #public-nav .h-menu-button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;padding:10px;border:0;background:transparent;color:#101113;cursor:pointer}
+ #public-nav .h-menu-button>span{display:block;width:23px;height:1px;background:currentColor}
+ #public-nav #h-mobile-menu:not([hidden]){display:flex!important;position:absolute;top:78px;left:0;right:0;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:12px 24px 24px;background:white;color:#101113;border-bottom:1px solid #e7e7e7;max-height:calc(100dvh - 78px);overflow-y:auto;box-shadow:0 20px 35px #17253612}
+ #public-nav #h-mobile-menu a{padding:14px 0;border-bottom:1px solid #eceef0;font-size:16px;text-align:left}
+}
+@media(max-width:540px){
+ :is(.site-inner,.motion-home) #public-nav{height:72px;padding-inline:20px;gap:8px}
+ :is(.site-inner,.motion-home) #public-nav .h-logo{font-size:25px;letter-spacing:-1.3px;gap:6px}
+ :is(.site-inner,.motion-home) #public-nav .h-logo svg{width:23px}
+ :is(.site-inner,.motion-home) #public-nav .h-nav-sales{display:none}
+ :is(.site-inner,.motion-home) #public-nav .h-nav-cta{font-size:13px;min-height:44px;padding:10px 19px}
+ #public-nav #h-mobile-menu:not([hidden]){top:72px;max-height:calc(100dvh - 72px)}
+}
+
+/* Compact blue masthead across the public website. */
+:is(.site-inner,.motion-home) #public-nav,
+.motion-home #public-nav.h-nav-solid,.motion-home #public-nav.h-menu-open{height:72px;padding-inline:40px;gap:48px;background:#0069cf;color:#fff;border-bottom:1px solid #ffffff24;box-shadow:none}
+:is(.site-inner,.motion-home) #public-nav .h-logo{font-size:27px;color:#fff;letter-spacing:-1.3px}
+:is(.site-inner,.motion-home) #public-nav .h-logo svg{width:24px;height:27px}
+:is(.site-inner,.motion-home) #public-nav .h-desktop-nav{font-size:14px;gap:28px}
+#public-nav .h-desktop-nav>a:hover,#public-nav .h-nav-dropdown>summary:hover,
+.motion-home #public-nav.h-nav-solid .h-desktop-nav>a:hover{color:#d3eaff}
+:is(.site-inner,.motion-home) #public-nav :is(.h-nav-cta,.h-nav-sales){font-size:13px;min-height:40px;padding:9px 20px}
+:is(.site-inner,.motion-home) #public-nav .h-nav-sales{background:transparent;border:1px solid #ffffff60;color:white;box-shadow:none}
+:is(.site-inner,.motion-home) #public-nav .h-nav-sales:hover{background:#ffffff18;color:white}
+:is(.site-inner,.motion-home) #public-nav .h-nav-cta{background:#fff;color:#171717;border-color:#fff}
+:is(.site-inner,.motion-home) #public-nav .h-nav-cta:hover{background:#eaf4ff;color:#171717;border-color:#eaf4ff}
+.site-inner #public-nav .h-desktop-nav>a[aria-current=page]{color:#fff;text-decoration:underline;text-underline-offset:6px}
+:is(.site-inner,.motion-home) #public-nav .h-solutions-panel{top:71px}
+#public-nav .h-menu-button{color:#fff}
+:is(.site-inner,.motion-home) #public-nav #h-mobile-menu a,
+.motion-home #public-nav.h-nav-solid #h-mobile-menu a{color:#fff;font-size:14px}
+:is(.site-inner,.motion-home) #public-nav #h-mobile-menu a:hover{color:#d3eaff}
+@media(max-width:1199px){:is(.site-inner,.motion-home) #public-nav{padding-inline:24px;gap:20px}#public-nav #h-mobile-menu:not([hidden]){top:72px;max-height:calc(100dvh - 72px);background:#0069cf;color:white;border-color:#ffffff30}#public-nav #h-mobile-menu a,#public-nav .h-mobile-solutions{border-color:#ffffff25}#public-nav #h-mobile-menu a:hover{color:#d3eaff}}
+@media(max-width:540px){:is(.site-inner,.motion-home) #public-nav{padding-inline:20px;gap:8px;height:68px}:is(.site-inner,.motion-home) #public-nav .h-logo{font-size:25px}:is(.site-inner,.motion-home) #public-nav .h-nav-cta{min-height:40px;padding:9px 17px}#public-nav #h-mobile-menu:not([hidden]){top:68px;max-height:calc(100dvh - 68px)}}

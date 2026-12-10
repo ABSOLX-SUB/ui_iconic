@@ -1,0 +1,24 @@
+/* One shared frame aligns the public navigation, sections, and section rules. */
+body.public-view{--site-frame:1440px;--site-gutter:48px;--site-rule:#e9eaec;--site-section-space:96px}
+body.public-view:is(.motion-home,.site-inner) #public-nav{padding-inline:max(var(--site-gutter),calc((100% - var(--site-frame))/2 + var(--site-gutter)))}
+
+/* Continuous page rails; their overlay never captures a click or drag. */
+body.motion-home .h-sheet:before{content:"";position:absolute;inset:0;max-width:var(--site-frame);margin-inline:auto;border-inline:1px solid var(--site-rule);pointer-events:none;z-index:6;box-sizing:border-box}
+body.motion-home .h-sheet>:is(section,footer){position:relative;border-block:0}
+body.motion-home .h-sheet>:is(section,footer):after{content:"";position:absolute;top:0;left:50%;width:100vw;height:1px;background:var(--site-rule);transform:translateX(-50%);pointer-events:none}
+body.motion-home .h-home :is(.h-section,.ov-section,.ic-vision-wrap){box-sizing:border-box;width:100%;max-width:var(--site-frame);margin-inline:auto;padding-inline:var(--site-gutter);padding-block:var(--site-section-space)}
+body.motion-home .h-home .h-section{border-block:0}
+body.motion-home .h-home .h-footer{padding-inline:max(var(--site-gutter),calc((100% - var(--site-frame))/2 + var(--site-gutter)))}
+body.motion-home .h-home :is(.h-section,.ov-section) :is(.h-section,.ov-section){padding:0;border:0;max-width:none}
+
+/* Standard content sections use the same frame on product and solution pages.
+   Full-bleed photographic heroes and pinned story scenes retain their geometry. */
+body.public-view :is(.cr-section,.ap-section,.ip-section,.sl-section){box-sizing:border-box;max-width:var(--site-frame);width:100%;margin-inline:auto;padding-inline:var(--site-gutter);border-inline:1px solid var(--site-rule);border-top:1px solid var(--site-rule)}
+body.public-view :is(.rp-wrap,.pr-wrap){box-sizing:border-box;max-width:calc(var(--site-frame) - var(--site-gutter)*2);width:calc(100% - var(--site-gutter)*2);margin-inline:auto}
+body.public-view :is(.rp-page,.pr-page)>section:not([class*="hero"]){border-top:1px solid var(--site-rule)}
+body.public-view .cs-page{max-width:var(--site-frame)}
+body.public-view .cs-page .cs-section{padding-inline:var(--site-gutter)}
+body.public-view.site-inner #main>.h-footer{box-sizing:border-box;max-width:var(--site-frame);width:100%;margin-inline:auto;padding-inline:var(--site-gutter);border-inline:1px solid var(--site-rule);border-top:1px solid var(--site-rule)}
+@media(max-width:1050px){body.public-view{--site-gutter:32px;--site-section-space:76px}}
+@media(max-width:760px){body.public-view{--site-gutter:22px;--site-section-space:60px}body.motion-home .h-sheet:before{inset-inline:10px}body.public-view:is(.motion-home,.site-inner) #public-nav{gap:18px}}
+

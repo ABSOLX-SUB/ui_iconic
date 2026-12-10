@@ -1,0 +1,48 @@
+/* Tailwind utilities for the React island; omit preflight to preserve the existing site. */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("../");
+@import "tw-animate-css";
+
+@theme inline {
+  --color-card: #f8fbff;
+  --color-card-foreground: #171717;
+  --color-muted: #edf2fc;
+  --color-muted-foreground: #666;
+  --color-border: #e1e9f2;
+  --animate-marquee: marquee var(--duration, 60s) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 60s) linear infinite;
+}
+@keyframes marquee {to{transform:translateX(calc(-100% - var(--gap)))}}
+@keyframes marquee-vertical {to{transform:translateY(calc(-100% - var(--gap)))}}
+
+.ia-react-wall{min-width:0;width:calc(100% + 80px);margin:6px -40px;position:relative}
+.im-scene{position:relative;overflow:hidden;isolation:isolate;outline-offset:-4px}
+.im-rows{display:flex;flex-direction:column;gap:16px;padding-block:10px}
+.im-marquee{--gap:16px;--duration:65s;display:flex;gap:var(--gap);overflow:hidden;flex-shrink:0}
+.im-vertical{flex-direction:column;height:100%}
+.im-horizontal{flex-direction:row;width:100%}
+.im-marquee-group{display:flex;flex-shrink:0;gap:var(--gap)}
+.im-vertical>.im-marquee-group{flex-direction:column;animation:marquee-vertical var(--duration) linear infinite}
+.im-horizontal>.im-marquee-group{flex-direction:row;animation:marquee var(--duration) linear infinite}
+.im-reverse>.im-marquee-group{animation-direction:reverse}
+.im-row{--duration:65s}.im-row-1{--duration:60s}
+.im-scene:is(:hover,:focus-within) .im-marquee-group,.im-scene[data-paused=true] .im-marquee-group,.im-hover-pause:hover .im-marquee-group{animation-play-state:paused}
+.ia-react-wall .im-card{border:1px solid #fff;border-radius:18px;background:#fff;box-shadow:0 7px 22px #00387914;color:#171717;flex:0 0 300px;width:300px;min-height:220px}
+.ia-react-wall .im-content{padding:24px}
+.ia-react-wall figure{margin:0}
+.ia-react-wall figcaption{display:flex;gap:9px;align-items:center;margin:0}
+.ia-react-wall .im-avatar{height:34px;width:34px;flex-shrink:0;font-size:10px;color:#444}
+.ia-react-wall .im-avatar-agent{color:#444}.ia-react-wall .im-avatar-api{color:#444}
+.ia-react-wall cite{display:block;font-style:normal;font-size:13px;font-weight:600;line-height:1.5}
+.ia-react-wall figcaption div>span{display:block;font-size:11px;color:#666;line-height:1.5;margin-top:2px}
+.ia-react-wall blockquote{padding:0;border:0;margin:18px 0 0;font-size:14px;line-height:1.7;letter-spacing:-.01em;color:#171717}
+@media(max-width:950px){.ia-react-wall{width:calc(100% + 56px);margin-inline:-28px}}
+@media(max-width:700px){.ia-react-wall{width:calc(100% + 46px);margin-inline:-23px}.ia-react-wall .im-card{width:280px;flex-basis:280px}.ia-react-wall .im-content{padding:22px}}
+@media(prefers-reduced-motion:reduce){
+  .im-scene{max-height:460px;overflow-y:auto;mask-image:none;padding:0 24px}
+  .im-row{width:100%;height:auto;overflow:visible}
+  .im-marquee-group{animation:none!important;transform:none}.im-clone{display:none}
+  .im-horizontal>.im-marquee-group{width:100%;flex-direction:column}
+  .ia-react-wall .im-card{min-height:0;width:100%;flex-basis:auto}
+}

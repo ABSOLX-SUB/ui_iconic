@@ -1,0 +1,73 @@
+/* A scripted call scene: readable captions, quiet chrome, no live-call claims. */
+.aj-phone-stage{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;margin:0;padding:20px 20px 14px;background:#f4f4f5;border:1px solid #eeeeef;border-radius:16px;overflow:hidden}
+.aj-phone-stage:before{content:'';position:absolute;inset:12% 5%;z-index:-1;background:radial-gradient(ellipse at 32% 30%,#e7eaff99,transparent 52%),radial-gradient(ellipse at 70% 75%,#f8e5ec80,transparent 58%)}
+.aj-phone{position:relative;display:flex;flex-direction:column;width:324px;max-width:100%;height:492px;padding:12px 14px 10px;border:2px solid #fff;border-radius:30px;background:radial-gradient(ellipse at 12% 0%,#eaf4f3,transparent 46%),radial-gradient(ellipse at 100% 12%,#f6edf7,transparent 45%),linear-gradient(#fafafb,#fff 58%);box-shadow:0 18px 40px -22px #272a3540,0 0 0 1px #dedee533;overflow:hidden;color:#171717;box-sizing:border-box}
+.aj-phone-status{height:21px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:10px;font-weight:600;position:relative}
+.aj-phone-island{display:none}
+.aj-phone-signal{font-size:9px;display:flex;align-items:center;gap:6px}.aj-phone-signal i{width:16px;height:8px;border:1px solid #555;border-radius:2px;background:linear-gradient(90deg,#555 80%,transparent 80%)}
+.aj-phone-contact{display:grid;grid-template-columns:42px 1fr;column-gap:10px;align-items:center;padding:12px 6px 10px;flex-shrink:0}
+.aj-phone-call-label{display:none}
+.aj-phone-avatar{grid-column:1;grid-row:1 / 3;width:40px;height:40px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#f6f5ff,#e0e6f6 48%,#eee0f0);border:1px solid #ffffffcc;border-radius:50%;margin:0}
+.aj-phone-contact>strong{grid-column:2;font-size:16px;letter-spacing:-.025em;font-weight:550;line-height:1.25}
+.aj-phone-contact>span:not(.aj-phone-call-label){grid-column:2;font-size:10px;color:#666;margin-top:2px}
+.aj-phone-language{grid-column:1 / -1;display:flex;justify-content:center;gap:7px;align-items:center;font-size:9px;line-height:1.4;margin-top:10px;color:#5d5d57}.aj-phone-language [lang=si]{font-family:'Noto Sans Sinhala',sans-serif;font-size:10px;color:#171717}
+.aj-phone-messages{display:flex;flex-direction:column;justify-content:safe flex-end;gap:8px;flex:1;min-height:0;padding:8px 1px;overflow-y:auto;scrollbar-width:none}
+.aj-phone-message{background:#f0f0f3;border:1px solid #eaeaec;border-radius:12px 12px 12px 3px;padding:9px 11px;max-width:96%;flex-shrink:0}
+.aj-phone-message.aj-phone-customer{align-self:flex-end;background:#fff;border-color:#deded8;border-radius:12px 12px 3px 12px;box-shadow:0 2px 4px #00000003}
+.aj-phone-speaker{display:block;font-size:8px;line-height:1.4;color:#65655f;margin-bottom:5px}
+.h-home .aj-phone-message p{margin:0;color:#171717;letter-spacing:0;max-width:none}
+.h-home .aj-phone-message p[lang=si]{font-family:'Noto Sans Sinhala','Iskoola Pota',sans-serif;font-size:12px;line-height:1.7;font-weight:400}
+.h-home .aj-phone-message p[lang=en]{font-size:10px;line-height:1.5;color:#626266;margin-top:5px}
+.aj-phone-result{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 0 4px;font-size:9px;line-height:1.4;color:#55554f;flex-shrink:0}
+.aj-phone-result .ui-icon{width:12px;height:12px}
+.aj-phone-controls{display:flex;justify-content:space-evenly;align-items:center;padding:6px 12px 8px;flex-shrink:0}
+.aj-phone-controls>span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f0f0f2;color:#343434}
+.aj-phone-controls .ui-icon{width:16px;height:16px}.aj-phone-controls>.aj-phone-hangup{background:#171717;color:#fff}.aj-phone-hangup svg{transform:rotate(135deg)}
+.aj-phone-home{width:76px;height:3px;flex-shrink:0;background:#171717;border-radius:9px;margin:0 auto}
+.aj-phone-stage figcaption{font-size:10px;line-height:1.6;text-align:center;color:#686862}.aj-phone-stage figcaption span{margin:0 4px}
+@media(prefers-reduced-motion:no-preference){
+ .aj-section[data-journey-playing=true] .aj-phone-slide:not([hidden]) .aj-phone-message{animation:aj-caption-arrive .45s cubic-bezier(.2,.7,.25,1) both;animation-delay:calc(.2s + var(--message-index)*.55s)}
+ .aj-section[data-journey-playing=true] .aj-phone-slide:not([hidden]) .aj-phone-result{animation:aj-caption-arrive .4s ease both;animation-delay:1.8s}
+ @keyframes aj-caption-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:1000px) and (min-width:761px){.aj-card:has(.aj-phone-stage){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px}.aj-phone-stage{padding-inline:12px}}
+@media(max-width:760px){.aj-phone-stage{padding:18px 12px 14px;border-radius:12px}.aj-phone{width:324px;height:520px}.aj-phone-stage figcaption{font-size:9px}}
+@media(max-width:370px){.aj-phone{padding-inline:10px;border-width:2px}.h-home .aj-phone-message p[lang=si]{font-size:11px}.aj-phone-message{padding:9px}}
+
+/* Balance the story and device within a more compact section. */
+.h-home .h-section.aj-section{--site-section-space:48px;padding:48px}
+.aj-heading{margin-bottom:28px;gap:40px}
+.h-home .aj-heading h2{font-size:clamp(34px,3vw,42px)}
+.aj-heading .h-kicker{margin-bottom:16px}
+.aj-nav{margin-bottom:22px;gap:18px}
+.aj-nav button{min-height:62px;gap:9px;padding-top:13px}
+.aj-card:has(.aj-phone-stage){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.aj-copy{padding-block:20px}.aj-panel-meta{margin-bottom:18px}
+.h-home .aj-copy h3{font-size:clamp(27px,2.6vw,34px);max-width:360px;margin-bottom:16px}
+.aj-profile{margin-top:24px}.aj-status{margin-top:20px}
+.aj-story-footer{margin-top:18px;padding-top:16px}
+.aj-phone-messages::-webkit-scrollbar{display:none}
+@media(max-width:1000px){.aj-card:has(.aj-phone-stage){gap:30px}}
+@media(max-width:760px){.h-home .h-section.aj-section{--site-section-space:40px;padding:40px 22px}.aj-heading{margin-bottom:22px}.aj-card:has(.aj-phone-stage){grid-template-columns:1fr;gap:22px}.aj-copy{padding:0}.aj-nav{gap:12px}.h-home .aj-heading h2{font-size:34px}.aj-status{margin-top:16px}}
+
+/* The step selector belongs with the story; the device stands on its own. */
+.aj-workspace{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:72px;align-items:center;max-width:1050px;margin-inline:auto}
+.aj-story{min-width:0;display:flex;flex-direction:column}
+.aj-card{display:block;min-height:0}
+.aj-copy{padding:0;min-height:300px}
+.h-home .aj-copy>p{max-width:460px}
+.aj-profile{margin-top:20px}.aj-status{margin-top:18px}
+.aj-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:24px 0 0}
+.aj-nav button{flex-direction:row;align-items:center;gap:12px;min-height:44px;padding:10px 0;border-top:1px solid #e5e5e1}
+.aj-nav button[aria-selected=true]{border-top-color:#171717}
+.aj-nav strong{font-size:12px}.aj-nav-number{font-size:10px;min-width:16px}
+.aj-story-footer{gap:12px;margin-top:14px;padding-top:14px;border-top:0}
+.aj-progress>span{display:none}
+.aj-story-footer button{padding:10px 16px}
+.aj-phone-stage{background:none;border:0;border-radius:0;padding:0;overflow:visible}
+.aj-phone-stage:before{display:none}
+.aj-phone-stage figcaption{max-width:300px;font-size:9px}
+.aj-phone-gallery{min-width:0;align-self:center}
+.aj-heading{margin-bottom:40px}
+@media(max-width:1050px){.aj-workspace{grid-template-columns:minmax(0,1fr) 310px;gap:40px}.aj-nav{gap:0 18px}.aj-copy{min-height:300px}}
+@media(max-width:760px){.aj-workspace{grid-template-columns:1fr;gap:28px;max-width:480px}.aj-copy{min-height:0}.aj-nav{margin-top:24px}.aj-heading{margin-bottom:28px}.aj-phone-stage{padding:0}.aj-phone-gallery{width:100%}.aj-story-footer{margin-top:10px}.aj-nav strong{font-size:12px}}

@@ -1,0 +1,22 @@
+/* One panel treatment and alignment for every desktop dropdown. */
+@media(min-width:1200px){
+ :is(.site-inner,.motion-home) #public-nav .h-nav-dropdown{position:static}
+ :is(.site-inner,.motion-home) #public-nav .h-dropdown-panel{
+  position:absolute;top:calc(100% - 4px);left:var(--nav-panel-left,16px);
+  z-index:5;border:1px solid #dce5eb;border-radius:20px;background:#fff;
+  box-shadow:0 18px 45px #1227401a;padding:16px;color:#171717;
+  animation:nav-panel-appear .16s ease-out both;
+ }
+ :is(.site-inner,.motion-home) #public-nav .h-solutions-panel{
+  left:50%;transform:translateX(-50%);padding:28px 36px 34px;border-radius:20px;
+ }
+ :is(.site-inner,.motion-home) #public-nav .h-dropdown-panel:before{
+  content:'';position:absolute;inset:-18px 0 auto;height:18px;
+ }
+ :is(.site-inner,.motion-home) #public-nav .h-dropdown-panel a{border-radius:10px}
+ :is(.site-inner,.motion-home) #public-nav .h-dropdown-panel .h-solutions-all{border-radius:0}
+ :is(.site-inner,.motion-home) #public-nav .h-dropdown-panel small{color:#171717}
+ :is(.site-inner,.motion-home) #public-nav .h-nav-dropdown[open]>summary{color:#d3eaff}
+}
+@keyframes nav-panel-appear{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#public-nav .h-dropdown-panel{animation:none!important}}

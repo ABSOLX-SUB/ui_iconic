@@ -1,0 +1,28 @@
+.ui-icon{width:18px;height:18px;flex-shrink:0;vertical-align:middle;display:inline-block}
+.cs-tabs button,.hd-duo-tabs button{display:inline-flex;align-items:center;gap:8px}
+.cs-tabs .ui-icon{width:15px;height:15px}
+.h-dropdown-panel b:has(.ui-icon){display:flex;align-items:center;gap:12px}
+.h-dropdown-panel .ui-icon{width:20px;height:20px}
+.aj-mini-head>strong{display:flex;align-items:center;gap:10px}
+.aj-status .ui-icon{width:14px;height:14px}
+.ip-cap-copy h3 .ui-icon{margin-right:10px}
+.activity-orb{--activity-orb-color:#171717;display:inline-block;width:32px;height:32px;flex-shrink:0;position:relative;vertical-align:middle}
+.activity-orb:before{content:'';position:absolute;inset:8px;border:2px dotted currentColor;border-radius:50%}
+.activity-orb-mounted:before{display:none}
+.activity-orb [data-slot=ai-orb]{position:relative;display:inline-block;width:32px;height:32px}
+.activity-orb [data-slot=ai-orb]>span{position:absolute;inset:0}
+.activity-orb canvas{display:block}
+.aj-demo .activity-orb{--activity-orb-color:#fff;color:#fff}
+.vc-heading>.activity-orb,.vc-launcher>.activity-orb{background:none;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+ .h-dropdown-panel a:hover .ui-icon{animation:ui-cue .3s ease-out both}
+ .cs-wave i{transform-origin:center;animation:studio-cue var(--wave-tempo,1.8s) ease-in-out infinite;animation-delay:calc(var(--bar-index,0)*-83ms);animation-play-state:paused}
+ .cs-direction[data-moving=true] .cs-wave i{animation-play-state:running}
+ .vc-log .vc-message{animation:message-arrive .22s ease-out}
+ @keyframes ui-cue{50%{transform:translateY(-2px)}to{transform:none}}
+ @keyframes studio-cue{0%,100%{transform:scaleY(.42)}25%{transform:scaleY(.78)}52%{transform:scaleY(1)}76%{transform:scaleY(.58)}}
+ @keyframes message-arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+.aj-demo .activity-orb{--activity-orb-color:#171717;color:#171717}
+.cs-wave i{background:#686863}.cs-section :is(button,a):focus-visible{outline-color:#171717}
+.h-home .cs-actions a:hover{background:#333}
