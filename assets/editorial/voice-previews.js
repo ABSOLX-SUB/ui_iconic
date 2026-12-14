@@ -41,15 +41,16 @@ export function bindVoicePreviews(root){
  const play=async (card,{automatic=false}={})=>{
   if(disposed||document.hidden||(automatic&&active===card))return;
   const same=active===card;stop();if(same){status.textContent='Preview stopped · choose a voice';return;}
+  const failed=()=>{if(token!==request||disposed)return;stop();status.textContent='The preview could not load. Please try again.';};
   const token=request;active=card;orbs.update(card,0,[0,0,0],true);card.querySelector('.v-orb-state').textContent='LOADING';card.setAttribute('aria-pressed','true');card.setAttribute('aria-busy','true');card.classList.add('v-loading');card.querySelector('.h-voice-play').textContent='…';status.textContent=library?'Loading voice preview…':'Loading Sinhala greeting…';
   document.dispatchEvent(new CustomEvent('voice-preview-start',{detail:root}));
   try{const AudioContext=window.AudioContext||window.webkitAudioContext;if(AudioContext&&(!automatic||navigator.userActivation?.hasBeenActive)){context??=new AudioContext();if(!source){source=context.createMediaElementSource(audio);analyser=context.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.55;data=new Uint8Array(analyser.frequencyBinCount);source.connect(analyser);analyser.connect(context.destination);}await context.resume();}if(token!==request||disposed)return;
    audio.src=card.dataset.audio;
    audio.onplaying=()=>{if(token!==request)return;card.classList.remove('v-loading');card.removeAttribute('aria-busy');card.classList.add('v-speaking');card.querySelector('.v-orb-state').textContent='SPEAKING';orbs.update(card);card.querySelector('.h-voice-play').textContent='■';status.textContent=`${card.querySelector('strong').textContent} · ${library?'Playing English preview':greeting}`;cancelAnimationFrame(frame);frame=requestAnimationFrame(draw);};
    audio.onended=()=>{if(token!==request)return;stop();status.textContent=library?'Find your next voice · choose another category to listen.':'One greeting. Four delivery styles. Choose another to listen.';};
-   audio.onerror=()=>{if(token!==request)return;stop();status.textContent='The preview could not load. Please try again.';};
+   audio.onerror=failed;
    await audio.play();
-  }catch{if(token!==request||disposed)return;stop();status.textContent='Could not play the preview. Tap the card to try again.';}
+  }catch{failed();}
  };
  const cleanupRail=bindVoiceRail(root,{onLeading:card=>play(card,{automatic:true}),onLeave:stop});
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('v-in-view',entry.isIntersecting)),{threshold:.05});

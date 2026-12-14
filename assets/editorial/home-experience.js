@@ -1,6 +1,5 @@
 import {industryProof} from './industry-proof.js';
 import {siteNav,siteFooter} from './site-chrome.js';
-import {voiceCards,bindVoicePreviews} from './voice-previews.js';
 import {platformOverview,bindOverview} from './platform-overview.js';
 import {developerDetails,bindHomeDetails} from './home-details.js';
 import {startingPoints} from './home-discovery.js';
@@ -12,16 +11,24 @@ import {conversationStories,bindConversationStories} from './conversation-storie
 
 const arrow='';
 const action=(text,href,light=false)=>`<a class="h-button${light?' h-button-light':''}" href="${href}">${text}${arrow}</a>`;
+const downArrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>';
 export const experienceNav=icon=>siteNav(icon,true);
 export function homeExperience(icon){
- const statement='Your words deserve to be heard. Your customers deserve to feel understood. Bring every voice, every language, and every next step closer.';
+ const statement='Give callers a familiar voice, a clear answer and a way to reach your team.';
  return `<div class="h-home">
  <section class="h-journey" aria-labelledby="h-hero-title"><div class="h-stage">
   <div class="p-landscape" data-scene="colombo" aria-hidden="true"><img src="assets/editorial/colombo-hero-v3.png" alt="" width="1672" height="941" fetchpriority="high"><canvas></canvas></div><div class="h-atmosphere" aria-hidden="true"></div>
-  <div class="h-hero-intro"><span class="h-kicker">ICORENIC / THE VOICE OF POSSIBILITY</span><h1 id="h-hero-title">Big conversations.<br>A world of possibility.</h1><p>Build with ICORENIC API. Create in Agent Space. <br>Scale with Enterprise. Made for the way Sri Lanka speaks.</p><div class="h-hero-actions">${action('Explore Agent Space','#product/agents',true)}<button type="button" data-home-scroll="h-platform">Explore the platform <span aria-hidden="true">↓</span></button></div></div>
+  <div class="h-hero-intro">
+   <h1 id="h-hero-title">Big conversations.<br>A world of <em>possibility.</em></h1>
+   <p>Build AI voice agents that answer calls, book appointments<br> and follow up in the languages Sri Lanka speaks.</p>
+   <div class="h-hero-actions">
+    <a class="h-button h-button-light" href="#product/agents">Explore Agent Space <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <button type="button" data-home-scroll="h-platform">Our products ${downArrow}</button>
+   </div>
+  </div>
   <div class="h-manifesto" aria-hidden="true"><span class="h-kicker">ONE PLATFORM. CLOSER CONNECTIONS.</span><p aria-label="${statement}">${statement.split(' ').map((w,i)=>`<span aria-hidden="true" style="--word:${i}">${w} </span>`).join('')}</p><button data-home-scroll="h-platform" type="button">Meet the platform <span aria-hidden="true">↓</span></button></div>
-  <div class="h-hero-foot"><span>CREATED FOR YOUR WORDS.<br>BUILT FOR YOUR BUSINESS.</span><div><span lang="si">සිංහල</span><span lang="ta">தமிழ்</span><span>English</span></div></div>
-  <div class="h-scroll-cue" aria-hidden="true"><span></span>SCROLL TO DISCOVER</div>
+  <div class="h-hero-foot"><div><span lang="si">සිංහල</span><span lang="ta">தமிழ்</span><span>English</span></div></div>
+  <div class="h-scroll-cue" aria-hidden="true">${downArrow} Scroll to discover</div>
  </div></section>
  <div class="h-sheet">${platformOverview()}
  ${conversationStories()}
@@ -55,12 +62,11 @@ export function bindExperience(root,nav){
  const menu=nav.querySelector('#h-mobile-menu'),menuButton=nav.querySelector('.h-menu-button');
  const closeMenu=()=>{menu.hidden=true;menuButton.setAttribute('aria-expanded','false');nav.classList.remove('h-menu-open');};
  const scrollToSection=id=>{closeMenu();nav.querySelectorAll('details').forEach(d=>d.open=false);const el=id==='top'?journey:document.getElementById(id);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(id==='top'?0:85),behavior:reduced.matches?'instant':'smooth'});};
- const {play:playVoice,stop:stopVoice,destroy:destroyVoice}=bindVoicePreviews(root);
- const click=e=>{const target=e.target.closest('button,a');if(!target)return;if(target.hasAttribute('data-home-scroll')){e.preventDefault();scrollToSection(target.dataset.homeScroll);}if(target===menuButton||target.closest('.h-menu-button')){const expanded=menuButton.getAttribute('aria-expanded')!=='true';menu.hidden=!expanded;menuButton.setAttribute('aria-expanded',String(expanded));nav.classList.toggle('h-menu-open',expanded);}if(target.hasAttribute('data-voice-sample'))playVoice(target);};
+ const click=e=>{const target=e.target.closest('button,a');if(!target)return;if(target.hasAttribute('data-home-scroll')){e.preventDefault();scrollToSection(target.dataset.homeScroll);}if(target===menuButton||target.closest('.h-menu-button')){const expanded=menuButton.getAttribute('aria-expanded')!=='true';menu.hidden=!expanded;menuButton.setAttribute('aria-expanded',String(expanded));nav.classList.toggle('h-menu-open',expanded);}};
  on(root,'click',click);on(nav,'click',click);
  on(document,'click',e=>{if(!nav.contains(e.target)){closeMenu();nav.querySelectorAll('details').forEach(d=>d.open=false);}});
  on(document,'keydown',e=>{if(e.key==='Escape'){const wasOpen=!menu.hidden;closeMenu();nav.querySelectorAll('details').forEach(d=>d.open=false);if(wasOpen)menuButton.focus();}});
  on(root,'toggle',e=>{if(e.target.matches('.h-faq details')&&e.target.open)root.querySelectorAll('.h-faq details').forEach(d=>{if(d!==e.target)d.open=false;});},true);
- return ()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();destroyVoice();cleanup.forEach(fn=>fn());nav.classList.remove('h-nav-solid','h-menu-open');};
+ return ()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();cleanup.forEach(fn=>fn());nav.classList.remove('h-nav-solid','h-menu-open');};
 }
 

@@ -20,7 +20,12 @@ export function mountLandscape(host){
   float ratio=u_size.x/u_size.y;
   vec2 cover=vec2(min(1.,ratio/u_aspect),min(1.,u_aspect/ratio));
   vec2 uv=.5+(v_uv-.5)*cover*(.975-u_scroll*.085);
-  uv.x+=max(0.,1.-ratio)*.50*(1.-cover.x);
+  // Keep the Lotus Tower inside the right edge on portrait home screens.
+  float offset=max(0.,1.-ratio)*.50*(1.-cover.x);
+  if(${journey && host.dataset.scene==='colombo'?'true':'false'}){
+   offset=max(0.,1297./1672.-.5-.38*cover.x*.975);
+  }
+  uv.x+=offset;
   uv+=u_pointer*vec2(.012,.006);
   uv.y-=u_scroll*.025;
   // Mask in image coordinates AFTER camera movement so the shore stays still.

@@ -1,0 +1,226 @@
+/* The Colombo skyline frames the headline and actions. */
+.motion-home .h-stage .h-atmosphere {
+ background:linear-gradient(180deg,#002f6c55,#00419244 36%,#00458c20 55%,transparent 69%,#00243c10 77%,#001b38ad);
+}
+.h-home .h-manifesto>p {text-wrap:balance;max-width:17em}
+.h-home .h-manifesto .h-kicker {font-size:11px}
+.h-home .h-manifesto>button {font-size:15px}
+@media(prefers-reduced-motion:no-preference) {
+ .h-stage .h-atmosphere:before {
+  content:"";position:absolute;inset:0;background:#002850;
+  opacity:clamp(0,calc((var(--journey,0) - .12) * 1.6),.66);
+ }
+}
+.motion-home .h-stage .h-hero-intro {
+ top:clamp(128px,18svh,320px);
+ padding-inline:20px;
+}
+.h-home #h-hero-title {
+ font-size:clamp(52px,min(5.55vw,8.9svh),104px);
+ line-height:1.02;
+ letter-spacing:-.059em;
+ font-weight:500;
+ color:#fff;
+}
+.h-home #h-hero-title em {
+ font-family:Georgia,"Times New Roman",serif;
+ font-style:italic;
+ font-weight:400;
+ font-size:1.095em;
+ letter-spacing:-.054em;
+ line-height:.9;
+ color:inherit;
+}
+.h-home .h-hero-intro>p {
+ color:white;
+ margin:clamp(15px,2.25svh,28px) auto clamp(22px,3.2svh,38px);
+ font-size:clamp(16px,1.16vw,20px);
+ letter-spacing:-.018em;
+ font-weight:450;
+ line-height:1.5;
+ text-wrap:balance;
+ text-shadow:0 1px 7px #00336955;
+}
+.h-home .h-hero-actions {gap:12px}
+.h-home .h-hero-actions :is(.h-button,button) {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:14px;
+ min-height:48px;
+ padding:0 22px;
+ border-radius:50px;
+ font-size:14px;
+ line-height:1.2;
+ letter-spacing:-.015em;
+ font-weight:550;
+ white-space:nowrap;
+}
+.h-home .h-hero-actions .h-button-light {background:white;color:#102439;box-shadow:0 5px 18px #00285618}
+.h-home .h-hero-actions button {
+ background:#003e814f;
+ border:1px solid #ffffff91;
+ backdrop-filter:blur(14px);
+ transition:background .2s;
+}
+.h-home .h-hero-actions button:hover {background:#003c7880}
+.h-hero-actions svg {transition:transform .25s}
+.h-hero-actions a:hover svg {transform:translateX(3px)}
+.h-hero-actions button:hover svg {transform:translateY(3px)}
+body.motion-home .h-stage :focus-visible {outline:2px solid white;outline-offset:4px}
+.h-home .h-hero-foot {display:flex;left:clamp(26px,3.5vw,68px);bottom:40px;right:auto}
+.h-home .h-hero-foot>div {display:flex;gap:15px;align-items:center;font-size:14px;font-weight:500;text-shadow:0 1px 5px #001e39}
+.h-hero-foot>div span+span {display:inline-flex;align-items:center;gap:15px}
+.h-hero-foot>div span+span:before {content:"";width:3px;height:3px;background:#ffffffad;border-radius:50%}
+.h-home .h-scroll-cue {font-size:11px;bottom:41px;letter-spacing:.03em;font-weight:450;white-space:nowrap}
+.motion-home .vc-launcher {min-height:52px;padding:7px 19px 7px 8px;gap:8px;font-size:14px;border-color:#ffffff70;box-shadow:0 6px 24px #00264422}
+.motion-home .vc-launcher .activity-orb {width:34px;height:34px}
+@media(min-width:1200px) {
+ body.motion-home #public-nav .h-desktop-nav {margin-inline:auto;gap:34px}
+ body.motion-home #public-nav .h-nav-actions {margin-left:0}
+ body.motion-home #public-nav .h-logo {min-width:211px}
+ body.motion-home #public-nav .h-nav-dropdown>summary {display:flex;align-items:center;gap:7px}
+ body.motion-home #public-nav .h-nav-dropdown>summary:after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.3px 1.3px 0;transform:translateY(-2px) rotate(45deg);opacity:.8;transition:transform .2s}
+ body.motion-home #public-nav .h-nav-dropdown[open]>summary:after {transform:translateY(1px) rotate(225deg)}
+}
+@media(max-width:900px) {
+ .h-home .h-scroll-cue {display:none}
+ .h-home #h-hero-title {font-size:clamp(43px,6.9vw,58px)}
+ .h-home .h-hero-foot {bottom:34px;left:20px}
+}
+@media(max-width:600px) {
+ .motion-home .h-stage .p-landscape {top:38%;mask-image:linear-gradient(transparent,#000 23%)}
+ .motion-home .h-stage .p-landscape img {object-position:72% center}
+ .motion-home .h-stage {background:linear-gradient(#006ad1 0%,#0076de 32%,#0091ee 53%)}
+ .motion-home .h-stage .h-hero-intro {top:max(128px,18svh);padding-inline:16px}
+ .h-home #h-hero-title {font-size:clamp(32px,10.8vw,56px);line-height:1.04}
+ .h-home #h-hero-title em {display:block;line-height:1}
+ .h-home .h-hero-intro>p {font-size:14px;max-width:310px;line-height:1.55;margin:18px auto 22px}
+ .h-home .h-hero-actions {gap:8px;flex-wrap:wrap}
+ .h-home .h-hero-actions :is(.h-button,button) {font-size:13px;min-height:45px;padding:0 15px;gap:7px}
+ .h-home .h-hero-actions svg {width:15px}
+ .h-home .h-hero-foot>div,.h-hero-foot>div span+span {gap:9px;font-size:12px}
+ .h-home .h-hero-foot {bottom:max(33px,env(safe-area-inset-bottom))}
+ .motion-home .vc-launcher {min-height:46px;padding:6px 14px 6px 6px;font-size:13px;gap:5px}
+ .motion-home .vc-launcher .activity-orb {width:30px;height:30px}
+}
+@media(min-width:601px) and (max-height:810px) {
+ .h-home .h-hero-intro>p {margin:14px auto 19px}
+ .h-home #h-hero-title {font-size:min(5.4vw,8.35svh)}
+}
+@media(max-height:720px) and (max-width:600px) {
+ .motion-home .h-stage .p-landscape {top:46%}
+ .motion-home .h-stage .h-hero-intro {top:116px}
+ .h-home #h-hero-title {font-size:clamp(32px,9.8vw,40px)}
+ .h-home .h-hero-intro>p {margin:12px auto 16px}
+}
+@media(max-width:360px) {
+ .h-home .h-hero-actions :is(.h-button,button) {padding-inline:12px;font-size:12px}
+ .h-home .h-hero-actions svg {display:none}
+}
+@media(prefers-reduced-motion:reduce) {
+ .motion-home .h-stage .h-hero-intro {top:auto;min-height:max(640px,100svh);padding-block:max(118px,18svh) 90px}
+ .h-home .h-hero-foot {position:absolute;top:calc(max(640px,100svh) - 64px);bottom:auto;padding:0}
+ .h-home .h-stage {padding:0}
+ .h-home .h-manifesto {padding-block:65px;background:#053963}
+ .h-home .h-stage :is(.h-atmosphere,.p-landscape) {bottom:auto;height:max(640px,100svh)}
+ @media(max-width:600px) {
+  .h-home .h-stage .p-landscape {top:max(260px,39svh);height:calc(max(640px,100svh) - max(260px,39svh))}
+ }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .h-hero-intro>* {animation:ic-intro .65s cubic-bezier(.2,.75,.3,1) backwards}
+ .h-hero-intro h1 {animation-delay:.07s}
+ .h-hero-intro>p {animation-delay:.13s}
+ .h-hero-intro .h-hero-actions {animation-delay:.19s}
+ @keyframes ic-intro {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+
+/* Product selector and connected call flow. */
+.h-home .ov-heading .h-kicker {color:#0061bb;letter-spacing:.14em;font-size:11px;margin-bottom:16px}
+.h-home .ov-heading h2 {font-size:clamp(42px,4.4vw,70px);font-weight:500;line-height:1.05}
+.h-home .ov-heading em {font:italic 1.06em/1 Georgia,serif;letter-spacing:-.05em;color:#0867bb}
+.h-home .ov-heading {margin-bottom:clamp(32px,5svh,56px)}
+.h-home .ov-layout {grid-template-columns:minmax(340px, .84fr) minmax(0,1.48fr);gap:clamp(36px,5vw,80px)}
+.h-home .ov-tabs {gap:0;border-top:1px solid #dee6ef}
+.h-home .ov-tabs button {
+ color:#526276;gap:14px;border-bottom:1px solid #dee6ef;padding:clamp(18px,2.65svh,32px) 0;position:relative;
+}
+.h-home .ov-tabs button:after {content:"";position:absolute;inset:auto 0 -1px;height:2px;background:#1176d6;transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.h-home .ov-tabs button[aria-selected=true]:after {transform:scaleX(1)}
+.h-home .ov-tabs button:is(:hover,[aria-selected=true]) {color:#0b2139}
+.ov-symbol {display:grid;place-items:center;width:44px;height:44px;flex:none;background:#f0f5fa;border-radius:14px;transition:background .25s,color .25s}
+.ov-symbol .ui-icon,.ov-api-path .ui-icon {width:23px;height:23px;color:inherit;display:block}
+.ov-tabs [aria-selected=true] .ov-symbol {background:#096bcb;color:white;box-shadow:0 5px 14px #0066c724}
+.h-home .ov-tabs button>.ov-product-name {font-size:clamp(20px,1.85vw,30px);font-weight:500;letter-spacing:-.04em}
+.h-home .ov-tabs small {font-size:13px;color:#53667a;letter-spacing:0;font-weight:400;margin-top:7px;line-height:1.35}
+.h-home .ov-tab-arrow {font-size:21px;color:#096bcb}
+.h-home .ov-description {max-width:415px;margin-top:0;padding-top:clamp(22px,3svh,36px);min-height:0}
+.h-home .ov-description h3 {font-size:18px;line-height:1.35}
+.h-home .ov-description p {font-size:15px;line-height:1.6;color:#506176;margin:10px 0 14px!important}
+.h-home .ov-description a,.h-home .ov-scene-foot a {color:#005fba;font-weight:550}
+.h-home .ov-description a:hover,.h-home .ov-scene-foot a:hover {text-decoration:underline;text-underline-offset:4px}
+.h-home .ov-panel {border-radius:24px;padding:clamp(20px,3vw,46px);padding-bottom:54px}
+.h-home .ov-panel:before {background:linear-gradient(#045adb16,#05599a14 58%,#003052bd)}
+.h-home .ov-window {box-shadow:0 14px 54px #00336c42;background:#fffffffa}
+.h-home .ov-window-top {font-size:12px;background:#f6f9fc;color:#314153;font-weight:500}
+.h-home .ov-preview-label,.h-home .ov-scene-heading>span,.h-home .ov-panel-bottom,.h-home .ov-message small,.h-home .ov-integration>span {font-size:10px;letter-spacing:.1em}
+.h-home .ov-panel-bottom {inset:auto 26px 5px 30px;flex-direction:row-reverse;justify-content:flex-end;gap:12px;min-height:44px}
+.h-home .ov-panel-bottom button {width:44px;height:44px;background:#07365877}
+.h-home .ov-window :is(.ov-api,.ov-agent) {padding-bottom:64px}
+.h-home .ov-api-path .ui-icon {position:relative;top:2px}
+.h-home .ov-wave-small {height:36px;margin-top:14px}
+.h-home .ov-scene-heading>span,.h-home .ov-message small {color:#0069bc;font-weight:550}
+.h-home .ov-api-path>div {width:26%;max-width:150px;border-radius:15px;box-shadow:0 5px 14px #15365409}
+.h-home .ov-api-path strong,.h-home .ov-context {font-size:13px}
+.h-home .ov-context small {font-size:11px}
+.h-home .ov-api-path .ui-icon {margin:0 auto 8px}
+.h-home .ov-api-path>.ov-engine {background:#066ac8;box-shadow:0 5px 18px #0076d52e}
+.h-home .ov-scene-foot {font-size:12px;letter-spacing:0;color:#5a6a7c}
+.ov-handoff {display:flex;gap:12px;align-items:center;padding:15px;border:1px solid #cde7e3;border-radius:14px;background:#f1faf8}
+.ov-handoff .ui-icon {width:28px;height:28px;padding:5px;background:#007864;color:white;border-radius:50%;flex:none}
+.ov-handoff strong {font-size:14px;font-weight:550;color:#075c52}
+.ov-handoff p {font-size:13px;color:#315750;line-height:1.45}
+@media(max-width:1050px) {
+ .h-home .ov-layout {grid-template-columns:minmax(245px,.72fr) minmax(0,1.25fr);gap:26px}
+ .ov-prefix {display:none}
+ .h-home .ov-preview-label {display:none}
+ .h-home .ov-scene-heading h3 {font-size:26px}
+ .h-home .ov-panel {min-height:0;padding:16px 16px 54px}
+ .h-home .ov-window {min-height:0}
+ .h-home .ov-window :is(.ov-agent,.ov-api) {min-height:420px;padding:22px 16px 65px}
+ .h-home .ov-api-path {gap:4px}
+ .h-home .ov-api-path>div {width:29%;padding:14px 4px}
+ .h-home .ov-api-path strong {font-size:11px;display:block}
+ .h-home .ov-panel-bottom {left:18px;right:14px;font-size:9px}
+ .h-home .ov-scene-foot {left:16px;right:16px;font-size:11px}
+}
+@media(max-width:760px) {
+ .h-home .ov-layout {grid-template-columns:100%}
+ .h-home .ov-heading h2 {font-size:clamp(36px,7vw,46px)}
+ .h-home .ov-heading em {display:block}
+ .h-home .ov-tabs button {flex-direction:column;justify-content:center;gap:10px;padding:15px 0}
+ .h-home .ov-tabs button>.ov-product-name {font-size:clamp(14px,3.8vw,18px);letter-spacing:-.03em;white-space:nowrap}
+ .h-home .ov-tabs small {display:none}
+ .h-home .ov-description {max-width:480px}
+ .h-home .ov-description p {font-size:14px}
+ .h-home .ov-panel {padding:12px 12px 54px;border-radius:20px}
+ .h-home .ov-window :is(.ov-agent,.ov-api) {padding:20px 12px 68px;min-height:390px}
+ .h-home .ov-scene-heading h3 {font-size:24px}
+ .h-home .ov-api-path {margin:22px 0}
+ .h-home .ov-context {font-size:11px}
+ .h-home .ov-context small {font-size:9px}
+ .h-home .ov-panel-bottom {font-size:8px}
+ .h-home .ov-agent-flow {gap:4px}
+ .h-home .ov-api-path strong {font-size:10px}
+ .h-home .ov-scene-foot {gap:6px;font-size:10px;left:12px;right:12px}
+ .ov-handoff {align-items:flex-start;padding:12px;gap:9px}
+ .ov-handoff p {font-size:12px}
+}
+@media(max-width:355px) {
+ .h-home .ov-window-top {font-size:10px}
+ .h-home .ov-dots {display:none}
+ .h-home .ov-context {white-space:normal}
+ .h-home .ov-integration>div {flex-wrap:wrap;gap:4px}
+ .h-home .ov-integration b {padding:5px}
+}
