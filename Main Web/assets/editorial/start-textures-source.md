@@ -1,10 +1,10 @@
 # Product entry texture assets
 
-Created with the built-in image generation tool. Original generated PNGs are preserved in `C:/Users/danus/.codex/generated_images/01a20c2e-477a-7dc2-999f-f4e791d5997f/`. The site uses JPEG encodes at quality 90, 1254 × 1254, with no compositional edits. Product names are live HTML text.
+Created with the built-in image generation tool. The site uses JPEG encodes at quality 90, 1254 × 1254, with no compositional edits. Product names are live HTML text.
 
 ## Creative
 
-Saved asset: `D:/ICORENIC VOICE WEB/assets/editorial/start-creative-texture.jpg`
+Saved asset: `assets/editorial/start-creative-texture.jpg`
 
 Original: `exec-69bc7799-a64d-48bb-8abe-d8827a8328ab.png`
 
@@ -12,7 +12,7 @@ Prompt: Square abstract material photograph for a premium software product tile,
 
 ## Agent
 
-Saved asset: `D:/ICORENIC VOICE WEB/assets/editorial/start-agent-texture.jpg`
+Saved asset: `assets/editorial/start-agent-texture.jpg`
 
 Original: `exec-9be2c326-2427-4b4b-88b7-5b404816f017.png`
 
@@ -20,7 +20,7 @@ Prompt: Square abstract material photograph for a premium software product tile,
 
 ## API
 
-Saved asset: `D:/ICORENIC VOICE WEB/assets/editorial/start-api-texture.jpg`
+Saved asset: `assets/editorial/start-api-texture.jpg`
 
 Original: `exec-d6d4baa9-45bb-40be-a51d-2996b9b17fd6.png`
 
