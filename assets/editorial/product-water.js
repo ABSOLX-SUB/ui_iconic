@@ -1,7 +1,8 @@
 // Animate only the lake. The original image remains the fallback and the skyline.
 export function mountProductWater(root){
  const poster=root.querySelector('img.ps-landscape, img.ip-landscape');
- if(!poster)return Object.assign(()=>{},{setProgress:()=>{}});
+ // data-still: artwork without a lake (Enterprise's illustrated sky) stays as painted.
+ if(!poster||poster.hasAttribute('data-still'))return Object.assign(()=>{},{setProgress:()=>{}});
  const host=poster.parentElement,canvas=document.createElement('canvas');
  canvas.className=`${poster.className} product-water`;
  canvas.setAttribute('aria-hidden','true');

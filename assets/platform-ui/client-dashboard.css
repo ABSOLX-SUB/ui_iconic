@@ -1,0 +1,291 @@
+/* Client Dashboard. Same family as the Enterprise, Agent Space, API and Super Admin dashboards.
+   Loaded after Client Dashboard/styles.css. A client's own brand colour (set in Super Admin) tints the
+   banner, the dark panel and the accents; status colours keep their meaning. */
+body{--cd-accent:#287c83;--cd-tint:#edf7f5;--cd-deep:#13262a;--cd-line:#e6e8e8;--cd-muted:#64696b;--cd-amber:#8f601b;--cd-button:#16191d;--cd-button-text:#fff}
+body.company-branded{--cd-accent:var(--brand-ink);--cd-tint:color-mix(in srgb,var(--brand-color) 7%,white);--cd-deep:color-mix(in srgb,var(--brand-color) 34%,#0b1417);--cd-button:var(--brand-color);--cd-button-text:var(--brand-foreground)}
+
+/* Menu and top bar */
+.sidebar{border-color:var(--cd-line)}
+.sidebar .brand{font-weight:600}
+.sidebar .organization{margin:8px 0 6px;padding:14px 8px;border-color:var(--cd-line)}
+.sidebar .organization strong{font-size:14.5px;font-weight:500}
+.sidebar .organization .org-avatar{width:42px;height:42px}
+.sidebar .organization div>span{font-size:12.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar .nav-label{padding:20px 12px 7px;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--cd-muted)}
+.sidebar .nav-item{min-height:44px;margin:2px 0;border-radius:12px;font-size:14.5px;color:#45494b}
+.sidebar .nav-item:hover{background:#f4f6f6}
+.sidebar .nav-item.active{background:var(--cd-tint);color:var(--cd-accent)}
+.sidebar .nav-item.active>.icon{color:var(--cd-accent)}
+.sidebar .nav-item.active:after{display:none}
+.sidebar .help-card{border-radius:16px;border-color:var(--cd-line);box-shadow:none}
+.sidebar .help-card :is(strong,p,a){font-size:13.5px;line-height:1.5}
+.sidebar .account strong{font-size:14px;font-weight:500}
+.sidebar .account small{font-size:12.5px}
+.sidebar .sidebar-customize{justify-content:center;margin:16px 4px 10px}
+.topbar .breadcrumb{font-size:14px}
+.topbar .environment{font-size:13.5px}
+.topbar .search-button{border-radius:999px;font-size:14px}
+.topbar .icon-button{border-radius:50%}
+
+/* Shared controls */
+:is(#main,#modal,.sidebar) .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 20px;border:1px solid var(--cd-line);border-radius:999px;background:#fff;box-shadow:none;font-size:14px;font-weight:500;line-height:1.4;color:#16191d;transition:background .2s}
+:is(#main,#modal,.sidebar) .button .icon{width:16px;height:16px}
+:is(#main,#modal,.sidebar) .button:hover{background:#f3f5f5}
+:is(#main,#modal) .button.primary{border-color:var(--cd-button);background:var(--cd-button);color:var(--cd-button-text)}
+:is(#main,#modal) .button.primary:hover{background:var(--cd-button);filter:brightness(1.18)}
+#main :is(a,button,select,input,summary):focus-visible,.sidebar :is(a,button,select):focus-visible{outline:2px solid var(--cd-accent);outline-offset:3px}
+
+/* Every page */
+#main.cd-main{max-width:1320px;margin:0 auto;padding:26px 32px 120px;container-type:inline-size;font-size:15px;line-height:1.6}
+#main :is(h1,h2,h3){font-weight:450;text-wrap:balance}
+#main .department-toolbar{flex-wrap:wrap;gap:8px 14px;margin:0 0 18px;font-size:14px}
+#main .department-toolbar select{min-height:42px;padding:8px 36px 8px 16px;border-color:var(--cd-line);border-radius:999px;font-size:14px}
+#main .department-toolbar>span{color:var(--cd-muted)}
+#main .text-link{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:450;color:var(--cd-accent)}
+#main .text-link:hover{text-decoration:underline;text-underline-offset:4px}
+#main .preview-strip{border-color:var(--cd-line);border-radius:14px;font-size:14px}
+#main .page-heading:not(.cd-banner){margin:18px 0 26px}
+#main .page-heading .eyebrow{font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--cd-muted)}
+#main .page-heading h1{margin:4px 0 6px;font-size:clamp(28px,3.4cqi,40px);line-height:1.12;letter-spacing:-.04em;color:#16191d}
+#main .page-heading p{font-size:16px}
+#main .panel,#main .metric{border:1px solid var(--cd-line);border-radius:20px;box-shadow:none}
+#main .panel{padding:28px}
+#main .section-head{gap:16px;padding-bottom:20px}
+#main .section-head h2{font-size:clamp(19px,2cqi,23px);font-weight:450;line-height:1.3;letter-spacing:-.03em}
+#main .section-head p{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--cd-muted)}
+#main :is(.section-head,.company-service-intro,.balance-panel) .eyebrow{display:block;font-size:13.5px;font-weight:400;letter-spacing:0;text-transform:lowercase;color:var(--cd-muted)}
+#main :is(.section-head,.company-service-intro,.balance-panel) .eyebrow:first-letter{text-transform:uppercase}
+#main th{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--cd-muted)}
+#main td{font-size:14px;line-height:1.5}
+#main .table-note{font-size:13px}
+#main .badge{border-radius:999px;font-size:13px}
+#main :is(.definition,.check-row,.service-row,.callout p,.status-strip span,.footnote,.record-item strong,.department-service p,.integration-card p,.feature p){font-size:14px}
+#main :is(.record-item small,.department-service small,.service-row small,.ao-metric span,.ao-agent dt){font-size:13px}
+#main .department-heading h2{font-size:19px}
+#main .department-heading p{font-size:14px}
+#main .department-service strong{font-size:15px;font-weight:500}
+#main .empty h3{font-size:19px}
+#main .empty p{font-size:14.5px}
+#main .ao-empty-note{padding:0;border:0;font-size:15px;color:var(--cd-muted)}
+#main .footer{font-size:13px}
+
+/* Overview banner: the front desk, tinted with the client's colour */
+#main .cd-banner{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;gap:26px;min-height:316px;margin:0;padding:38px 40px 104px;border-radius:26px;color:#fff;
+ background:linear-gradient(90deg,var(--cd-deep),color-mix(in srgb,var(--cd-deep) 86%,transparent) 44%,color-mix(in srgb,var(--cd-deep) 30%,transparent) 78%,color-mix(in srgb,var(--cd-deep) 46%,transparent)),var(--cd-deep) url('../editorial/solution-healthcare.webp') 50% 52%/cover}
+#main .cd-banner .heading-copy{flex:1;min-width:0}
+#main .cd-banner :is(.eyebrow,p){color:#fff}
+#main .cd-banner h1{max-width:13em;margin:6px 0 10px;font-size:clamp(32px,4.3cqi,52px);line-height:1.05;letter-spacing:-.045em;color:#fff}
+#main .cd-banner p{max-width:500px;margin:0}
+#main .cd-banner .company-banner-logo{width:76px;height:76px;padding:8px;border-radius:20px;background:#fff;font-size:26px;color:var(--cd-accent)}
+#main .cd-banner .banner-products{gap:8px;margin-top:22px}
+#main .cd-banner .banner-products button{gap:10px;min-height:40px;padding:8px 16px;border:1px solid #ffffff80;border-radius:999px;background:color-mix(in srgb,var(--cd-deep) 55%,transparent);box-shadow:none;font-size:14px;color:#fff}
+#main .cd-banner .banner-products button:is(:hover,[aria-pressed=true]){border-color:#fff;background:#fff;color:var(--cd-deep)}
+#main .cd-banner .heading-actions{display:flex;flex-flow:row wrap;justify-content:flex-end;flex-shrink:0;gap:10px;max-width:380px;margin:0}
+#main .cd-banner .heading-actions .button{border-color:#ffffff8c;background:color-mix(in srgb,var(--cd-deep) 62%,transparent);color:#fff}
+#main .cd-banner .heading-actions .button:last-child{border-color:#fff;background:#fff;color:#16191d}
+#main .cd-banner .heading-actions .button:hover{filter:none;background:var(--cd-deep)}
+#main .cd-banner .heading-actions .button:last-child:hover{background:#eaf1f1}
+#main .cd-banner :is(a,button):focus-visible{outline-color:#fff}
+
+/* The day in one line, resting on the banner's lower edge */
+#main .vo-brief{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;margin:-66px 24px 20px;padding:24px 28px;border:1px solid var(--cd-line);border-radius:20px;background:#fff;box-shadow:0 14px 40px #10282a14}
+#main .vo-brief .eyebrow{font-size:13.5px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--cd-muted)}
+#main .vo-brief h2{margin:2px 0 4px;font-size:clamp(21px,2.4cqi,27px);line-height:1.25;letter-spacing:-.035em}
+#main .vo-brief p{font-size:15px;color:var(--cd-muted)}
+#main .vo-brief-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#main .vo-period{padding:0;border:0;background:none;font-size:13.5px;color:var(--cd-amber)}
+#main .vo-tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+#main .vo-tools .button{min-height:40px;padding:8px 15px;font-size:13.5px}
+
+/* Overview sections. Each client can reorder or hide these, so every one stands alone. */
+#main .overview-layout{gap:20px}
+#main .vo-dashboard .panel{border:1px solid var(--cd-line);border-radius:20px;box-shadow:none}
+#main .vo-dashboard .section-head h2{font-size:clamp(19px,2cqi,23px);font-weight:450}
+#main .vo-dashboard .section-head p,#main .vo-dashboard .text-link{font-size:14px}
+#main .ao-attention>small{display:block;margin-top:14px;font-size:13px;color:var(--cd-muted)}
+#main .ao-attention .section-head{padding-bottom:14px}
+#main .ao-attention-list a{border-color:var(--cd-line);border-radius:14px}
+#main .ao-attention-list a:hover{background:var(--cd-tint)}
+#main .ao-attention-list strong{font-size:15px;font-weight:500}
+#main .ao-attention-list small{font-size:13.5px}
+
+#main .vo-numbers{padding:0;overflow:hidden}
+#main .vo-numbers :is(.vo-kpis,.vo-performance){gap:0;margin:-1px 0 0 -1px}
+#main .vo-kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#main .vo-numbers a{display:flex;flex-direction:column;min-width:0;min-height:0;border:0;border-top:1px solid var(--cd-line);border-left:1px solid var(--cd-line);border-radius:0;color:inherit;transition:background .2s}
+#main .vo-numbers a:hover{background:var(--cd-tint)}
+#main .vo-numbers a:focus-visible{outline-offset:-4px}
+#main .vo-kpi{padding:26px 28px 22px}
+#main .vo-kpi>div{font-size:14.5px}
+#main .vo-kpi svg{width:21px;height:21px;padding:0;border-radius:0;background:none;stroke:var(--cd-accent)}
+#main .vo-kpi>strong{margin:10px 0 6px;font-size:46px;font-weight:400;line-height:1.05;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#main .vo-kpi>small{font-size:13px;line-height:1.5;color:var(--cd-muted)}
+#main .vo-performance>a{gap:4px;padding:20px 28px;background:#fafbfb}
+#main .vo-performance>a>span{font-size:14px;color:inherit}
+#main .vo-performance strong{font-size:23px;font-weight:450;letter-spacing:-.03em;color:#16191d;font-variant-numeric:tabular-nums}
+#main .vo-performance strong small{font-size:14px}
+#main .vo-performance>a>small{font-size:13px;line-height:1.5;color:var(--cd-muted)}
+
+#main .vo-chart-summary>strong{font-size:34px;font-weight:400;letter-spacing:-.05em;color:#16191d}
+#main .vo-chart-summary strong small{font-size:14px;color:var(--cd-muted)}
+#main :is(.vo-legend,.vo-chart-data,.vo-chart-data td){font-size:13.5px;color:var(--cd-muted)}
+#main .vo-legend i{width:9px;height:9px}
+#main .vo-dashboard .vo-in{background:var(--cd-accent)}
+#main .vo-dashboard .vo-out{background:color-mix(in srgb,var(--cd-accent) 38%,white)}
+#main .vo-bars{gap:4px;background:repeating-linear-gradient(to top,transparent 0 47px,#eef0f0 47px 48px)}
+#main .vo-bar-stack{width:min(80%,26px);border-radius:6px 6px 0 0}
+#main .vo-hour>small{font-size:12px;color:var(--cd-muted)}
+#main .vo-tooltip{border-radius:10px;font-size:13px}
+#main :is(.vo-results,.vo-activity){display:flex;flex-direction:column}
+#main .vo-activity .vo-chart-data{margin-top:auto;padding-top:14px}
+#main .vo-donut-layout{flex:1;flex-direction:column;justify-content:center;gap:20px;min-height:0}
+#main .vo-dashboard .vo-donut{width:156px;height:156px;padding:20px;background:conic-gradient(var(--cd-accent) var(--completed),color-mix(in srgb,var(--cd-accent) 18%,white) 0);transform:none}
+#main .vo-donut>div{gap:0;transform:none}
+#main .vo-donut strong{font-size:38px;font-weight:400;line-height:1.1;letter-spacing:-.05em}
+#main .vo-donut small{font-size:13px;color:var(--cd-muted)}
+#main .vo-outcome-legend{flex:none;width:100%}
+#main .vo-outcome-legend>a{padding:10px 0;border:0;border-top:1px solid var(--cd-line);font-size:14px}
+#main .vo-outcome-legend a>strong{font-weight:500}
+#main .vo-outcome-legend i{width:9px;height:9px}
+#main .vo-dashboard .vo-success{background:var(--cd-accent)}
+#main .vo-dashboard .vo-pending{background:color-mix(in srgb,var(--cd-accent) 18%,white);box-shadow:none}
+#main .vo-outcome-legend p{display:flex;align-items:baseline;gap:8px;margin:0;padding-top:12px;border-top:1px solid var(--cd-line);font-size:14px}
+#main .vo-outcome-legend p>strong{font-size:19px;font-weight:500;color:#16191d}
+#main .vo-caption{font-size:13px;line-height:1.55;color:var(--cd-muted)}
+
+/* From conversation to next step sits on the client's deep colour */
+#main .vo-dashboard .vo-pipeline{border:0;background:var(--cd-deep);color:#fff}
+#main .vo-pipeline :is(h2,.section-head p,.vo-caption,.vo-step-label){color:#fff}
+#main .vo-pipeline :is(.section-head p,.vo-caption){opacity:.82}
+#main .vo-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:6px}
+#main .vo-steps:before{content:'';position:absolute;left:0;right:25%;top:17px;height:2px;background:#ffffff38}
+#main .vo-steps>a{position:relative;min-width:0;padding:0;border:0;border-radius:12px;background:none}
+#main .vo-step-label{flex-direction:column;align-items:flex-start;gap:14px;font-size:14.5px}
+#main .vo-dashboard .vo-step-label b{width:36px;height:36px;border:0;background:#fff;box-shadow:0 0 0 8px var(--cd-deep);font-size:13.5px;font-weight:500;color:var(--cd-deep)}
+#main .vo-steps strong{margin:2px 0 0;font-size:36px;font-weight:400;line-height:1.2;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#main .vo-steps>a:hover .vo-step-label{text-decoration:underline;text-underline-offset:4px}
+#main .vo-pipeline a:focus-visible{outline-color:#fff}
+
+#main .vo-resolution-stats{border:0;border-top:1px solid var(--cd-line);border-bottom:1px solid var(--cd-line);border-radius:0}
+#main .vo-resolution-stats>div{padding:18px 24px;border-color:var(--cd-line)}
+#main .vo-resolution-stats>div:first-child{padding-left:0}
+#main .vo-resolution-stats strong{font-size:34px;font-weight:400;line-height:1.15;letter-spacing:-.04em}
+#main .vo-resolution-stats span{margin-top:2px;font-size:13.5px;color:var(--cd-muted)}
+#main :is(.vo-recent,.vo-resolution) th{font-size:13px}
+#main :is(.vo-recent,.vo-resolution) td{font-size:14px;line-height:1.5}
+#main :is(.vo-recent,.vo-resolution) td strong{font-weight:500}
+#main .vo-result-label{padding:4px 11px;border-radius:999px;font-size:13px;white-space:nowrap}
+#main .vo-dashboard :is(td,.vo-task-list) .button{min-height:38px;padding:7px 15px;font-size:13.5px}
+#main .vo-person>span{width:38px;height:38px;border:0;background:var(--cd-tint);color:var(--cd-accent)}
+#main .vo-person strong{font-size:14px;font-weight:500}
+#main .vo-person small{margin-top:1px;font-size:13px;color:var(--cd-muted)}
+#main .vo-followup-totals strong{font-size:34px;font-weight:400;line-height:1.15;letter-spacing:-.04em}
+#main .vo-followup-totals span{margin-top:2px;font-size:13.5px;letter-spacing:0;color:var(--cd-muted)}
+#main .vo-task-list strong{font-size:15px;font-weight:500}
+#main .vo-task-list :is(small,article>div>span){margin-top:2px;font-size:13.5px}
+#main .vo-task-dot{width:9px;height:9px}
+#main .vo-campaign-bars>div{font-size:14px}
+#main .vo-campaign-bars>div>div{height:8px;border-radius:999px}
+#main .vo-dashboard .vo-campaign-bars i{border-radius:999px;background:var(--cd-accent)}
+#main .vo-campaign-note strong{font-size:34px;font-weight:400;letter-spacing:-.04em}
+#main .vo-campaign-note span{font-size:14px;color:var(--cd-muted)}
+#main .vo-empty>span{color:var(--cd-accent)}
+#main .vo-empty p{font-size:15px;color:var(--cd-muted)}
+#main .vo-empty>a{font-size:14px;color:var(--cd-accent);text-decoration:underline;text-underline-offset:4px}
+
+/* Number cards, forms and account details on the other pages */
+#main .metric{padding:24px}
+#main .metric>div:first-child{font-size:14.5px}
+#main .metric>strong{font-size:38px;font-weight:400;line-height:1.15;letter-spacing:-.045em}
+#main .metric small{font-size:13px;color:var(--cd-muted)}
+#main .ao-metric strong{font-size:38px;font-weight:400;letter-spacing:-.045em}
+#main .company-service-intro h2{font-size:23px}
+#main .organization.large{margin:22px 0 8px}
+#main .organization.large strong{max-width:none;font-size:17px;font-weight:500}
+#main .organization.large span:not(.org-avatar){font-size:14px}
+#main .panel>.button+.text-link{margin-left:16px}
+#main .panel>p:not(.vo-caption){font-size:14.5px}
+#main .callout{border-color:var(--cd-line);border-radius:14px}
+#main .crm-journey>div{border-radius:14px}
+#main .crm-journey strong{font-size:15px;font-weight:500}
+#main .crm-journey p{font-size:14px}
+#main .work-status{border-radius:999px;font-size:13px}
+#main :is(#crm-config-form,[data-ao-filter],#ao-knowledge-test,.call-activity-filters) label:not(.crm-toggle){display:grid;gap:7px;align-content:start;margin:0 0 16px;font-size:14px}
+#main :is(#crm-config-form,[data-ao-filter],#ao-knowledge-test,.call-activity-filters) :is(input:not([type=checkbox]),select,textarea){width:100%;min-height:46px;padding:10px 14px;border:1px solid #d5d9da;border-radius:12px;background:#fff;font-size:14.5px;color:#16191d}
+#main #crm-config-form .crm-test-result :is(span,p){font-size:14px}
+
+/* Pop-ups */
+#modal{border-radius:22px;border-color:var(--cd-line)}
+#modal .modal-head .eyebrow{font-size:13px;font-weight:400;letter-spacing:0;color:var(--cd-muted)}
+#modal .modal-head h2{font-size:26px;font-weight:450}
+#modal :is(.modal-head p,.modal-body>p,.callout p,.record-details p,.footnote,.account-summary p){font-size:14px;line-height:1.6}
+#modal .modal-body label{font-size:14px}
+#modal .modal-body :is(input:not([type=checkbox]),select,textarea){min-height:46px;border-radius:12px;font-size:14.5px}
+#modal .search-result{font-size:15px;border-radius:12px}
+#modal .layout-option{border-color:var(--cd-line);border-radius:14px;box-shadow:none}
+#modal .layout-option.selected{border-color:var(--cd-accent)}
+#modal .layout-option strong{font-size:14.5px;font-weight:500}
+#modal .layout-option small{font-size:13px}
+#modal .layout-metric-options label{font-size:14px}
+#modal .layout-preview{border-color:var(--cd-line);border-radius:18px}
+#modal .layout-preview .eyebrow{font-size:13px;font-weight:400;letter-spacing:0}
+#modal .layout-preview-canvas>div{border-color:var(--cd-line);border-radius:12px;font-size:13.5px}
+#modal .layout-preview p{font-size:13px}
+
+@container (max-width:900px){
+ #main .cd-banner{flex-wrap:wrap}
+ #main .cd-banner .heading-actions{flex-basis:100%;max-width:none;justify-content:flex-start}
+ #main .vo-brief{flex-direction:column;align-items:flex-start}
+ #main .vo-brief-side{align-items:flex-start}
+ #main .vo-tools{justify-content:flex-start}
+ #main .overview-layout{grid-template-columns:minmax(0,1fr)}
+ #main .overview-widget.half{grid-column:1/-1}
+ #main .vo-kpis,#main .vo-performance{grid-template-columns:1fr 1fr}
+}
+@container (max-width:560px){
+ #main .cd-banner{flex-direction:column;gap:18px;padding:26px 22px 94px;border-radius:22px;background:linear-gradient(color-mix(in srgb,var(--cd-deep) 92%,transparent),color-mix(in srgb,var(--cd-deep) 72%,transparent)),var(--cd-deep) url('../editorial/solution-healthcare.webp') 60% 50%/cover}
+ #main .cd-banner .company-banner-logo{width:60px;height:60px;border-radius:16px}
+ #main .cd-banner .heading-actions{flex-basis:auto}
+ #main .vo-brief{margin:-66px 10px 20px;padding:20px}
+ #main .panel:not(.vo-numbers){padding:22px 20px}
+ #main .section-head{flex-wrap:wrap}
+ #main .vo-kpi{padding:20px 18px 16px}
+ #main .vo-kpi>strong{font-size:38px}
+ #main .vo-performance>a{padding:16px 18px}
+ #main .vo-chart-summary{flex-wrap:wrap}
+ #main .vo-bars{gap:2px}
+ #main .vo-steps{grid-template-columns:minmax(0,1fr);gap:18px}
+ #main .vo-steps:before{left:17px;right:auto;top:10px;bottom:20px;width:2px;height:auto}
+ #main .vo-steps>a{display:flex;align-items:center;justify-content:space-between;gap:16px}
+ #main .vo-step-label{flex-direction:row;align-items:center;gap:16px}
+ #main .vo-dashboard .vo-step-label b{box-shadow:0 0 0 5px var(--cd-deep)}
+ #main .vo-steps strong{margin:0;font-size:28px}
+ #main .vo-resolution-stats{grid-template-columns:1fr 1fr}
+ #main .vo-resolution-stats>div{padding:14px 0;border-right:0}
+ #main .vo-resolution-stats>div:nth-child(n+3){border-top:1px solid var(--cd-line)}
+ #main .vo-task-list article{flex-wrap:wrap}
+ #main .vo-task-list article>div{flex-basis:70%}
+ #main .vo-task-list article .button{margin-left:20px}
+}
+
+/* Phones: the menu becomes a labelled row across the top instead of a strip of unlabelled icons */
+@media(max-width:700px){
+ .sidebar{position:sticky;inset:0 0 auto;flex-direction:row;align-items:center;gap:6px;width:100%;height:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--cd-line);overflow:auto hidden;scrollbar-width:none}
+ .sidebar .brand{flex:none;padding:0 6px 0 2px}
+ .sidebar .sidebar-customize{display:none}
+ .sidebar nav{display:flex;gap:4px;margin:0}
+ .sidebar .nav-item{flex:none;gap:8px;min-height:44px;margin:0;padding:9px 15px;border-radius:999px;white-space:nowrap}
+ .sidebar .nav-item span{display:inline}
+ .workspace{margin-left:0}
+ #main.cd-main{padding:18px 16px 130px}
+ #main .department-toolbar>a{margin-left:0}
+ #main .department-grid{grid-template-columns:minmax(0,1fr)}
+ #main .department-service>div,#main .company-service-intro{flex-wrap:wrap}
+ .topbar .breadcrumb{min-width:0;overflow:hidden;white-space:nowrap}
+ .topbar .breadcrumb strong{overflow:hidden;text-overflow:ellipsis}
+ .topbar .top-actions{flex-shrink:0}
+ /* Keep the assistant, drop its label visually so it stops covering the page */
+ .assistant-launcher .soul-launcher-label{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
+ #main .page-heading p{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#main *,.sidebar *{transition:none!important}}

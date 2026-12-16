@@ -1,0 +1,66 @@
+/* Agent Space redesign. Builds on enterprise-redesign.css (.ex-*): same sky, glass and grey
+   story column; these rules add what is particular to this page (.agp-*). */
+.agp-page.ex-page :is(.ap-hero,.ps-hero){background:#0c4fe0}
+.agp-page.ex-page .ex-final{background:#0c4fe0 url('./agent-sky.webp') center 100%/cover no-repeat;padding-top:150px;padding-bottom:230px;align-items:start}
+.agp-page.ex-page .ex-final:before{background:linear-gradient(180deg,#0a3c9e33,transparent 55%)}
+.agp-page.ex-page .ex-final .ap-actions>a:not(.ap-button){color:#fff;font-size:14px;border-bottom:1px solid #ffffff90;padding-bottom:2px}
+.agp-page .ex-case-stage{background:#0c4fe0 url('./agent-sky.webp') 100% 100%/cover no-repeat}
+
+/* Glass rows */
+.agp-run,.agp-stack{display:grid;gap:10px;width:100%}
+.agp-run{max-width:440px}
+.agp-page .ap-mobile-scene.agp-stack{display:none}
+.agp-run-inner>.ex-tag{margin-bottom:8px}
+.agp-row,.agp-card{background:#fffffff2;border:1px solid #fff;color:var(--ex-ink);box-shadow:0 18px 40px -26px #0a2a7a99}
+.agp-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:18px;font-size:13.5px}
+.agp-row strong{font-weight:500;line-height:1.3}
+.agp-row strong small{display:block;font-size:11px;font-weight:400;color:var(--ex-muted)}
+.agp-row em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--ex-muted);text-align:right}
+.agp-avatar,.agp-ico{display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;border-radius:50%}
+.agp-avatar{background:var(--ex-blue);color:#fff;font-size:14px}
+.agp-avatar-dark{background:var(--ex-ink)}
+.agp-ico{border-radius:11px;background:#eef4fb;color:var(--ex-blue)}
+.agp-ico svg{width:17px;height:17px}
+.agp-pill{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:999px;background:#e8f2fd;color:#0b4a8f;font-size:11.5px;white-space:nowrap}
+.agp-pill:not(:has(b)){padding-left:11px}
+.agp-pill b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ex-blue);color:#fff;font-size:10.5px;font-weight:500}
+.agp-card{padding:14px 16px;border-radius:20px}
+.agp-card .ex-row:first-child{border-top:0;padding-top:0}
+.agp-card .ex-row{font-size:12.5px;padding:8px 0}
+.agp-card .ex-say{font-size:12.5px}
+.agp-card .ex-say:first-child{margin-top:0!important}
+.agp-card .ex-say small{display:block;font-size:10.5px;color:var(--ex-muted);margin-bottom:2px}
+.agp-quote{font-size:13px;line-height:1.6;color:var(--ex-muted)}
+.agp-run-body{min-height:212px;display:grid;align-content:center}
+.agp-run-inner{animation:ex-call-in .4s cubic-bezier(.2,.8,.25,1)}
+.agp-profile{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.agp-profile img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.agp-profile strong{display:block;font-size:14px;font-weight:500}
+.agp-profile small{font-size:11px;color:var(--ex-muted)}
+.agp-profile+.ex-row{border-top:1px solid var(--ex-line)!important;padding-top:8px!important}
+.agp-note{margin:2px 0 0!important;font-size:10.5px;color:#eaf2ff;text-align:center}
+.agp-page .ap-flow-scenes{max-width:480px}
+
+/* Workspace ledger: each row opens real parts of Agent Space */
+.site-inner #main .agp-ledger h3 small{display:block;font-size:13px;letter-spacing:0;color:var(--ex-blue);margin-bottom:6px}
+.agp-links{list-style:none;margin:0;padding:0}
+.agp-links a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-bottom:1px dashed #cdd2d9;font-size:14px;color:var(--ex-ink);text-decoration:none;transition:padding-left .2s,color .2s}
+.agp-links li:first-child a{padding-top:2px}
+.agp-links li:last-child a{border-bottom:0}
+.agp-links small{display:block;font-size:12px;color:var(--ex-muted);margin-top:1px}
+.agp-links svg{display:none}
+.agp-links a:after{content:'';width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);flex-shrink:0;opacity:.45;transition:opacity .2s}
+.agp-links a:hover{padding-left:6px;color:var(--ex-blue)}
+.agp-links a:hover:after{opacity:1}
+.agp-links a:focus-visible,.agp-inline:focus-visible{outline:2px solid var(--ex-blue);outline-offset:3px}
+.agp-inline{color:var(--ex-blue);border-bottom:1px solid currentColor;text-decoration:none}
+.agp-timeline{grid-template-columns:repeat(3,minmax(0,1fr))}
+.agp-result small{order:2}
+.agp-result>div{display:flex;flex-direction:column}
+
+@media(max-width:900px){.agp-timeline{grid-template-columns:1fr}.agp-page.ex-page .ex-final{padding-top:90px;padding-bottom:190px}}
+@media(max-width:800px){
+ .agp-run{max-width:none}
+ .agp-page.ex-page .ap-mobile-scene{display:grid;background:#0c4fe0 url('./agent-sky.webp') 20% 100%/cover;padding:18px 12px 60px}
+}
+@media(prefers-reduced-motion:reduce){.agp-run-inner{animation:none}}

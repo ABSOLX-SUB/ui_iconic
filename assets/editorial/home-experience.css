@@ -9,6 +9,7 @@
 @import url('./home-discovery.css');
 @import url('./agent-journey-refined.css');
 @import url('./agent-call-phone.css');
+@import url('./agent-journey-motion.css');
 /* The public homepage: immersive landscape, then a quiet product-led surface. */
 .h-stage:has([data-scene="colombo"]) .h-hero-intro{top:22%}
 .h-stage:has([data-scene="colombo"]) .h-atmosphere:after{display:none}

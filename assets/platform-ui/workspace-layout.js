@@ -5,6 +5,8 @@ export const WORKSPACES={
  api:{name:'API',home:'developer-hub',primary:[['developer-hub','Overview','home'],['api-keys','API keys','code'],['api-usage','Usage','chart'],['api-logs','Request log','book']],tools:[['api-mcp','MCP connections','plug'],['api-playground','Request builder','code'],['api-settings','Connections','plug'],['balance','Billing','chart']],tabs:[['developer-hub','Overview'],['api-mcp','MCP'],['api-keys','API keys'],['api-usage','Usage'],['api-logs','Request log'],['api-settings','Connections']]}
 };
 export const SHARED_WORKSPACE_PAGES={'product-catalog':'Function catalog','product-roadmap':'Proposed roadmap',settings:'Workspace settings','language-tools':'Language tools',connections:'Connections',governance:'Governance',usage:'Local activity',documents:'Documents','knowledge-test':'Knowledge test','product-sheets':'Product sheets',buyers:'Plan requests','try-voice':'Try voice',records:'Records',workspace:'Solution workspace'};
+// API pages that use the sky banner layout (api-dashboard.css).
+const API_LAYOUT=new Set(['developer-hub','api-mcp','api-keys','api-usage','api-logs','api-settings','api-playground','balance']);
 const productKey='icorenic.workspace.product';
 export function readWorkspaceProduct(){try{const saved=sessionStorage.getItem(productKey);return Object.hasOwn(WORKSPACES,saved)?saved:'agent';}catch{return 'agent';}}
 export function rememberWorkspaceProduct(value){try{sessionStorage.setItem(productKey,value);}catch{}}
@@ -36,7 +38,7 @@ export function mountWorkspaceLayout(root,{product,route}){
 
  }
  root.querySelectorAll('.aw-metrics,.ag-metrics').forEach(node=>node.classList.add('ws-metrics'));
- let navigation,back;
+ let navigation,back,bar;
  if(product==='api'){
   root.querySelectorAll('.aw-tabs,nav[aria-label="Developer sections"]').forEach(node=>node.remove());
   navigation=document.createElement('nav');navigation.className='el-tabs ws-api-navigation';navigation.setAttribute('aria-label','API sections');
@@ -45,13 +47,21 @@ export function mountWorkspaceLayout(root,{product,route}){
    if(route===id)link.setAttribute('aria-current','page');navigation.append(link);
   }
   const header=root.querySelector('.ws-page-header');
-  if(header)header.after(navigation);else root.prepend(navigation);
+  if(header&&!API_LAYOUT.has(route))header.after(navigation);else root.prepend(navigation);
   if(route!=='developer-hub'){
    back=document.createElement('a');back.className='ws-api-back';back.href='#developer-hub';back.textContent='← API overview';
    if(header)header.before(back);else navigation.before(back);
   }
+  if(API_LAYOUT.has(route)){
+   root.classList.add('adx');
+   bar=document.createElement('div');bar.className='adx-bar';bar.append(navigation);if(back)bar.append(back);
+   if(header)header.before(bar);else root.prepend(bar);
+   // On narrow screens the tabs scroll sideways, so keep the current one in view.
+   const current=navigation.querySelector('[aria-current]');
+   if(current)navigation.scrollLeft=current.offsetLeft-(navigation.clientWidth-current.offsetWidth)/2;
+  }
  }
- return ()=>{root.classList.remove('ws-content');navigation?.remove();back?.remove();};
+ return ()=>{root.classList.remove('ws-content','adx');navigation?.remove();back?.remove();bar?.remove();};
 }
 
 

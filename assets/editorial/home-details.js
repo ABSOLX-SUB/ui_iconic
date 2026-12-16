@@ -1,6 +1,6 @@
 import {uiIcon} from './ui-icons.js';
 import {mountCodeLoop} from './code-loop.js';
-import {metaballMarkup,mountApiMetaball} from './api-metaball.js';
+import {voiceOrbMarkup,mountVoiceOrb} from './agent-voice-orb.js';
 export {creativeDetails} from './creative-studio.js';
 import {bindCreativeStudio} from './creative-studio.js';
 const snippets={
@@ -123,7 +123,7 @@ export function developerDetails(){return `<section class="hd-developer-band"><d
   <article class="hd-product-card hd-agent-card" aria-labelledby="hd-agent-title">
    <a class="hd-product-name" href="#product/agents"><span class="hd-product-mark hd-agent-mark" aria-hidden="true"></span>ICORENIC Agent Space</a>
    <div class="hd-product-copy"><h3 id="hd-agent-title">Make every conversation count.</h3><p>A familiar welcome, a helpful answer, a clear next step. Shape conversations around your business.</p></div>
-   <div class="hd-agent-demo"><div class="hd-agent-art">${metaballMarkup()}</div><button class="hd-duo-primary hd-agent-start" type="button" data-open-agent-demo>Try a conversation</button><p class="hd-agent-hint">Explore a guided conversation with icorenic.</p><div class="hd-agent-demo-footer"><div><strong>ICORENIC guide</strong><span>Interactive demo</span></div><a href="#product/agents">Explore Agent Space</a></div></div>
+   <div class="hd-agent-demo"><div class="hd-agent-art">${voiceOrbMarkup()}</div><button class="hd-duo-primary hd-agent-start" type="button" data-open-agent-demo>Try a conversation</button><p class="hd-agent-hint">Explore a guided conversation with icorenic.</p><div class="hd-agent-demo-footer"><div><strong>ICORENIC guide</strong><span>Interactive demo</span></div><a href="#product/agents">Explore Agent Space</a></div></div>
   </article>
   <article class="hd-product-card hd-api-card" aria-labelledby="hd-api-card-title">
    <a class="hd-product-name" href="#product/api"><span class="hd-product-mark hd-api-mark" aria-hidden="true"></span>ICORENIC API</a>
@@ -142,7 +142,7 @@ export function developerDetails(){return `<section class="hd-developer-band"><d
  </div></section>`;}
 export function bindHomeDetails(root){
  const controller=new AbortController();let language='javascript',capability=0;
- let disposeMetaball=mountApiMetaball(root);
+ let disposeMetaball=mountVoiceOrb(root);
  const disposeCreative=bindCreativeStudio(root);
  const codeLoop=mountCodeLoop(root,()=>apiSnippet(capability,language),highlightedCode);
  root.addEventListener('click',e=>{

@@ -23,6 +23,22 @@
 .h-home .hd-metaball{display:block;width:250px;max-width:100%;aspect-ratio:1;margin:0;padding:0;border:0;background:transparent;color:#000;cursor:pointer;box-shadow:none;line-height:0}
 .hd-metaball canvas,.hd-metaball svg{display:block;width:100%;height:100%}
 .hd-metaball canvas[hidden]{display:none}
+/* Agent Space voice line: ink on white, one blue accent, hairline borders like the rest of the page */
+.h-home .hd-orb{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;max-width:440px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;box-shadow:none;line-height:1;border-radius:14px}
+.hd-orb canvas{display:block;width:100%;aspect-ratio:2.2}
+.hd-orb:focus-visible{outline:2px solid #026dcc;outline-offset:6px}
+.hd-orb-say{min-height:34px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #e7e7e9;border-radius:17px;background:#fff;font-size:13px;color:#171717;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.25,1)}
+.hd-orb-say[lang=si]{font-family:'Noto Sans Sinhala','Iskoola Pota',sans-serif}
+.hd-orb-say[lang=ta]{font-family:'Noto Sans Tamil','Latha',sans-serif}
+.hd-orb-say.is-in{opacity:1;transform:none}
+.hd-orb-state{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b6b6b}
+.hd-orb-state b{font-weight:500}
+.hd-orb-state i{width:6px;height:6px;border-radius:50%;background:#171717;transition:background .3s}
+.hd-orb[data-phase=speak] .hd-orb-state i{background:#026dcc}
+.hd-orb[data-phase=think] .hd-orb-state i{animation:hd-orb-blink .8s ease-in-out infinite alternate}
+.hd-orb.is-paused .hd-orb-state i{animation:none;background:#b5b5b8}
+@keyframes hd-orb-blink{to{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.hd-orb-state i,.hd-orb-say{animation:none;transition:none}}
 .hd-agent-start{margin-top:14px}
 .h-home .hd-agent-hint{font-size:12px;line-height:1.6;color:#171717;text-align:center;margin:14px 0 26px}
 .hd-agent-demo-footer{border-top:1px solid #ececef;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:20px 0}

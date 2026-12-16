@@ -194,7 +194,15 @@ void main() {
       : "float w = unit;"
   }
   float a = clamp(0.5 - d / w, 0.0, 1.0);
-  gl_FragColor = vec4(uColor.rgb, 1.0) * (uColor.a * a);
+  // Blue gradient: sky blue at the top left, deep brand blue at the bottom right,
+  // with a soft light rim just inside the outline.
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float g = clamp(uv.x * 0.45 + (1.0 - uv.y) * 0.55, 0.0, 1.0);
+  vec3 sky = vec3(0.55, 0.82, 1.0), mid = vec3(0.12, 0.53, 0.96), deep = vec3(0.02, 0.24, 0.68);
+  vec3 col = g < 0.5 ? mix(sky, mid, g * 2.0) : mix(mid, deep, (g - 0.5) * 2.0);
+  float rim = 1.0 - smoothstep(0.0, 14.0 * w, -d);
+  col = mix(col, vec3(0.86, 0.94, 1.0), rim * 0.35);
+  gl_FragColor = vec4(col, 1.0) * (uColor.a * a);
 }
 `
 
@@ -222,7 +230,7 @@ export function mountApiMetaball(root){
   const fallback=()=>{
     release();gl=null;canvas.hidden=true;
     host.querySelector('svg')?.remove();
-    host.insertAdjacentHTML('beforeend',`<svg viewBox="${-VIEW} ${-VIEW} ${VIEW*2} ${VIEW*2}" aria-hidden="true">${Array.from({length:N},()=>'<ellipse fill="#000"/>').join('')}</svg>`);
+    host.insertAdjacentHTML('beforeend',`<svg viewBox="${-VIEW} ${-VIEW} ${VIEW*2} ${VIEW*2}" aria-hidden="true"><defs><linearGradient id="hd-metaball-blue" gradientUnits="userSpaceOnUse" x1="${-VIEW}" y1="${-VIEW}" x2="${VIEW}" y2="${VIEW}"><stop offset="0" stop-color="#8cd1ff"/><stop offset=".5" stop-color="#1f87f5"/><stop offset="1" stop-color="#053dad"/></linearGradient></defs>${Array.from({length:N},()=>'<ellipse fill="url(#hd-metaball-blue)"/>').join('')}</svg>`);
     ellipses=[...host.querySelectorAll('ellipse')];
   };
   const shader=(type,source)=>{

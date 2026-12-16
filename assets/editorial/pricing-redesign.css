@@ -1,0 +1,147 @@
+/* Pricing page. Builds on enterprise-redesign.css (.ex-*) and solution-redesign.css (.slx-*);
+   these rules add what is particular to this page (.prx-*). */
+.pr-page.prx-page{background:#fff;color:var(--ex-ink);font-family:inherit;line-height:inherit}
+body.public-view .prx-page>section{border-top:0}
+.prx-page a{text-decoration:none}
+
+/* Hero: the chosen product's sky, with the product switch resting on its lower edge */
+.prx-page .prx-hero{grid-template-columns:1fr;align-items:end;gap:44px;min-height:max(560px,68svh);padding:150px 5vw 44px;background:#1460e0}
+.prx-page .prx-hero>img{object-position:50% 100%}
+.prx-page .prx-hero:after{background:linear-gradient(90deg,#0a3c9e73,#0a3c9e1f 55%,transparent),linear-gradient(180deg,#0a3c9e4d,transparent 30%)}
+.prx-products{position:relative;z-index:1;justify-self:start;display:flex;gap:4px;padding:5px;border-radius:999px;background:#ffffff38;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #ffffff59}
+.prx-products a{padding:11px 22px;border-radius:999px;font-size:14.5px;color:#fff;transition:background .25s,color .25s}
+.prx-products a:hover{background:#ffffff33;color:#fff}
+.prx-products a[aria-current]{background:#fff;color:var(--ex-ink)}
+.prx-products a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+.prx-plans{padding-block:clamp(60px,7vw,110px) clamp(80px,9vw,130px)}
+
+/* Buttons */
+.prx-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border:0;border-radius:999px;background:var(--ex-ink);color:#fff;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer;transition:background .25s,transform .25s}
+.prx-btn:hover{background:var(--ex-blue);color:#fff}
+.prx-btn:active{transform:scale(.98)}
+.prx-btn:focus-visible{outline:2px solid var(--ex-blue);outline-offset:3px}
+.prx-btn-light{background:#fff;color:var(--ex-ink)}
+.prx-btn-light:hover{background:#fff;color:var(--ex-blue)}
+
+/* Fit: slide the minutes, see the plan */
+.prx-fit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,4vw,70px);padding:clamp(28px,3.6vw,56px);border-radius:32px;background:var(--ex-grey)}
+.site-inner #main .prx-fit h2{margin:0;font-size:clamp(30px,3.2vw,48px);line-height:1.06;letter-spacing:-.04em;font-weight:400;color:var(--ex-ink)}
+.site-inner #main .prx-fit-read{margin:34px 0 0;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.02em;color:var(--ex-ink)}
+.prx-fit-read output{font-size:clamp(46px,5vw,76px);letter-spacing:-.05em;line-height:1;margin-right:.12em;font-variant-numeric:tabular-nums}
+.prx-fit-read small{display:block;margin-top:8px;font-size:14px;letter-spacing:0;color:var(--ex-muted)}
+.prx-slider{margin-top:30px;padding-bottom:34px;position:relative}
+.prx-slider input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+.prx-slider input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ex-blue) var(--prx-p,26%),#d3d8de var(--prx-p,26%))}
+.prx-slider input::-moz-range-track{height:6px;border-radius:3px;background:#d3d8de}
+.prx-slider input::-moz-range-progress{height:6px;border-radius:3px;background:var(--ex-blue)}
+.prx-slider input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:2px solid var(--ex-blue);box-shadow:0 4px 14px #026dcc40;transition:transform .2s}
+.prx-slider input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--ex-blue);box-shadow:0 4px 14px #026dcc40}
+.prx-slider input:active::-webkit-slider-thumb{transform:scale(1.12)}
+.prx-slider input:focus-visible{outline:2px solid var(--ex-blue);outline-offset:6px;border-radius:14px}
+.prx-ticks{position:absolute;left:14px;right:14px;top:34px;height:30px;font-size:12px;color:var(--ex-muted)}
+.prx-ticks span{position:absolute;top:10px;transform:translateX(-50%);white-space:nowrap}
+.prx-ticks span:before{content:'';position:absolute;left:50%;top:-10px;width:1px;height:6px;background:#aeb5bd}
+.prx-fit-answer{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(24px,2.4vw,34px);border-radius:24px;background:#fff}
+.prx-fit-label{font-size:13px;color:var(--ex-blue)}
+.prx-fit-answer strong{margin-top:8px;font-size:clamp(30px,2.8vw,42px);font-weight:400;letter-spacing:-.04em;line-height:1.1;color:var(--ex-ink)}
+.prx-fit-price{margin-top:auto;padding-top:26px;font-size:clamp(34px,3.2vw,48px);letter-spacing:-.045em;line-height:1;color:var(--ex-ink);font-variant-numeric:tabular-nums}
+.prx-fit-price small,.prx-cost b small{font-size:14px;letter-spacing:0;color:var(--ex-muted);margin-left:3px}
+.site-inner #main .prx-fit-answer p{margin:10px 0 22px;font-size:14px;line-height:1.55;color:var(--ex-muted)}
+.prx-approx{margin-right:2px;color:var(--ex-muted)}
+
+/* The price list */
+.prx-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(60px,7vw,110px)}
+.site-inner #main .prx-bar h2{margin:0;font-size:clamp(28px,2.8vw,42px);line-height:1.08;letter-spacing:-.04em;font-weight:400;color:var(--ex-ink)}
+.prx-toggle{display:flex;gap:3px;padding:4px;border-radius:999px;background:var(--ex-grey)}
+.prx-toggle button{padding:9px 18px;border:0;border-radius:999px;background:none;font:inherit;font-size:14px;color:var(--ex-muted);cursor:pointer}
+.prx-toggle button[aria-pressed=true]{background:#fff;color:var(--ex-ink);box-shadow:0 1px 4px #16191d1f}
+.prx-toggle button:focus-visible{outline:2px solid var(--ex-blue);outline-offset:2px}
+.prx-ledger{margin-top:28px;border-top:1px solid var(--ex-ink)}
+.prx-ledger-head,.prx-row{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1.1fr) minmax(0,.7fr) minmax(0,1.5fr) 178px;gap:24px;align-items:center;padding-inline:clamp(12px,1.4vw,22px)}
+.prx-ledger-head{padding-block:14px;font-size:12.5px;color:var(--ex-muted);border-bottom:1px solid var(--ex-line)}
+.prx-row{position:relative;padding-block:24px;border-bottom:1px solid var(--ex-line);transition:background .35s}
+.prx-row:hover{background:#f7f8fa}
+.prx-row.is-fit{background:#eef5fd}
+.prx-row.is-fit:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ex-blue)}
+.prx-name{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px}
+.site-inner #main .prx-name h3{margin:0;font-size:clamp(21px,1.8vw,26px);font-weight:400;letter-spacing:-.03em;color:var(--ex-ink)}
+.site-inner #main .prx-name p{grid-column:1/-1;margin:5px 0 0;font-size:14px;line-height:1.5;color:var(--ex-muted)}
+.prx-tag{justify-self:start;padding:4px 10px;border-radius:999px;background:var(--ex-blue);color:#fff;font-size:11.5px}
+.prx-k{display:none}
+.prx-cell b{font-weight:400;font-size:18px;letter-spacing:-.01em;color:var(--ex-ink);font-variant-numeric:tabular-nums}
+.prx-cost b{font-size:24px;letter-spacing:-.03em}
+.prx-billed{display:block;margin-top:2px;font-size:12.5px;color:var(--ex-muted)}
+.prx-act{justify-self:end}
+.prx-act .prx-btn{min-width:170px}
+.prx-row:not(.is-fit) .prx-btn{background:none;color:var(--ex-ink);box-shadow:inset 0 0 0 1px #c9cfd6}
+.prx-row:not(.is-fit) .prx-btn:hover{background:var(--ex-ink);color:#fff;box-shadow:none}
+.prx-includes{display:flex;gap:28px;align-items:baseline;margin-top:30px;font-size:14px;color:var(--ex-muted)}
+.prx-includes>span{flex-shrink:0;color:var(--ex-ink)}
+.prx-includes ul{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0;padding:0;list-style:none}
+.prx-includes li:before{content:'';display:inline-block;width:5px;height:5px;margin:0 9px 2px 0;border-radius:50%;background:var(--ex-blue)}
+.site-inner #main .prx-page .ex-fine{margin:26px 0 0;max-width:760px}
+
+/* API rates and estimator */
+.prx-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ex-ink)}
+.prx-rate{display:flex;flex-direction:column;align-items:flex-start;padding:30px clamp(18px,2.2vw,36px) 10px 0}
+.prx-rate+.prx-rate{padding-left:clamp(18px,2.2vw,36px);border-left:1px solid var(--ex-line)}
+.prx-rate-kind{font-size:13px;color:var(--ex-blue)}
+.site-inner #main .prx-rate h3{margin:6px 0 0;font-size:clamp(21px,1.8vw,26px);font-weight:400;letter-spacing:-.03em;color:var(--ex-ink)}
+.prx-rate-price{margin-top:26px;font-size:clamp(46px,4.8vw,72px);line-height:1;letter-spacing:-.05em;color:var(--ex-ink);font-variant-numeric:tabular-nums}
+.prx-rate-price small{display:block;margin-top:8px;font-size:14px;letter-spacing:0;color:var(--ex-muted)}
+.site-inner #main .prx-rate p{margin:22px 0 0;font-size:15px;line-height:1.6;color:var(--ex-muted)}
+.prx-rate ul,.prx-ent-list{margin:16px 0 26px;padding:0;list-style:none;font-size:14.5px;color:var(--ex-ink)}
+.prx-rate li,.prx-ent-list li{padding:9px 0;border-top:1px solid var(--ex-line)}
+.prx-rate .prx-btn{margin-top:auto}
+.prx-estimate{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,4vw,70px);margin-top:clamp(60px,7vw,100px);padding:clamp(28px,3.6vw,56px);border-radius:32px;background:var(--ex-grey)}
+.site-inner #main .prx-estimate h2{margin:0;font-size:clamp(28px,2.8vw,42px);line-height:1.08;letter-spacing:-.04em;font-weight:400;color:var(--ex-ink)}
+.site-inner #main .prx-estimate>div>p{margin:16px 0 0;font-size:15px;color:var(--ex-muted)}
+.prx-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.prx-fields label{display:grid;gap:8px;font-size:13.5px;color:var(--ex-muted)}
+.prx-fields :is(select,input){width:100%;height:52px;padding:0 16px;border:1px solid #cfd5dc;border-radius:14px;background:#fff;font:inherit;font-size:16px;color:var(--ex-ink)}
+.prx-fields :is(select,input):focus-visible{outline:2px solid var(--ex-blue);outline-offset:1px}
+.prx-total{margin-top:16px;padding:clamp(22px,2.4vw,32px);border-radius:24px;background:#fff}
+.prx-total>span{font-size:13px;color:var(--ex-blue)}
+.prx-total output{display:block;margin-top:6px;font-size:clamp(44px,4.8vw,72px);line-height:1.05;letter-spacing:-.05em;color:var(--ex-ink);font-variant-numeric:tabular-nums}
+.site-inner #main .prx-total p{margin:10px 0 0;font-size:14px;color:var(--ex-ink)}
+.prx-total small{display:block;margin-top:4px;font-size:12.5px;color:var(--ex-muted)}
+
+/* Enterprise */
+.prx-ent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,90px);align-items:stretch}
+.site-inner #main .prx-ent h2{margin:0;font-size:clamp(34px,3.6vw,54px);line-height:1.05;letter-spacing:-.045em;font-weight:400;color:var(--ex-ink)}
+.site-inner #main .prx-ent .ex-sub{margin:20px 0 0;max-width:480px}
+.prx-ent-list{margin:30px 0 30px;max-width:480px}
+.prx-ent-list li:last-child{border-bottom:1px solid var(--ex-line)}
+.prx-ent-card{display:flex;flex-direction:column;align-items:flex-start;min-height:480px;padding:clamp(26px,3vw,44px);border-radius:32px;background:#1460e0 50% 100%/cover no-repeat;color:#fff}
+.prx-ent-card>span{font-size:14px}
+.prx-ent-card strong{margin-top:10px;font-size:clamp(44px,5vw,76px);font-weight:400;letter-spacing:-.05em;line-height:1}
+.site-inner #main .prx-ent-card p{margin:14px 0 26px;font-size:15px;color:#fff}
+
+/* Closing */
+.prx-page .prx-final{background-color:#0b57d0;background-position:center 18%}
+.prx-page .prx-final:before{background:linear-gradient(180deg,#0a3c9e59,#0a3c9e33)}
+.site-inner #main .prx-final-copy{margin:18px 0 0;max-width:460px;font-size:16px;line-height:1.65;color:#eef3fb}
+
+@media(max-width:1000px){
+ .prx-fit,.prx-estimate,.prx-ent,.prx-rates{grid-template-columns:1fr}
+ .prx-rate+.prx-rate{padding-left:0;border-left:0;border-top:1px solid var(--ex-line)}
+ .prx-ledger-head{display:none}
+ .prx-row{grid-template-columns:1fr 1fr 1.4fr;gap:16px 14px;padding-block:22px}
+ .prx-name,.prx-act{grid-column:1/-1}
+ .prx-act{justify-self:stretch}
+ .prx-act .prx-btn{width:100%}
+ .prx-k{display:block;font-size:12px;color:var(--ex-muted)}
+ .prx-includes{flex-direction:column;gap:10px}
+}
+@media(max-width:650px){
+ .prx-page .prx-hero{padding:130px 22px 26px;min-height:520px}
+ .prx-products{justify-self:stretch}
+ .prx-products a{flex:1;padding:11px 8px;text-align:center;font-size:13.5px}
+ .prx-fit,.prx-estimate{padding:22px;border-radius:24px}
+ .prx-ticks span:nth-child(odd){display:none}
+ .prx-bar{flex-direction:column;align-items:flex-start}
+ .prx-fields{grid-template-columns:1fr}
+ .prx-ent-card{min-height:380px}
+}
+.site-inner #main .prx-fields :is(select,input){font-size:16px;color:var(--ex-ink)}

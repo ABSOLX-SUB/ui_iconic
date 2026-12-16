@@ -1,0 +1,98 @@
+/* "A simple call": a story column and a desk scene where the call's lines rise
+   out of the phone as glass caption cards, newest at the bottom. */
+.aj-track{position:relative}
+/* The call happens in one framed photo: a phone mid-call on a sunlit oak table.
+   The story sits on the bright left; the cards rise from the phone on the right. */
+.aj-workspace{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:56px;align-items:center;width:100%;max-width:1180px;margin-inline:auto;padding:48px 56px;border-radius:32px;
+ background:#eaf2fb url('./call-scene.webp') 70% 100%/cover no-repeat;box-shadow:0 30px 80px -50px #1d4f8a59}
+.aj-workspace:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#f5f9fef2 0%,#f5f9fed9 30%,#f5f9fe00 52%)}
+.aj-pinned .aj-workspace{position:sticky;top:var(--aj-top,96px)}
+.aj-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Story */
+.aj-byline{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.aj-byline img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.aj-byline strong{display:block;font-size:12px;font-weight:550;color:#171717;line-height:1.3}
+.aj-byline span{display:block;font-size:11px;color:#6b716b;line-height:1.5}
+.aj-timeline{min-height:212px}
+.aj-step .aj-panel-meta{margin-bottom:14px}
+.h-home .aj-step h3{font-size:clamp(27px,2.5vw,34px);font-weight:450;line-height:1.14;letter-spacing:-.035em;color:#171717;margin:0 0 14px;max-width:420px}
+.h-home .aj-step>p{font-size:15px;line-height:1.75;color:#5c635d;max-width:430px;margin:0}
+.aj-nav{display:grid;grid-template-columns:1fr;gap:0;margin:20px 0 0}
+.aj-nav button{position:relative;flex-direction:row;align-items:center;gap:14px;min-height:42px;padding:10px 0;border-top:1px solid #1717171a;color:#6f6a63}
+.aj-nav button[aria-selected=true]{color:#171717;border-top-color:#1717171a}
+.aj-nav button:hover{color:#171717;border-top-color:#1717171a}
+.aj-nav strong{font-size:13px;font-weight:500}
+.aj-nav time{margin-left:auto;font-size:11px;font-variant-numeric:tabular-nums;color:#7d776f}
+.aj-nav-bar{position:absolute;left:0;top:-1px;height:2px;width:calc(var(--p,0)*100%);background:#026dcc;border-radius:2px;pointer-events:none}
+.aj-nav button[aria-selected=false] .aj-nav-bar{background:#9cc3ea}
+
+/* Scene: the photo's phone is the speaker; the floating layer spans the panel's right side. */
+.aj-scene{position:static;height:560px;margin:0;--tx:0;--ty:0;--push:0}
+.aj-float{position:absolute;top:0;bottom:0;left:44%;right:0;perspective:1100px;perspective-origin:62% 70%;mask-image:linear-gradient(transparent 0,transparent 13%,#000 34%)}
+.aj-stack{position:absolute;left:62%;bottom:50%;width:min(400px,72%);transform-style:preserve-3d;transform-origin:50% 100%;
+ transform:translateX(-50%) rotateX(calc(11deg - var(--ty)*5deg)) rotateY(calc(var(--tx)*7deg)) scale(calc(1 + var(--push)*.03));transition:transform .5s cubic-bezier(.2,.8,.25,1)}
+
+/* Glass caption cards */
+.aj-note{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;padding:14px 18px 10px 14px;border-radius:24px;
+ background:#ffffffb8;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid #e6ebf1;
+ box-shadow:0 22px 44px -22px #17345a47,0 2px 8px #17345a0f,inset 0 1px 0 #fff;color:#171717;
+ transform:translate3d(0,var(--y,0),0);opacity:1;filter:none;
+ transition:transform .75s cubic-bezier(.18,.9,.22,1),opacity .45s,filter .55s}
+.aj-note:not(.is-in){opacity:0;transform:translate3d(0,70px,-140px) scale(.8);filter:blur(10px)}
+.aj-note.is-far{opacity:0;visibility:hidden}
+.aj-note.is-in{animation:aj-pop .75s cubic-bezier(.18,.9,.22,1)}
+.aj-note-icon{grid-row:1 / 3;width:42px;height:42px;border-radius:12px;overflow:hidden;display:grid;place-items:center;align-self:start;margin-top:2px}
+.aj-note.is-agent .aj-note-icon{background:linear-gradient(150deg,#2f8ff2,#0753b8);box-shadow:inset 0 1px 0 #ffffff59}
+.aj-note.is-agent .aj-note-icon i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bfe0ff 45%,#6fb0f5);box-shadow:0 0 10px #ffffffa0}
+.aj-note.is-agent.is-typing .aj-note-icon i{animation:aj-orb .9s ease-in-out infinite alternate}
+.aj-note-icon img{width:100%;height:100%;object-fit:cover}
+.aj-note.is-result .aj-note-icon{background:linear-gradient(150deg,#45c46b,#1f9a4b);color:#fff}
+.aj-note.is-result .aj-note-icon .ui-icon{width:20px;height:20px}
+.aj-note-body{min-width:0}
+.aj-note-body header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:3px}
+.aj-note-body strong{font-size:14px;font-weight:600;letter-spacing:-.01em;color:#141414}
+.aj-note-body time{font-size:10px;font-style:italic;letter-spacing:.06em;text-transform:uppercase;color:#8d8d8d;flex-shrink:0}
+.h-home .aj-note-body p{margin:0;max-width:none}
+.h-home .aj-note-body p[lang=si]{font-family:'Noto Sans Sinhala','Iskoola Pota',sans-serif;font-size:13.5px;line-height:1.6;color:#1b1b1b}
+.h-home .aj-note-body p[lang=en]{font-size:11.5px;line-height:1.5;color:#5d5d5d;margin-top:3px}
+.h-home .aj-note.is-result .aj-note-body p:not([lang]){font-size:14px;line-height:1.5;color:#1b1b1b}
+.aj-note-sign{grid-column:2;justify-self:end;font-size:10px;letter-spacing:.04em;color:#9b9b9b;margin-top:2px}
+.aj-note-typing{display:none;gap:4px;padding:6px 0 4px}
+.aj-note-typing i{width:6px;height:6px;border-radius:50%;background:#8f8f93;animation:aj-dot 1s ease-in-out infinite}
+.aj-note-typing i:nth-child(2){animation-delay:.15s}.aj-note-typing i:nth-child(3){animation-delay:.3s}
+.aj-note.is-typing .aj-note-typing{display:flex}
+.aj-note.is-typing .aj-note-body p{display:none}
+.aj-note.is-in:not(.is-typing) .aj-note-body p[lang=si]{animation:aj-say .7s cubic-bezier(.2,.8,.25,1) both}
+.aj-note.is-in:not(.is-typing) .aj-note-body p[lang=en]{animation:aj-say .6s .3s cubic-bezier(.2,.8,.25,1) both}
+
+
+@keyframes aj-pop{0%{filter:blur(10px)}60%{filter:blur(0)}}
+@keyframes aj-orb{to{transform:scale(1.25);box-shadow:0 0 16px #fff}}
+@keyframes aj-dot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-3px);opacity:1}}
+@keyframes aj-say{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+
+@media(prefers-reduced-motion:reduce){
+ .aj-note,.aj-stack{transition:none!important;animation:none!important}
+ .aj-note *{animation:none!important}
+}
+@media(max-width:1180px){.aj-workspace{gap:36px}}
+@media(max-width:999px){
+ .aj-workspace{grid-template-columns:1fr;max-width:680px;gap:30px;padding:36px 32px 0;background:#f1f6fc}
+ .aj-workspace:before{display:none}
+ .aj-scene{position:relative;height:620px;margin:0 -32px;background:url('./call-scene.webp') 80% 100%/cover no-repeat}
+ .aj-float{left:0}
+ .aj-stack{left:50%;bottom:44%;width:min(400px,88%)}
+ .aj-timeline{min-height:0}
+}
+@media(max-width:620px){
+ .aj-workspace{padding:28px 20px 0;border-radius:24px}
+ .aj-scene{height:580px;margin:0 -20px;background-position:84% 100%}
+ .aj-stack{width:92%;bottom:40%}
+ .aj-note{grid-template-columns:36px minmax(0,1fr);column-gap:10px;padding:12px 14px 8px 12px;border-radius:20px}
+ .aj-note-icon{width:36px;height:36px;border-radius:10px}
+ .aj-note-body strong{font-size:13px}
+ .h-home .aj-note-body p[lang=si]{font-size:12.5px}
+ .h-home .aj-note-body p[lang=en]{font-size:10.5px}
+ .aj-nav time{display:none}
+}

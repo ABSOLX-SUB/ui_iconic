@@ -1,0 +1,123 @@
+/* Agent Space overview (#agent-home). Same family as the Enterprise dashboard, in Agent Space teal.
+   .aov-* is this page only; the .ag-* rules here restyle the shared agent list and templates inside .aov.
+   Breakpoints are container queries, because the sidebar makes the viewport a poor guide to the width. */
+.aov{--aov-panel:var(--cw-panel,#fff);--aov-text:var(--cw-text,#171717);--aov-muted:var(--cw-muted,#657078);--aov-line:var(--cw-line,#e7e7e7);--aov-accent:var(--wp-accent,#287c83);--aov-tint:var(--wp-tint,#edf7f5);--aov-solid:#1f7078;container-type:inline-size;padding-bottom:20px;color:var(--aov-text);font-size:15px;line-height:1.6}
+body.workspace-ui .aov :is(h1,h2){font-weight:450;text-wrap:balance}
+body.workspace-ui .aov .aov-sheet{background:var(--aov-panel);border:1px solid var(--aov-line);border-radius:20px}
+body.workspace-ui .aov :is(a,button):focus-visible{outline:2px solid var(--aov-accent);outline-offset:3px}
+
+/* Page switch */
+body.workspace-ui .aov .aov-tabs{display:inline-flex;max-width:100%;gap:3px;margin-bottom:20px;padding:4px;border:1px solid var(--aov-line);border-radius:999px;background:var(--aov-panel);overflow-x:auto;scrollbar-width:none}
+body.workspace-ui .aov .aov-tabs a{padding:9px 18px;border-radius:999px;font-size:13.5px;line-height:1.5;white-space:nowrap;color:var(--aov-muted);text-decoration:none;transition:background .2s,color .2s}
+body.workspace-ui .aov .aov-tabs a:hover{color:var(--aov-text)}
+body.workspace-ui .aov .aov-tabs a[aria-current]{background:var(--aov-tint);color:var(--aov-accent)}
+
+/* Buttons */
+body.workspace-ui.creator-workspace.site-workspace:not(.public-view) .aov :is(.aov-btn,.cw-button){display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 20px;border:1px solid var(--cw-primary,#171717);border-radius:999px;background:var(--cw-primary,#171717);color:var(--cw-on-primary,#fff);font:inherit;font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+body.workspace-ui.creator-workspace.site-workspace:not(.public-view) .aov :is(.aov-btn,.cw-button):hover{background:color-mix(in srgb,var(--cw-primary,#171717) 82%,var(--cw-on-primary,#fff));border-color:transparent}
+body.workspace-ui.creator-workspace.site-workspace:not(.public-view) .aov .aov-btn-light{background:#fff;border-color:#fff;color:#16191d}
+body.workspace-ui.creator-workspace.site-workspace:not(.public-view) .aov .aov-btn-light:hover{background:#e8f5f3;border-color:#e8f5f3}
+body.workspace-ui .aov :is(.aov-btn,.cw-button) svg{width:17px;height:17px}
+
+/* Banner, with the live counts resting on its lower edge */
+body.workspace-ui .aov .aov-banner{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;min-height:268px;padding:38px 40px 96px;border-radius:26px;background:linear-gradient(90deg,#0a3c9e99,#0a3c9e40 60%,transparent),#1f6fc4 url('../editorial/agent-sky.webp') 50% 88%/cover;color:#fff}
+body.workspace-ui .aov .aov-kicker{font-size:13px;color:#fff}
+body.workspace-ui .aov .aov-banner h1{margin:8px 0 10px;font-size:clamp(34px,4.8cqi,52px);line-height:1.05;letter-spacing:-.045em;color:#fff}
+body.workspace-ui .aov .aov-banner p{margin:0;font-size:16px;line-height:1.6;color:#fff}
+body.workspace-ui .aov .aov-banner .aov-btn{flex-shrink:0}
+body.workspace-ui .aov .aov-banner a:focus-visible,body.workspace-ui .aov .aov-banner button:focus-visible{outline-color:#fff}
+body.workspace-ui .aov .aov-metrics{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:-62px 24px 0;box-shadow:0 14px 40px #10283a14}
+body.workspace-ui .aov .aov-metric{position:relative;display:flex;flex-direction:column;padding:22px 24px 20px;border-left:1px solid var(--aov-line);color:inherit;text-decoration:none;transition:background .2s}
+body.workspace-ui .aov .aov-metric:first-child{border-left:0;border-radius:19px 0 0 19px}
+body.workspace-ui .aov .aov-metric:last-child{border-radius:0 19px 19px 0}
+body.workspace-ui .aov .aov-metric:hover{background:var(--aov-tint)}
+body.workspace-ui .aov .aov-metric i{position:absolute;right:20px;top:21px;color:var(--aov-accent);line-height:0}
+body.workspace-ui .aov .aov-metric i svg{width:20px;height:20px}
+body.workspace-ui .aov .aov-metric span{padding-right:30px;font-size:14px;line-height:1.5}
+body.workspace-ui .aov .aov-metric strong{display:flex;align-items:center;min-height:50px;margin:6px 0 2px;font-size:42px;font-weight:400;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--aov-text)}
+body.workspace-ui .aov .aov-metric small{font-size:13px;line-height:1.5;color:var(--aov-muted)}
+body.workspace-ui .aov .aov-metric.is-off strong{gap:9px;font-size:19px;letter-spacing:-.02em;color:var(--wp-amber,#946118)}
+body.workspace-ui .aov .aov-metric.is-off strong:before{content:'';width:9px;height:9px;flex-shrink:0;border:2px solid currentColor;border-radius:50%}
+
+/* Section headings */
+body.workspace-ui .aov .aov-head,body.workspace-ui .aov .ag-section-title{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 18px;padding:0;border:0}
+body.workspace-ui .aov :is(.aov-head,.ag-section-title,.aov-start)>h2{margin:0;font-size:clamp(20px,2.3cqi,24px);line-height:1.25;letter-spacing:-.03em;color:var(--aov-text)}
+body.workspace-ui .aov .aov-head>a{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;font-size:14px;color:var(--aov-accent);text-decoration:none}
+body.workspace-ui .aov .aov-head>a:hover{text-decoration:underline;text-underline-offset:4px}
+body.workspace-ui .aov .aov-head>a svg{width:15px;height:15px}
+body.workspace-ui .aov .ag-section-title>span{font-size:14px;color:var(--aov-muted)}
+body.workspace-ui .aov :is(.aov-section,.ag-start){margin:46px 0 0;padding:0}
+
+/* First steps beside the activity still to come */
+body.workspace-ui .aov .aov-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;margin-top:20px}
+body.workspace-ui .aov :is(.aov-start,.aov-activity){padding:28px}
+body.workspace-ui .aov .aov-steps{margin-top:16px}
+body.workspace-ui .aov .aov-steps a{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) 18px;gap:16px;align-items:center;padding:13px 0;color:inherit;text-decoration:none}
+body.workspace-ui .aov .aov-steps b{position:relative;z-index:1;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--aov-tint);color:var(--aov-accent);font-size:13.5px;font-weight:500;transition:background .2s,color .2s}
+body.workspace-ui .aov .aov-steps a:hover b{background:var(--aov-solid);color:#fff}
+body.workspace-ui .aov .aov-steps a:not(:last-child):after{content:'';position:absolute;left:20px;top:50%;height:100%;width:2px;background:var(--aov-accent);opacity:.25}
+body.workspace-ui .aov .aov-steps strong{display:block;font-size:15.5px;font-weight:500;line-height:1.45;letter-spacing:-.01em}
+body.workspace-ui .aov .aov-steps small{display:block;margin-top:2px;font-size:13.5px;line-height:1.5;color:var(--aov-muted)}
+body.workspace-ui .aov .aov-steps svg{width:17px;height:17px;color:var(--aov-muted);transition:transform .25s,color .2s}
+body.workspace-ui .aov .aov-steps a:hover svg{transform:translateX(3px);color:var(--aov-accent)}
+body.workspace-ui .aov .aov-activity{display:flex;flex-direction:column}
+/* Empty ruled chart area: lines only, no invented bars */
+body.workspace-ui .aov .aov-quiet{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:214px}
+body.workspace-ui .aov .aov-quiet:before{content:'';align-self:stretch;flex:1;min-height:58px;max-height:87px;margin-bottom:22px;background:repeating-linear-gradient(180deg,var(--aov-line) 0 1px,transparent 1px 28px)}
+body.workspace-ui .aov .aov-quiet strong{font-size:17px;font-weight:500;line-height:1.4;letter-spacing:-.015em}
+body.workspace-ui .aov .aov-quiet p{max-width:400px;margin:4px 0 18px;font-size:14.5px;line-height:1.6;color:var(--aov-muted)}
+
+/* Your agents */
+body.workspace-ui .aov .ag-empty{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:2px 20px;align-items:center;min-height:0;margin:0;padding:26px 28px;border:1px solid var(--aov-line);border-radius:20px;background:var(--aov-panel);text-align:left}
+body.workspace-ui .aov .ag-empty>svg{grid-row:1/3;width:56px;height:56px;margin:0;padding:15px;border-radius:17px;background:var(--aov-tint);color:var(--aov-accent)}
+body.workspace-ui .aov .ag-empty h2{align-self:end;margin:0;font-size:19px;line-height:1.35;letter-spacing:-.025em}
+body.workspace-ui .aov .ag-empty p{grid-column:2;align-self:start;max-width:none;margin:0;font-size:14.5px;line-height:1.55;color:var(--aov-muted)}
+body.workspace-ui .aov .ag-empty .cw-button{grid-column:3;grid-row:1/3;margin:0}
+body.workspace-ui .aov .ag-agent-list{display:block;border:1px solid var(--aov-line);border-radius:20px;background:var(--aov-panel);overflow:hidden}
+body.workspace-ui .aov .ag-agent-row{margin:0;padding:18px 24px;border:0;border-radius:0;background:none;box-shadow:none}
+body.workspace-ui .aov .ag-agent-row+.ag-agent-row{border-top:1px solid var(--aov-line)}
+body.workspace-ui .aov .ag-agent-name a{font-size:16px;font-weight:500}
+body.workspace-ui .aov .ag-agent-name small{font-size:13.5px;line-height:1.5}
+body.workspace-ui .aov .ag-avatar{background:var(--aov-tint);color:var(--aov-accent)}
+
+/* Templates: one sheet in four columns */
+body.workspace-ui .aov .ag-template-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--aov-line);border-radius:20px;background:var(--aov-panel);overflow:hidden}
+body.workspace-ui .aov .ag-template{display:flex;flex-direction:column;align-items:flex-start;min-height:0;padding:26px 24px 22px;border:0;border-left:1px solid var(--aov-line);border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .2s}
+body.workspace-ui .aov .ag-template:first-child{border-left:0}
+body.workspace-ui .aov .ag-template:is(:hover,:focus-visible){transform:none;border-color:var(--aov-line);box-shadow:none;background:var(--aov-tint)}
+body.workspace-ui .aov .ag-template:focus-visible{outline-offset:-4px;border-radius:20px}
+body.workspace-ui .aov .ag-template-symbol{display:block;width:auto;height:auto;margin:0 0 20px;padding:0;background:none;color:var(--aov-accent);line-height:0}
+body.workspace-ui .aov .ag-template-symbol svg{width:26px;height:26px}
+body.workspace-ui .aov .ag-template>strong{margin:0;font-size:17px;font-weight:500;line-height:1.35;letter-spacing:-.02em}
+body.workspace-ui .aov .ag-template>p{margin:8px 0 22px;font-size:14px;line-height:1.6;color:var(--aov-muted)}
+body.workspace-ui .aov .ag-template-link{display:inline-flex;align-items:center;gap:7px;width:auto;margin-top:auto;padding:0;border:0;font-size:14px;font-weight:500;color:var(--aov-accent)}
+body.workspace-ui .aov .ag-template-link svg{width:15px;height:15px;color:inherit}
+
+@container (max-width:860px){
+ body.workspace-ui .aov .aov-pair{grid-template-columns:1fr}
+ body.workspace-ui .aov .aov-metrics{grid-template-columns:1fr 1fr}
+ body.workspace-ui .aov .aov-metric:nth-child(n){border-radius:0}
+ body.workspace-ui .aov .aov-metric:nth-child(odd){border-left:0}
+ body.workspace-ui .aov .aov-metric:nth-child(n+3){border-top:1px solid var(--aov-line)}
+ body.workspace-ui .aov .aov-metrics{overflow:hidden}
+ body.workspace-ui .aov .ag-template-grid{grid-template-columns:1fr 1fr}
+ body.workspace-ui .aov .ag-template:nth-child(odd){border-left:0}
+ body.workspace-ui .aov .ag-template:nth-child(n+3){border-top:1px solid var(--aov-line)}
+}
+@container (max-width:560px){
+ body.workspace-ui .aov .aov-tabs a{padding:9px 13px;font-size:13px}
+ body.workspace-ui .aov .aov-banner{flex-direction:column;padding:26px 22px 92px;border-radius:22px}
+ body.workspace-ui .aov .aov-metrics{margin:-62px 10px 0}
+ body.workspace-ui .aov .aov-metric{padding:18px 16px 16px}
+ body.workspace-ui .aov .aov-metric i{right:14px;top:18px}
+ body.workspace-ui .aov .aov-metric.is-off strong{font-size:16px}
+ body.workspace-ui .aov :is(.aov-start,.aov-activity){padding:22px 20px}
+ body.workspace-ui .aov .ag-empty{grid-template-columns:1fr;padding:24px 20px}
+ body.workspace-ui .aov .ag-empty>*{grid-column:1!important;grid-row:auto!important;justify-self:start}
+ body.workspace-ui .aov .ag-empty h2{margin-top:14px}
+ body.workspace-ui .aov .ag-empty .cw-button{margin-top:16px}
+ body.workspace-ui .aov .ag-section-title{flex-direction:column;gap:2px}
+ body.workspace-ui .aov .ag-template-grid{grid-template-columns:1fr}
+ body.workspace-ui .aov .ag-template{border-left:0}
+ body.workspace-ui .aov .ag-template+.ag-template{border-top:1px solid var(--aov-line)}
+}

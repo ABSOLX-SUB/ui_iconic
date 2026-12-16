@@ -1,0 +1,7 @@
+* text=auto
+*.ps1 text eol=crlf
+*.blend binary
+*.webp binary
+*.woff2 binary
+*.mp3 binary
+*.wav binary

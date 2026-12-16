@@ -1,0 +1,247 @@
+/* API dashboard: all API pages plus Billing. Same family as the Enterprise and Agent Space dashboards.
+   workspace-layout.js adds .adx to #main on these routes. Code always sits on ink, in both themes.
+   Breakpoints are container queries, because the sidebar makes the viewport a poor guide to the width. */
+#main.adx{--adx-panel:var(--cw-panel,#fff);--adx-text:var(--cw-text,#171717);--adx-muted:var(--cw-muted,#657078);--adx-line:var(--cw-line,#e7e7e7);--adx-accent:var(--wp-accent,#426eab);--adx-tint:var(--wp-tint,#edf3fb);--adx-ink:#0f1c30;--adx-ink-line:#2a3a52;--adx-ink-text:#e6edf7;--adx-ink-muted:#a9b8cd;container-type:inline-size;font-size:15px;line-height:1.6;color:var(--adx-text)}
+body.workspace-ui #main.adx :is(.aw-page,.suite-page){max-width:1160px;margin-inline:auto;padding-top:0}
+body.workspace-ui #main.adx :is(h2,h3){font-weight:450;text-wrap:balance}
+body.workspace-ui #main.adx :is(a,button):focus-visible{outline:2px solid var(--adx-accent);outline-offset:3px}
+body.workspace-ui #main.adx .adx-sheet{background:var(--adx-panel);border:1px solid var(--adx-line);border-radius:20px}
+
+/* Page switch */
+body.workspace-ui #main.adx .adx-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+body.workspace-ui #main.adx .ws-api-navigation{position:relative;top:auto;z-index:auto;display:flex;min-width:0;gap:3px;margin:0;padding:4px;border:1px solid var(--adx-line);border-radius:999px;background:var(--adx-panel);box-shadow:none;overflow-x:auto;scrollbar-width:none}
+body.workspace-ui #main.adx .ws-api-navigation a{display:block;min-height:0;padding:9px 18px;border:0;border-radius:999px;font-size:13.5px;line-height:1.5;white-space:nowrap;color:var(--adx-muted);text-decoration:none;transition:background .2s,color .2s}
+body.workspace-ui #main.adx .ws-api-navigation a:hover{color:var(--adx-text)}
+body.workspace-ui #main.adx .ws-api-navigation a[aria-current]{background:var(--adx-tint)}
+body.workspace-ui #main.adx .ws-api-navigation a:focus-visible{outline-offset:-2px}
+body.workspace-ui #main.adx .ws-api-back{flex-shrink:0;margin:0;font-size:13.5px}
+
+/* Banner */
+body.workspace-ui #main.adx .ws-page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;min-height:200px;margin:0 0 26px;padding:36px 40px 40px;border:0;border-radius:26px;background:linear-gradient(90deg,#0b3685b3,#0b368566 55%,#0b368526),#2a6fc0 url('../editorial/api-sky.webp') 50% 80%/cover;color:#fff}
+body.workspace-ui #main.adx .ws-header-copy .ws-eyebrow{margin:0;font-size:13px;font-weight:500;letter-spacing:0;color:#fff}
+body.workspace-ui #main.adx .ws-page-header h1{margin:8px 0 10px;font-family:"Icorenic Display",Inter,"Noto Sans Sinhala","Noto Sans Tamil",Arial,sans-serif;font-size:clamp(32px,4.6cqi,50px)!important;font-weight:450!important;line-height:1.08;letter-spacing:-.045em;color:#fff;text-wrap:balance}
+body.workspace-ui #main.adx .ws-page-header p{max-width:560px;font-size:16px!important;line-height:1.6;color:#fff}
+body.workspace-ui #main.adx .ws-header-actions{max-width:none}
+body.workspace-ui #main.adx .ws-page-header :is(a,button):focus-visible{outline-color:#fff}
+body.workspace-ui #main.adx[data-polish-route=developer-hub] .ws-page-header{min-height:262px;margin-bottom:0;padding-bottom:104px;background-position:0 0,50% 100%}
+
+/* Buttons */
+body.workspace-ui #main.adx :is(.aw-button,.btn){display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 20px;border:1px solid var(--cw-control-line,#d5d9dd);border-radius:999px;font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;filter:none;transition:background .2s,border-color .2s}
+body.workspace-ui #main.adx :is(.aw-button,.btn) svg{width:16px;height:16px}
+body.workspace-ui #main.adx :is(.aw-button,.btn):hover{background:var(--adx-tint)}
+body.workspace-ui #main.adx :is(.aw-button.is-primary,.btn.dark){background:var(--cw-primary,#171717);border-color:var(--cw-primary,#171717);color:var(--cw-on-primary,#fff)}
+body.workspace-ui #main.adx :is(.aw-button.is-primary,.btn.dark):hover{background:color-mix(in srgb,var(--cw-primary,#171717) 82%,var(--cw-on-primary,#fff))}
+body.workspace-ui #main.adx .ws-header-actions .aw-button{border-color:#ffffff8c;background:#0b36854d;color:#fff}
+body.workspace-ui #main.adx .ws-header-actions .aw-button:hover{background:#0b368599}
+body.workspace-ui #main.adx .ws-header-actions .aw-button:last-child{border-color:#fff;background:#fff;color:#16191d}
+body.workspace-ui #main.adx .ws-header-actions .aw-button:last-child:hover{background:#e6effb}
+
+/* Shared pieces */
+body.workspace-ui #main.adx .adx-section{margin:46px 0 0}
+body.workspace-ui #main.adx .adx-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;margin:0 0 18px}
+body.workspace-ui #main.adx :is(.adx-head,.aw-section-heading,.aw-panel,.panel,.section-gap)>h2{margin:0;font-size:clamp(20px,2.2cqi,23px);line-height:1.3;letter-spacing:-.03em;color:var(--adx-text)}
+body.workspace-ui #main.adx .adx-head>p{margin:0;font-size:14px;color:var(--adx-muted)}
+body.workspace-ui #main.adx .adx-head>:last-child{margin-left:auto}
+body.workspace-ui #main.adx .adx-link{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--adx-accent);text-decoration:none}
+body.workspace-ui #main.adx .adx-link:hover{text-decoration:underline;text-underline-offset:4px}
+body.workspace-ui #main.adx .adx-link svg{width:15px;height:15px}
+body.workspace-ui #main.adx .aw-status{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:1.5;color:var(--wp-amber,#946118)}
+body.workspace-ui #main.adx .aw-status:before{content:'';width:8px;height:8px;flex-shrink:0;border:1.5px solid currentColor;border-radius:50%}
+body.workspace-ui #main.adx table .aw-status{color:var(--adx-muted)}
+body.workspace-ui #main.adx .aw-footnote{margin:18px 0 0!important;font-size:13px!important;line-height:1.65;color:var(--adx-muted)}
+body.workspace-ui #main.adx .aw-muted{font-size:14px;line-height:1.65}
+body.workspace-ui #main.adx .adx-go{color:var(--adx-muted);line-height:0}
+body.workspace-ui #main.adx .adx-go svg{width:17px;height:17px;transition:transform .25s,color .2s}
+body.workspace-ui #main.adx a:hover>.adx-go svg{transform:translateX(3px);color:var(--adx-accent)}
+
+/* Overview: the integration brief rests on the banner's lower edge */
+body.workspace-ui #main.adx .adx-brief{position:relative;margin:-72px 24px 0;padding:24px 26px 26px;box-shadow:0 14px 40px #10203a14}
+body.workspace-ui #main.adx .adx-brief-line{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 12px 12px 20px;border-radius:14px;background:var(--adx-ink)}
+body.workspace-ui #main.adx .adx-brief-line code{min-width:0;padding:0;background:none;font:13.5px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--adx-ink-text)}
+body.workspace-ui #main.adx .adx-brief-line .aw-button{flex-shrink:0;border-color:#fff;background:#fff;color:#16191d}
+body.workspace-ui #main.adx .adx-brief-line .aw-button:hover{background:#e6effb}
+
+/* Assistants: one sheet in five columns */
+body.workspace-ui #main.adx .adx-clients{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:hidden}
+body.workspace-ui #main.adx .adx-clients a{position:relative;display:flex;flex-direction:column;padding:24px 22px;border-left:1px solid var(--adx-line);color:inherit;text-decoration:none;transition:background .2s}
+body.workspace-ui #main.adx .adx-clients a:first-child{border-left:0}
+body.workspace-ui #main.adx .adx-clients a:hover{background:var(--adx-tint)}
+body.workspace-ui #main.adx .adx-clients a:focus-visible{outline-offset:-4px;border-radius:20px}
+body.workspace-ui #main.adx .adx-clients a>svg{width:25px;height:25px;margin-bottom:30px;color:var(--adx-accent)}
+body.workspace-ui #main.adx .adx-clients strong{font-size:16px;font-weight:500;line-height:1.4;letter-spacing:-.015em}
+body.workspace-ui #main.adx .adx-clients small{font-size:13.5px;line-height:1.5;color:var(--adx-muted)}
+body.workspace-ui #main.adx .adx-clients .adx-go{position:absolute;right:20px;top:28px}
+
+/* Usage ledger: figures above, activity and products below, all on one sheet */
+body.workspace-ui #main.adx :is(.adx-ledger,.adx-usage-strip){overflow:hidden}
+body.workspace-ui #main.adx .adx-usage-strip{margin-bottom:20px}
+body.workspace-ui #main.adx .adx-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+body.workspace-ui #main.adx .adx-metrics section{display:flex;flex-direction:column;padding:22px 24px 20px;border-left:1px solid var(--adx-line)}
+body.workspace-ui #main.adx .adx-metrics section:first-child{border-left:0}
+body.workspace-ui #main.adx .adx-metrics span{font-size:14px;line-height:1.5}
+body.workspace-ui #main.adx .adx-metrics strong{margin:8px 0 6px;font-size:40px;font-weight:400;line-height:1.15;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--adx-text)}
+body.workspace-ui #main.adx .adx-metrics small{font-size:13px;line-height:1.5;color:var(--adx-muted)}
+body.workspace-ui #main.adx .adx-ledger-row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);border-top:1px solid var(--adx-line)}
+body.workspace-ui #main.adx :is(.adx-activity,.adx-products){padding:26px 24px}
+body.workspace-ui #main.adx .adx-products{border-left:1px solid var(--adx-line)}
+body.workspace-ui #main.adx .adx-ledger h3{margin:0;font-size:17px;font-weight:500;line-height:1.4;letter-spacing:-.02em}
+body.workspace-ui #main.adx .adx-activity{display:flex;flex-direction:column}
+body.workspace-ui #main.adx .adx-activity-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+/* Empty ruled chart area: lines only, no invented bars */
+body.workspace-ui #main.adx .adx-quiet{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+body.workspace-ui #main.adx .adx-quiet:before{content:'';align-self:stretch;flex:1;min-height:58px;max-height:87px;margin-bottom:22px;background:repeating-linear-gradient(180deg,var(--adx-line) 0 1px,transparent 1px 28px)}
+body.workspace-ui #main.adx .adx-quiet strong{font-size:16px;font-weight:500;line-height:1.4}
+body.workspace-ui #main.adx .adx-quiet p{max-width:420px;margin:4px 0 14px;font-size:14px;line-height:1.6;color:var(--adx-muted)}
+body.workspace-ui #main.adx .adx-products>a{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--adx-line);color:inherit;font-size:15px;text-decoration:none}
+body.workspace-ui #main.adx .adx-products>a:hover span{text-decoration:underline;text-underline-offset:4px}
+body.workspace-ui #main.adx .adx-products>a svg{width:20px;height:20px;color:var(--adx-accent)}
+body.workspace-ui #main.adx .adx-products>a b{font-weight:400;color:var(--adx-muted)}
+body.workspace-ui #main.adx .adx-products>h3+a{margin-top:8px}
+body.workspace-ui #main.adx .adx-products>p{margin:16px 0 0;font-size:13px;line-height:1.6;color:var(--adx-muted)}
+
+/* Speech models */
+body.workspace-ui #main.adx .adx-models{display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+body.workspace-ui #main.adx .adx-model{position:relative;display:flex;flex-direction:column;padding:28px;color:inherit;text-decoration:none;transition:background .2s}
+body.workspace-ui #main.adx .adx-model+.adx-model{border-left:1px solid var(--adx-line)}
+body.workspace-ui #main.adx .adx-model:hover{background:var(--adx-tint)}
+body.workspace-ui #main.adx .adx-model:focus-visible{outline-offset:-4px;border-radius:20px}
+body.workspace-ui #main.adx .adx-model-icon{margin-bottom:26px;color:var(--adx-accent);line-height:0}
+body.workspace-ui #main.adx .adx-model-icon svg{width:30px;height:30px}
+body.workspace-ui #main.adx .adx-model>strong{font-size:20px;font-weight:450;line-height:1.35;letter-spacing:-.03em}
+body.workspace-ui #main.adx .adx-model>p{margin:4px 0 24px;font-size:14.5px;line-height:1.6;color:var(--adx-muted)}
+body.workspace-ui #main.adx .adx-model-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-top:auto}
+body.workspace-ui #main.adx .adx-model-meta code{padding:5px 11px;border-radius:8px;background:var(--adx-ink);font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--adx-ink-text)}
+body.workspace-ui #main.adx .adx-model>.adx-go{position:absolute;right:28px;top:34px}
+
+/* Panels, notices, tables and empty states on the inner pages */
+body.workspace-ui #main.adx :is(.aw-panel,.panel){padding:28px;border:1px solid var(--adx-line);border-radius:20px;background:var(--adx-panel);box-shadow:none}
+body.workspace-ui #main.adx .aw-page>.aw-panel{margin-bottom:20px}
+body.workspace-ui #main.adx :is(.aw-panel,.panel)>p:not(.aw-footnote){font-size:14.5px;line-height:1.65}
+body.workspace-ui #main.adx .aw-notice{gap:14px;margin:0 0 30px;padding:16px 20px;border:0;border-radius:16px;background:var(--adx-tint);font-size:14.5px;line-height:1.6;color:var(--adx-text)}
+body.workspace-ui #main.adx .aw-notice>svg{width:21px;height:21px;color:var(--adx-accent)}
+body.workspace-ui #main.adx .aw-badge{gap:8px;padding:6px 13px;border-radius:999px;font-size:13px}
+body.workspace-ui #main.adx .aw-count{margin-left:8px;padding:2px 10px;border:0;border-radius:999px;background:var(--adx-tint);font-size:14px;letter-spacing:0;color:var(--adx-accent)}
+body.workspace-ui #main.adx .aw-search{max-width:260px;padding:0 16px;border-radius:999px;background:var(--adx-panel)}
+body.workspace-ui #main.adx .aw-search:focus-within{outline:2px solid var(--adx-accent);outline-offset:2px}
+body.workspace-ui #main.adx .aw-search input{min-height:42px;font-size:14px;outline:0}
+body.workspace-ui #main.adx :is(.aw-table-wrap,.table-wrap){border:1px solid var(--adx-line);border-radius:20px;background:var(--adx-panel);box-shadow:none}
+body.workspace-ui #main.adx :is(.aw-table-wrap,.table-wrap) th{padding:15px 22px;background:none;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--adx-muted)}
+body.workspace-ui #main.adx :is(.aw-table-wrap,.table-wrap) td{padding:18px 22px;font-size:14px}
+body.workspace-ui #main.adx .aw-table-wrap td>strong{font-size:15px}
+body.workspace-ui #main.adx .aw-table-wrap td>small{font-size:13px}
+body.workspace-ui #main.adx .aw-table-wrap td code{font-size:12.5px}
+body.workspace-ui #main.adx .aw-table-wrap table+.aw-empty{border-top:1px solid var(--adx-line)}
+body.workspace-ui #main.adx .aw-empty{min-height:240px;padding:40px 24px}
+body.workspace-ui #main.adx #aw-key-results>.aw-empty{border:1px solid var(--adx-line);border-radius:20px;background:var(--adx-panel)}
+body.workspace-ui #main.adx .aw-empty>svg{width:54px;height:54px;margin-bottom:18px;padding:14px;border-radius:17px;background:var(--adx-tint);color:var(--adx-accent)}
+body.workspace-ui #main.adx .aw-empty h3{margin:0 0 6px;font-size:19px;font-weight:450;letter-spacing:-.025em}
+body.workspace-ui #main.adx .aw-empty p{max-width:420px;margin:0 0 20px;font-size:14.5px;line-height:1.6}
+body.workspace-ui #main.adx .aw-empty p:last-child{margin-bottom:0}
+body.workspace-ui #main.adx .aw-copy{min-height:38px;font-size:13.5px;border-radius:999px;padding:6px 13px}
+body.workspace-ui #main.adx .aw-connection-row>span:first-child{gap:14px;font-size:15px}
+body.workspace-ui #main.adx .aw-connection-row svg{width:20px;height:20px;color:var(--adx-accent)}
+body.workspace-ui #main.adx .aw-connection-row:last-child{border-bottom:0;min-height:54px;align-items:flex-end}
+body.workspace-ui #main.adx .aw-setting-row{gap:18px}
+body.workspace-ui #main.adx .aw-setting-row .aw-model-icon{width:44px;height:44px;border:0;border-radius:14px;background:var(--adx-tint);color:var(--adx-accent)}
+body.workspace-ui #main.adx .aw-setting-row strong{font-size:16px}
+body.workspace-ui #main.adx .aw-setting-row code{margin-top:2px;font-size:13px}
+body.workspace-ui #main.adx .aw-bottom-grid{grid-template-columns:1fr 1fr;gap:20px;margin:0}
+body.workspace-ui #main.adx .aw-bottom-grid .aw-panel{display:flex;flex-direction:column;align-items:flex-start}
+body.workspace-ui #main.adx .aw-bottom-grid .aw-button{margin-top:auto}
+
+/* MCP: client list beside three joined steps */
+body.workspace-ui #main.adx .dev-mcp-layout{grid-template-columns:200px minmax(0,1fr);gap:20px}
+body.workspace-ui #main.adx .dev-mcp-layout>nav{gap:4px}
+body.workspace-ui #main.adx .dev-mcp-layout>nav a{gap:13px;padding:13px 18px;border-radius:999px;font-size:14.5px;line-height:1.4;text-decoration:none}
+body.workspace-ui #main.adx .dev-mcp-layout>nav svg{width:18px;height:18px}
+body.workspace-ui #main.adx .dev-mcp-layout .aw-panel>h2{margin:12px 0 0;font-size:clamp(23px,2.8cqi,29px);letter-spacing:-.035em}
+body.workspace-ui #main.adx .dev-mcp-layout .aw-panel>p{max-width:640px;margin:8px 0 26px}
+body.workspace-ui #main.adx .dev-steps{margin:0 0 28px;padding:0;list-style:none;counter-reset:adx}
+body.workspace-ui #main.adx .dev-steps li{position:relative;margin:0;padding:0 0 24px 60px;counter-increment:adx}
+body.workspace-ui #main.adx .dev-steps li:last-child{padding-bottom:0}
+body.workspace-ui #main.adx .dev-steps li:before{content:counter(adx);position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--adx-tint);color:var(--adx-accent);font-size:14.5px;font-weight:500}
+body.workspace-ui #main.adx .dev-steps li:not(:last-child):after{content:'';position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--adx-accent);opacity:.25}
+body.workspace-ui #main.adx .dev-steps strong{display:block;padding-top:8px;font-size:16px;font-weight:500;line-height:1.5}
+body.workspace-ui #main.adx .dev-steps p{max-width:620px;margin:2px 0 0;font-size:14.5px;line-height:1.6;color:var(--adx-muted)}
+body.workspace-ui #main.adx .dev-footer-links{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Request builder: the request on ink */
+body.workspace-ui #main.adx .aw-builder{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
+body.workspace-ui #main.adx .aw-field{font-size:14px}
+body.workspace-ui #main.adx .aw-field :is(select,textarea,input){width:100%;padding:12px 14px;border:1px solid var(--cw-control-line,#d5d9dd);border-radius:12px;font-size:15px;line-height:1.6}
+body.workspace-ui #main.adx .aw-code-panel{position:sticky;top:90px;border:0;border-radius:20px;background:var(--adx-ink);color:var(--adx-ink-text);overflow:hidden}
+body.workspace-ui #main.adx .aw-code-toolbar{padding:14px 16px;border-color:var(--adx-ink-line)}
+body.workspace-ui #main.adx .aw-segment button{min-height:38px;padding:7px 15px;border-radius:999px;font-size:13.5px;color:var(--adx-ink-muted)}
+body.workspace-ui #main.adx .aw-segment button[aria-pressed=true]{background:#fff;color:#16191d}
+body.workspace-ui #main.adx .aw-code-panel .aw-copy{color:var(--adx-ink-text)}
+body.workspace-ui #main.adx .aw-code-panel .aw-copy:hover{background:var(--adx-ink-line);color:#fff}
+body.workspace-ui #main.adx .aw-code-panel pre{padding:24px 26px;font-size:13px;line-height:1.8;color:var(--adx-ink-text);max-height:560px;color-scheme:dark}
+body.workspace-ui #main.adx .aw-code-panel footer{padding:15px 22px;border-color:var(--adx-ink-line);font-size:13px;color:var(--adx-ink-muted)}
+body.workspace-ui #main.adx .aw-code-panel footer a{color:#fff}
+body.workspace-ui #main.adx .aw-code-panel :is(a,button,pre):focus-visible{outline:2px solid #fff;outline-offset:-3px}
+
+/* Billing */
+body.workspace-ui #main.adx .suite-notice{margin:0 0 20px;padding:16px 20px;border:0;border-radius:16px;background:var(--adx-tint);font-size:14.5px;line-height:1.6;color:var(--adx-text)}
+body.workspace-ui #main.adx .suite-two{gap:20px;align-items:stretch}
+body.workspace-ui #main.adx .panel .eyebrow{font-size:14px;font-weight:400;letter-spacing:0;display:block;text-transform:lowercase;color:var(--adx-muted)}
+body.workspace-ui #main.adx .panel .eyebrow:first-letter{text-transform:uppercase}
+body.workspace-ui #main.adx .suite-stat{margin:10px 0 12px;font-size:clamp(30px,3.6cqi,40px);font-weight:400;letter-spacing:-.04em}
+body.workspace-ui #main.adx .suite-tag{padding:6px 13px;border-radius:999px;font-size:13px}
+body.workspace-ui #main.adx .panel>small{display:block;margin-top:14px;font-size:13px;line-height:1.6;color:var(--adx-muted)}
+body.workspace-ui #main.adx #suite-topup{margin-top:18px}
+body.workspace-ui #main.adx #suite-topup .field>span{font-size:14px}
+body.workspace-ui #main.adx #suite-topup input{min-height:46px;border-radius:12px;font-size:15px}
+body.workspace-ui #main.adx #suite-topup .btn{margin-top:16px}
+body.workspace-ui #main.adx .section-gap{margin-top:46px}
+body.workspace-ui #main.adx .section-gap>h2{margin-bottom:18px}
+body.workspace-ui #main.adx .suite-empty{font-size:14.5px}
+
+@container (max-width:900px){
+ body.workspace-ui #main.adx .adx-clients{grid-template-columns:repeat(6,minmax(0,1fr))}
+ body.workspace-ui #main.adx .adx-clients a{grid-column:span 2}
+ body.workspace-ui #main.adx .adx-clients a:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--adx-line)}
+ body.workspace-ui #main.adx .adx-clients a:nth-child(4){border-left:0}
+ body.workspace-ui #main.adx .adx-metrics{grid-template-columns:1fr 1fr}
+ body.workspace-ui #main.adx .adx-metrics section:nth-child(odd){border-left:0}
+ body.workspace-ui #main.adx .adx-metrics section:nth-child(n+3){border-top:1px solid var(--adx-line)}
+ body.workspace-ui #main.adx :is(.adx-ledger-row,.aw-builder,.aw-bottom-grid){grid-template-columns:minmax(0,1fr)}
+ body.workspace-ui #main.adx .adx-products{border-left:0;border-top:1px solid var(--adx-line)}
+ body.workspace-ui #main.adx .aw-code-panel{position:static}
+}
+@container (max-width:700px){
+ body.workspace-ui #main.adx .dev-mcp-layout{grid-template-columns:minmax(0,1fr)}
+ body.workspace-ui #main.adx .dev-mcp-layout>nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+ body.workspace-ui #main.adx .dev-mcp-layout>nav a{flex-shrink:0;white-space:nowrap}
+}
+@container (max-width:560px){
+ body.workspace-ui #main.adx .adx-bar{flex-direction:column-reverse;align-items:flex-start;gap:8px}
+ body.workspace-ui #main.adx .ws-api-navigation{max-width:100%}
+ body.workspace-ui #main.adx .ws-api-navigation a{padding:9px 13px;font-size:13px}
+ body.workspace-ui #main.adx .ws-page-header{flex-direction:column;gap:20px;min-height:0;padding:26px 22px 28px;border-radius:22px;margin-bottom:20px;background-image:linear-gradient(#0b3685a6,#0b368580),url('../editorial/api-sky.webp');background-position:0 0,92% 80%}
+ body.workspace-ui #main.adx[data-polish-route=developer-hub] .ws-page-header{padding-bottom:96px}
+ body.workspace-ui #main.adx .ws-header-actions{width:auto;justify-content:flex-start}
+ body.workspace-ui #main.adx .adx-brief{margin-inline:10px;padding:20px 18px 18px}
+ body.workspace-ui #main.adx .adx-brief-line{flex-direction:column;align-items:stretch;gap:16px;padding:18px 16px 16px}
+ body.workspace-ui #main.adx .adx-head{flex-direction:column;gap:4px}
+ body.workspace-ui #main.adx .adx-head>:last-child{margin:6px 0 0}
+ body.workspace-ui #main.adx .adx-clients{grid-template-columns:minmax(0,1fr)}
+ body.workspace-ui #main.adx .adx-clients a:nth-child(n){grid-column:auto;display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:17px 20px;border-left:0}
+ body.workspace-ui #main.adx .adx-clients a+a{border-top:1px solid var(--adx-line)}
+ body.workspace-ui #main.adx .adx-clients a>svg{grid-row:1/3;margin:0}
+ body.workspace-ui #main.adx .adx-clients small{grid-column:2}
+ body.workspace-ui #main.adx .adx-clients .adx-go{position:static;grid-column:3;grid-row:1/3}
+ body.workspace-ui #main.adx .adx-metrics section{padding:18px 18px 16px}
+ body.workspace-ui #main.adx :is(.adx-activity,.adx-products){padding:22px 18px}
+ body.workspace-ui #main.adx .adx-models{grid-template-columns:minmax(0,1fr)}
+ body.workspace-ui #main.adx .adx-model{padding:24px 20px}
+ body.workspace-ui #main.adx .adx-model+.adx-model{border-left:0;border-top:1px solid var(--adx-line)}
+ body.workspace-ui #main.adx :is(.aw-panel,.panel){padding:22px 20px}
+ body.workspace-ui #main.adx .aw-section-heading{flex-wrap:wrap}
+ body.workspace-ui #main.adx .aw-setting-row>.aw-status{margin-left:62px}
+ body.workspace-ui #main.adx .aw-code-toolbar{padding:12px 10px;gap:4px}
+ body.workspace-ui #main.adx .aw-segment{gap:0}
+ body.workspace-ui #main.adx .aw-segment button{padding:7px 11px;font-size:13px}
+ body.workspace-ui #main.adx .aw-code-panel .aw-copy{padding:6px 8px;font-size:13px}
+ body.workspace-ui #main.adx .aw-code-panel pre{padding:20px 18px}
+}
+@media(prefers-reduced-motion:reduce){body.workspace-ui #main.adx *{transition:none!important}}

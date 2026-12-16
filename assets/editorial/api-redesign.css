@@ -1,0 +1,64 @@
+/* API page redesign. Builds on enterprise-redesign.css (.ex-*) and the glass rows in
+   agent-redesign.css (.agp-*); these rules add what is particular to this page (.apix-*). */
+.apix-page.agp-page.ex-page :is(.ap-hero,.ps-hero){background:#2a70d2}
+.apix-page.agp-page.ex-page .ex-final{background:#2a70d2 url('./api-sky.webp') center 100%/cover no-repeat}
+.apix-page.agp-page .ex-case-stage{background:#2a70d2 url('./api-sky.webp') 0 100%/cover no-repeat}
+
+/* Monospace is kept for real code and paths only */
+.apix-page :is(pre,code,.apix-paths b,.agp-run small,.ex-call-head strong){font-family:ui-monospace,'SFMono-Regular','Cascadia Mono',Consolas,monospace}
+.apix-page .agp-row strong small{font-size:10.5px}
+.apix-run .ex-row{font-size:12.5px;padding:9px 0}
+.apix-paths b{font-size:11.5px}
+.apix-chapter-link{display:inline-block;margin-top:26px}
+
+.apix-wave{display:flex;align-items:center;gap:3px;height:64px;margin-bottom:10px}
+.apix-wave i{flex:1;height:var(--h);min-height:4px;border-radius:2px;background:var(--ex-blue);transform-origin:center;animation:apix-wave 1.3s var(--d) ease-in-out infinite alternate}
+@keyframes apix-wave{from{transform:scaleY(.45);opacity:.55}to{transform:scaleY(1);opacity:1}}
+
+/* Request card on the sky */
+.apix-req{max-width:480px}
+.apix-req .ex-call-head strong{font-size:12.5px;font-weight:400}
+.apix-req .ex-call-head em{font-style:normal;font-weight:600;color:var(--ex-blue);margin-right:4px}
+.apix-req pre{margin:12px 0;padding:14px 16px;border-radius:14px;background:#12151a;color:#dfe6f0;font-size:12.5px;line-height:1.65;overflow-x:auto;white-space:pre}
+.apix-out{padding:14px 16px;border-radius:14px;background:#f1f5fa}
+.apix-out>small{display:block;font-size:11px;color:var(--ex-muted);margin-bottom:10px}
+.apix-out .ex-row{font-size:12.5px}
+.apix-out .ex-row:first-of-type:not(.apix-wave+.ex-row):not(.apix-quote+.ex-row){border-top:0;padding-top:0}
+.site-inner #main .apix-quote{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--ex-ink)}
+
+/* Code: the one dark surface on the page */
+.apix-code{background:#12151a;color:#fff;padding-block:clamp(80px,9vw,140px)}
+.apix-code-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,110px);align-items:center}
+.site-inner #main .apix-code h2{color:#fff}
+.site-inner #main .apix-code .ex-sub{color:#c3cad5}
+.site-inner #main .apix-code-note{margin:18px 0 30px;max-width:440px;font-size:13px;line-height:1.7;color:#8f98a6}
+.apix-code .ap-actions{justify-content:flex-start;align-items:center}
+.apix-light-link{color:#fff;font-size:14px;text-decoration:none;border-bottom:1px solid #ffffff80;padding-bottom:2px}
+.apix-window{min-width:0;border-radius:22px;background:#1b2027;border:1px solid #2c333d;overflow:hidden}
+.apix-window-bar,.apix-window-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 12px 10px 14px}
+.apix-window-bar{border-bottom:1px solid #2c333d}
+.apix-langs{display:flex;gap:4px}
+.apix-langs button,.apix-copy{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;background:transparent;color:#a9b2bf;transition:background .2s,color .2s}
+.apix-langs button:hover,.apix-copy:hover{color:#fff}
+.apix-langs button[aria-selected=true]{background:#fff;color:#12151a}
+.apix-copy{border:1px solid #3a424e}
+.apix-window :is(button,pre):focus-visible,.apix-light-link:focus-visible{outline:2px solid #6db6ff;outline-offset:2px}
+.apix-window pre{margin:0;padding:22px 22px 26px;min-height:430px;max-height:520px;overflow:auto;font-size:13px;line-height:1.75;color:#dfe6f0;white-space:pre;tab-size:2}
+.apix-window-foot{border-top:1px solid #2c333d;padding-block:12px;font-size:12px;color:#8f98a6}
+.apix-window-foot span:first-child{font-family:ui-monospace,'SFMono-Regular','Cascadia Mono',Consolas,monospace}
+
+.apix-page .apix-faq{background:#fff}
+
+@media(max-width:900px){
+ .apix-code-grid{grid-template-columns:1fr}
+ .apix-window pre{min-height:0;font-size:12px;padding:18px 16px}
+}
+@media(max-width:800px){
+ .apix-page.agp-page.ex-page .ap-mobile-scene{background:#2a70d2 url('./api-sky.webp') 20% 100%/cover}
+ .apix-req{max-width:none}
+ .apix-run>.agp-row strong small{display:none}
+ .apix-run>.agp-row strong{white-space:nowrap}
+ .apix-copy{white-space:nowrap}
+ .apix-langs button,.apix-copy{padding:8px 11px}
+}
+@media(prefers-reduced-motion:reduce){.apix-wave i{animation:none}}

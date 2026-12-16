@@ -1,16 +1,5 @@
+import {dotVoiceMarkup} from './dot-voice.js';
 const lineIcon=path=>`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
-
-// Circular orbit artwork, animated with transforms rather than a rendering loop.
-function voiceSculpture(){
- return `<svg class="proof-orbit" viewBox="0 0 600 410" fill="none" xmlns="http://www.w3.org/2000/svg">
- <defs><radialGradient id="proof-orbit-core" cx=".3" cy=".25" r=".8"><stop stop-color="#c6c6c2"/><stop offset=".36" stop-color="#696965"/><stop offset=".78" stop-color="#262626"/><stop offset="1" stop-color="#111"/></radialGradient></defs>
- <g stroke="#d9d9d4" stroke-width="1"><circle cx="300" cy="205" r="80"/><circle cx="300" cy="205" r="119"/><circle cx="300" cy="205" r="161"/></g>
- <circle cx="300" cy="205" r="46" fill="url(#proof-orbit-core)"/>
- <g class="proof-orbit-track proof-orbit-inner"><circle cx="380" cy="205" r="6" fill="#171717" stroke="white" stroke-width="3"/></g>
- <g class="proof-orbit-track proof-orbit-middle"><circle cx="300" cy="86" r="8" fill="#73736e" stroke="white" stroke-width="3"/></g>
- <g class="proof-orbit-track proof-orbit-outer"><circle cx="139" cy="205" r="5" fill="#171717" stroke="white" stroke-width="3"/><circle cx="461" cy="205" r="3" fill="#a5a59f"/></g>
- </svg>`;
-}
 
 export function industryProof(){return `
 <section class="h-section proof-section" id="h-case-study" aria-labelledby="cs-heading">
@@ -22,7 +11,7 @@ export function industryProof(){return `
   <div class="proof-feature-main">
    <figure class="proof-art">
     <div class="proof-art-top"><span class="proof-status">MADE FOR THE WAY WE SPEAK</span><span aria-hidden="true">ICORENIC</span></div>
-    <div class="proof-sculpture" aria-hidden="true">${voiceSculpture()}</div>
+    <div class="proof-sculpture" aria-hidden="true">${dotVoiceMarkup()}</div>
     <div class="proof-art-caption"><span class="proof-art-word">Every voice.<br>A connection.</span><div class="proof-mini-wave" aria-hidden="true">${Array.from({length:19},(_,i)=>'<i style="--bar:'+ (8+Math.round(Math.abs(Math.sin(i*.9))*26))+'px;--delay:'+(-i*.11)+'s"></i>').join('')}</div></div>
     <figcaption>VOICE VISUALIZATION / ILLUSTRATIVE</figcaption>
    </figure>

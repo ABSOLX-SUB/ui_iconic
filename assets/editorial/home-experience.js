@@ -1,4 +1,5 @@
 import {industryProof} from './industry-proof.js';
+import {mountDotVoice} from './dot-voice.js';
 import {siteNav,siteFooter} from './site-chrome.js';
 import {platformOverview,bindOverview} from './platform-overview.js';
 import {developerDetails,bindHomeDetails} from './home-details.js';
@@ -54,7 +55,7 @@ export function bindExperience(root,nav){
  if(!root)return ()=>{};
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),journey=root.querySelector('.h-journey'),stage=root.querySelector('.h-stage'),intro=root.querySelector('.h-hero-intro'),story=root.querySelector('.h-manifesto'),words=[...story.querySelectorAll('p span')];
  let frame=0,disposed=false;
- const cleanup=[bindOverview(root),bindHomeDetails(root),bindAgentJourney(root),mountRibbonGradient(root),bindTestimonials(root),bindConversationStories(root)];const on=(el,event,fn,opts)=>{el.addEventListener(event,fn,opts);cleanup.push(()=>el.removeEventListener(event,fn,opts));};
+ const cleanup=[bindOverview(root),bindHomeDetails(root),bindAgentJourney(root),mountRibbonGradient(root),bindTestimonials(root),bindConversationStories(root),mountDotVoice(root)];const on=(el,event,fn,opts)=>{el.addEventListener(event,fn,opts);cleanup.push(()=>el.removeEventListener(event,fn,opts));};
  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
  const update=()=>{frame=0;const r=journey.getBoundingClientRect(),height=stage.offsetHeight,p=clamp(-r.top/Math.max(1,r.height-height));root.style.setProperty('--journey',p);const isReduced=reduced.matches;const a=isReduced?1:1-clamp(p/.36),b=isReduced?1:clamp((p-.25)/.30);intro.style.opacity=a;intro.style.transform=`translate3d(0,${isReduced?0:-p*100}px,0)`;intro.inert=!isReduced&&a<.15;story.style.opacity=b;story.style.transform=`translate3d(0,${isReduced?0:(1-b)*65}px,0)`;story.inert=!isReduced&&b<.15;story.setAttribute('aria-hidden',String(!isReduced&&b<.15));words.forEach((w,i)=>w.style.opacity=isReduced?1:Math.max(.32,clamp((p-.35)*3.4-i/words.length+0.8)));nav.classList.toggle('h-nav-solid',r.bottom<height*.6);};
  const request=()=>{if(!frame)frame=requestAnimationFrame(update);};on(window,'scroll',request,{passive:true});on(window,'resize',request);on(reduced,'change',request);update();

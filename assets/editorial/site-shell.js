@@ -22,7 +22,7 @@ export function mountSiteShell(route){
   const creative=Boolean(main.querySelector('.cr-page'));
   body.classList.toggle('site-creative',creative);
   const agent=Boolean(main.querySelector('.ap-page'));body.classList.toggle('site-agent',agent);
-  const api=Boolean(main.querySelector('.ip-page'));body.classList.toggle('site-api',api);
+  const api=Boolean(main.querySelector('.apix-page'));body.classList.toggle('site-api',api);
   const solutionPage=main.querySelector('.sl-page');body.classList.toggle('site-solutions',Boolean(solutionPage));
   const resourcePage=main.querySelector('.rp-page');body.classList.toggle('site-resources',Boolean(resourcePage));
   const pricingPage=main.querySelector('.pr-page');body.classList.toggle('site-pricing',Boolean(pricingPage));
@@ -30,11 +30,11 @@ export function mountSiteShell(route){
   if(resourcePage){const title=resourcePage.dataset.resourceTitle;document.title=title+' — ICORENIC';document.querySelector('#page-name').textContent=title;document.querySelector('#route-announcement').textContent=title+' loaded';}
   if(solutionPage){const title=solutionPage.dataset.slTitle||'Solutions';document.title=title+' — ICORENIC';document.querySelector('#page-name').textContent=title;document.querySelector('#route-announcement').textContent=title+' loaded';}
   if(api){document.title='API — ICORENIC';document.querySelector('#page-name').textContent='API';document.querySelector('#route-announcement').textContent='API loaded';}
-  if(agent){document.title='Agent Space — ICORENIC';document.querySelector('#page-name').textContent='Agent Space';document.querySelector('#route-announcement').textContent='Agent Space loaded';}
+  if(agent&&!api){document.title='Agent Space — ICORENIC';document.querySelector('#page-name').textContent='Agent Space';document.querySelector('#route-announcement').textContent='Agent Space loaded';}
   if(main.querySelector('.ep-page')){document.title='Enterprise — ICORENIC';document.querySelector('#page-name').textContent='Enterprise';document.querySelector('#route-announcement').textContent='Enterprise loaded';}
   if(creative){document.title='Creative — ICORENIC';document.querySelector('#page-name').textContent='Creative';document.querySelector('#route-announcement').textContent='Creative loaded';}
   body.classList.toggle('site-inner',pub&&!home);
-  body.classList.toggle('site-hero-nav',pub&&(home||creative||agent||api||resourcePage||pricingPage||Boolean(main.querySelector('.sl-overview-hero,.sl-hero'))));
+  body.classList.toggle('site-hero-nav',pub&&(home||creative||agent||api||resourcePage||pricingPage||Boolean(main.querySelector('.sl-overview-hero,.sl-hero,.slx-hero'))));
   body.classList.toggle('site-workspace',!pub);
   body.classList.toggle('site-auth',pub&&['sign-in','sign-up','reset-password','update-password','sign-out'].includes(route));
   const nav=document.querySelector('#public-nav');
