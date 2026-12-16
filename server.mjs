@@ -1,6 +1,7 @@
 import {DataStore} from './server/client-data.mjs';
 import {createDataRouter} from './server/data-router.mjs';
 import {voiceProxy} from './server/voice-proxy.mjs';
+import {SITE_FILES} from './server/site-files.mjs';
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
@@ -16,11 +17,14 @@ http.createServer(async (req, res) => {
     if(voiceProxy(req,res))return;
     if(await dataRouter(req,res))return;
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    const requested = pathname === '/' ? 'index.html' : /^\/Super Admin\/?$/.test(pathname) ? 'Super Admin/index.html' : /^\/Client Dashboard\/?$/.test(pathname) ? 'Client Dashboard/index.html' : pathname.replace(/^\/+/, '');
-    const filename = path.resolve(root, requested);
-    const relative = path.relative(root, filename);
-    const allowed = ['index.html', 'styles.css', 'app.js', 'core.js', 'platform.js', 'platform-core.js', 'platform-data.js', 'config.js', 'favicon.svg'];
-    if (relative.startsWith('..') || path.isAbsolute(relative) || !(allowed.includes(relative) || relative.startsWith(`assets${path.sep}`) || ['index.html','app.js','model.js','views.js','styles.css','api.js','assistant.js','sample-ui.js','soul.js','outcome-ui.js','healthcare-ui.js','appointment-journey.js','operations.js','connections.js','call-activity.js','agent-operations.js','visual-overview.js','overview-layout.js','onboarding.js','onboarding.css'].some(file=>relative===path.join('Client Dashboard',file)) || ['index.html','app.js','data.js','model.js','views.js','styles.css','data-hub.js','hospitality.js','salon.js','healthcare.js','appointment-workflow.js','client-work.js','industry-catalog.js','industry-workspaces.js','cost-planning.js','service-credits.js','voice-lab.js','client-invitations.js','client-support.js','client-workspace.js','workspace-agent-config.js'].some(file=>relative===path.join('Super Admin',file)))) {
+    // Main Web is the site root. The two dashboards keep their own addresses.
+    const [first, ...rest] = pathname.split('/').filter(Boolean);
+    const folder = Object.hasOwn(SITE_FILES, first || '') ? first : 'Main Web';
+    const requested = (folder === first ? rest.join('/') : pathname.replace(/^\/+/, '')) || 'index.html';
+    const base = path.join(root, folder);
+    const filename = path.resolve(base, requested);
+    const relative = path.relative(base, filename);
+    if (relative.startsWith('..') || path.isAbsolute(relative) || !(SITE_FILES[folder].includes(relative) || (folder === 'Main Web' && relative.startsWith(`assets${path.sep}`)))) {
       res.writeHead(404); res.end('Not found'); return;
     }
     if (!(await stat(filename)).isFile()) throw new Error('Not a file');

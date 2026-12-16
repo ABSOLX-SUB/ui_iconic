@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {apiSnippet,initApiWorkspace} from '../assets/platform-ui/api-workspace.js';
-import {escapeHTML} from '../core.js';
+import {apiSnippet,initApiWorkspace} from '../Main Web/assets/platform-ui/api-workspace.js';
+import {escapeHTML} from '../Main Web/core.js';
 const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
 test('TTS server example preserves text and sends the v1 contract',async()=>{
  const text='ආයුබෝවන්. It\'s "your" voice.\nNew line <script> & more';let captured;

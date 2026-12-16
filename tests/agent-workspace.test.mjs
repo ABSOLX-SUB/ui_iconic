@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initAgentWorkspace} from '../assets/platform-ui/agent-workspace.js';
-import {escapeHTML} from '../core.js';
+import {initAgentWorkspace} from '../Main Web/assets/platform-ui/agent-workspace.js';
+import {escapeHTML} from '../Main Web/core.js';
 const fixture=()=>({agents:[],knowledge:[],calls:[]});
 const create=(state,save=()=>true)=>initAgentWorkspace({state,icon:()=>'<svg></svg>',esc:escapeHTML,templates:[],save,toast:()=>{}});
 test('Agent overview uses real local counts and labels the disconnected call service',()=>{

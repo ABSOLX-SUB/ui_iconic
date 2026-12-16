@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {authRoute,callbackURL,normalizeProduct,authProducts,validPublicConfig} from '../assets/platform-ui/auth-model.js';
+import {authRoute,callbackURL,normalizeProduct,authProducts,validPublicConfig} from '../Main Web/assets/platform-ui/auth-model.js';
 test('account routes preserve Agent and API destinations',()=>{
  for(const product of ['agent','api']){
   assert.equal(authRoute('sign-up',product),`#sign-up/${product}`);

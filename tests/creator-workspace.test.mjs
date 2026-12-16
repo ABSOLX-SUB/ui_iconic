@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {filterCreatorVoices,CREATOR_VOICES,validateAsset} from '../assets/platform-ui/creator-model.js';
+import {filterCreatorVoices,CREATOR_VOICES,validateAsset} from '../Main Web/assets/platform-ui/creator-model.js';
 test('voice library combines saved, language and category filters',()=>{
   assert.deepEqual(filterCreatorVoices({language:'si',category:'Narration',savedOnly:true,saved:['calm','narration']}).map(v=>v.id),['calm']);
   assert.equal(filterCreatorVoices({query:'  WARM  '})[0].id,'warm');
@@ -13,7 +13,7 @@ test('voice sorting does not mutate featured order',()=>{
   assert.equal(list[0].name,'Calm');assert.deepEqual(CREATOR_VOICES.map(v=>v.id),before);
 });
 test('every voice preview references a bundled nonempty audio asset',async()=>{
-  for(const voice of CREATOR_VOICES){const bytes=await readFile(new URL('../assets/audio/'+voice.audio,import.meta.url));assert.ok(bytes.length>1000,voice.id);}
+  for(const voice of CREATOR_VOICES){const bytes=await readFile(new URL('../Main Web/assets/audio/'+voice.audio,import.meta.url));assert.ok(bytes.length>1000,voice.id);}
 });
 test('asset uploads reject oversized and active-content files',()=>{
   assert.equal(validateAsset({name:'narration.MP3',size:1024}), '');

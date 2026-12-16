@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {bindOrbs} from '../assets/editorial/voice-orbs.js';
+import {bindOrbs} from '../Main Web/assets/editorial/voice-orbs.js';
 
 class Element extends EventTarget {
   constructor(){super();this.dataset={};this.attrs={};this.style={setProperty(){}};}

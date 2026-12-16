@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateSheet,searchKnowledge,demoReply,demoAgents} from '../assets/platform-ui/model.js';
-import {auth,docs,legal,publicRoutes} from '../assets/platform-ui/public-pages.js';
+import {validateSheet,searchKnowledge,demoReply,demoAgents} from '../Main Web/assets/platform-ui/model.js';
+import {auth,docs,legal,publicRoutes} from '../Main Web/assets/platform-ui/public-pages.js';
 test('product sheets reject invalid rates and reversed validity dates',()=>{
  const valid={name:'Support plan',rate:'1200',from:'2026-12-01',to:'2026-12-31'};
  assert.equal(validateSheet(valid),'');

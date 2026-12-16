@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {resolveProductRoute} from '../assets/platform-ui/product-scope.js';
-import {authProducts,normalizeProduct} from '../assets/platform-ui/auth-model.js';
-import {WORKSPACES,workspaceNav} from '../assets/platform-ui/workspace-layout.js';
+import {resolveProductRoute} from '../Main Web/assets/platform-ui/product-scope.js';
+import {authProducts,normalizeProduct} from '../Main Web/assets/platform-ui/auth-model.js';
+import {WORKSPACES,workspaceNav} from '../Main Web/assets/platform-ui/workspace-layout.js';
 test('retired Creative bookmarks migrate to the real-time product',()=>{
  for(const route of ['home','studio','voices','transcribe','voice-samples','creator-projects','creator-audiobooks','creator-voice-cloner','creator-tools'])assert.equal(resolveProductRoute('#'+route),'agent-home');
  assert.equal(resolveProductRoute('#product/speech'),'product/agents');

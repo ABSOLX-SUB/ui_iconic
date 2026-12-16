@@ -1,6 +1,6 @@
 # Local English demonstration audio. These are not ICORENIC model recordings.
 Add-Type -AssemblyName System.Speech
-$previewRoot = Join-Path $PSScriptRoot '../assets/audio'
+$previewRoot = Join-Path $PSScriptRoot '../Main Web/assets/audio'
 $previews = @(
     @{ Id='characters'; Voice='Microsoft Zira Desktop'; Rate=1; Text='Wait! Did that little cloud just talk? Come on, adventure is waiting. Let us see where the story takes us.' },
     @{ Id='entertainment'; Voice='Microsoft David Desktop'; Rate=1; Text='Tonight, a new story begins. Big ideas, unexpected moments, and a world of possibilities. Stay with us.' },

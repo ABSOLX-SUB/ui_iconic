@@ -15,7 +15,7 @@
 #main .sah #period{min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:14px;color:var(--text)}
 
 /* Banner, with the live counts resting on its lower edge */
-#main .sah .sah-banner{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;min-height:292px;padding:40px 40px 100px;border-radius:26px;background:linear-gradient(90deg,#0c2226e0,#0c2226a6 42%,#0c22261f 72%,#0c222659),#2b4a50 url('../editorial/solution-telecom.webp') 28% 31%/cover;background-size:auto,125% auto;color:#fff}
+#main .sah .sah-banner{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;min-height:292px;padding:40px 40px 100px;border-radius:26px;background:linear-gradient(90deg,#0c2226e0,#0c2226a6 42%,#0c22261f 72%,#0c222659),#2b4a50 url('../Main%20Web/assets/editorial/solution-telecom.webp') 28% 31%/cover;background-size:auto,125% auto;color:#fff}
 #main .sah .sah-banner span{font-size:14px;color:#fff}
 #main .sah .sah-banner h1{max-width:12em;margin:8px 0 12px;font-size:clamp(34px,4.6cqi,54px);line-height:1.05;letter-spacing:-.045em;color:#fff}
 #main .sah .sah-banner p{max-width:490px;margin:0;font-size:16px;line-height:1.6;color:#fff}
@@ -154,7 +154,7 @@
  #main .sah .sah-shortcuts a+a{border-top:1px solid var(--line)}
 }
 @container (max-width:560px){
- #main .sah .sah-banner{flex-direction:column;padding:28px 22px 92px;border-radius:22px;background-image:linear-gradient(#0c2226c7,#0c222699),url('../editorial/solution-telecom.webp')}
+ #main .sah .sah-banner{flex-direction:column;padding:28px 22px 92px;border-radius:22px;background-image:linear-gradient(#0c2226c7,#0c222699),url('../Main%20Web/assets/editorial/solution-telecom.webp')}
  #main .sah .sah-actions{justify-content:flex-start}
  #main .sah .sah-stats{margin:-62px 10px 0}
  #main .sah .sah-stat{padding:18px 16px 16px}

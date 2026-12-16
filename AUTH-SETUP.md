@@ -4,7 +4,7 @@ The Creative, Agent and API account screens share a Supabase identity. Routes ar
 
 ## Connect the project
 
-1. In `config.js`, fill `supabaseUrl` and `supabasePublishableKey` using the project URL and **public publishable key** (legacy `anon` keys also work). Never include a service-role key, `sb_secret_` key or Google client secret in frontend code.
+1. In `Main Web/config.js`, fill `supabaseUrl` and `supabasePublishableKey` using the project URL and **public publishable key** (legacy `anon` keys also work). Never include a service-role key, `sb_secret_` key or Google client secret in frontend code.
 2. In Supabase Authentication → URL Configuration, set your production Site URL. Add `http://localhost:5173/**` for local development and your exact production callback URLs to the redirect allowlist. The app uses `/?auth_callback=signin&product=creative#sign-in/creative` (and `agent`, `api`); recovery uses `/?auth_callback=recovery&product=creative#update-password/creative` (and the other products). For production use exact paths or the narrowest matching allowlist rules.
 3. Enable the email/password provider and email confirmation. Configure SMTP for production email delivery.
 4. Enable Google in Supabase Authentication → Providers. Create a **Web application** OAuth client in Google Cloud, configure its consent screen, and add the callback URL shown by Supabase as an authorized redirect URI (`https://PROJECT.supabase.co/auth/v1/callback`). Put the Google client ID and secret in the Supabase dashboard only. Add test users if the Google app is still in testing.

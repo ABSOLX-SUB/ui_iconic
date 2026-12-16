@@ -1,5 +1,5 @@
-import '../config.js';
-import {authConfigured,getAuthClient} from '../assets/platform-ui/auth-client.js';
+import '../Main Web/config.js';
+import {authConfigured,getAuthClient} from '../Main Web/assets/platform-ui/auth-client.js';
 export {authConfigured,getAuthClient};
 let csrf='';
 export async function request(path,method='GET',body,retried=false){

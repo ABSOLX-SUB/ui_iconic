@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {VOICE_INVENTORY,filterVoiceInventory} from '../assets/platform-ui/voice-inventory.js';
+import {VOICE_INVENTORY,filterVoiceInventory} from '../Main Web/assets/platform-ui/voice-inventory.js';
 test('voice inventory matches the supplied language and Sinhala type totals',()=>{
  assert.equal(VOICE_INVENTORY.length,45);
  assert.equal(new Set(VOICE_INVENTORY.map(v=>v.id)).size,45);

@@ -71,7 +71,7 @@ body.company-branded{--cd-accent:var(--brand-ink);--cd-tint:color-mix(in srgb,va
 
 /* Overview banner: the front desk, tinted with the client's colour */
 #main .cd-banner{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;gap:26px;min-height:316px;margin:0;padding:38px 40px 104px;border-radius:26px;color:#fff;
- background:linear-gradient(90deg,var(--cd-deep),color-mix(in srgb,var(--cd-deep) 86%,transparent) 44%,color-mix(in srgb,var(--cd-deep) 30%,transparent) 78%,color-mix(in srgb,var(--cd-deep) 46%,transparent)),var(--cd-deep) url('../editorial/solution-healthcare.webp') 50% 52%/cover}
+ background:linear-gradient(90deg,var(--cd-deep),color-mix(in srgb,var(--cd-deep) 86%,transparent) 44%,color-mix(in srgb,var(--cd-deep) 30%,transparent) 78%,color-mix(in srgb,var(--cd-deep) 46%,transparent)),var(--cd-deep) url('../Main%20Web/assets/editorial/solution-healthcare.webp') 50% 52%/cover}
 #main .cd-banner .heading-copy{flex:1;min-width:0}
 #main .cd-banner :is(.eyebrow,p){color:#fff}
 #main .cd-banner h1{max-width:13em;margin:6px 0 10px;font-size:clamp(32px,4.3cqi,52px);line-height:1.05;letter-spacing:-.045em;color:#fff}
@@ -243,7 +243,7 @@ body.company-branded{--cd-accent:var(--brand-ink);--cd-tint:color-mix(in srgb,va
  #main .vo-kpis,#main .vo-performance{grid-template-columns:1fr 1fr}
 }
 @container (max-width:560px){
- #main .cd-banner{flex-direction:column;gap:18px;padding:26px 22px 94px;border-radius:22px;background:linear-gradient(color-mix(in srgb,var(--cd-deep) 92%,transparent),color-mix(in srgb,var(--cd-deep) 72%,transparent)),var(--cd-deep) url('../editorial/solution-healthcare.webp') 60% 50%/cover}
+ #main .cd-banner{flex-direction:column;gap:18px;padding:26px 22px 94px;border-radius:22px;background:linear-gradient(color-mix(in srgb,var(--cd-deep) 92%,transparent),color-mix(in srgb,var(--cd-deep) 72%,transparent)),var(--cd-deep) url('../Main%20Web/assets/editorial/solution-healthcare.webp') 60% 50%/cover}
  #main .cd-banner .company-banner-logo{width:60px;height:60px;border-radius:16px}
  #main .cd-banner .heading-actions{flex-basis:auto}
  #main .vo-brief{margin:-66px 10px 20px;padding:20px}

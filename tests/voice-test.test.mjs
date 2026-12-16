@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {bindVoiceTest} from '../assets/platform-ui/voice-test.js';
+import {bindVoiceTest} from '../Main Web/assets/platform-ui/voice-test.js';
 function fixture(t,getUserMedia){
  const saved={navigator:Object.getOwnPropertyDescriptor(globalThis,'navigator'),window:Object.getOwnPropertyDescriptor(globalThis,'window'),document:Object.getOwnPropertyDescriptor(globalThis,'document')};
  const listeners=new Map();

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizePhone,validateNIC,maskIdentifier,screenContacts,validateDraft,summarizeSolution} from '../platform-core.js';
-import {PRODUCTS,SOLUTIONS,ROADMAP,MODULES} from '../platform-data.js';
+import {normalizePhone,validateNIC,maskIdentifier,screenContacts,validateDraft,summarizeSolution} from '../Main Web/platform-core.js';
+import {PRODUCTS,SOLUTIONS,ROADMAP,MODULES} from '../Main Web/platform-data.js';
 test('Finalized catalog contains only three APIs and four phased solutions',()=>{assert.deepEqual(PRODUCTS.map(x=>x.id),['stt','tts','llm']);assert.deepEqual(SOLUTIONS.map(x=>[x.id,x.phase]),[['support','MVP'],['commerce','MVP'],['recruitment','V2'],['finance','V3']]);for(const s of SOLUTIONS)for(const k of s.modules)assert.ok(MODULES[k]);assert.ok(ROADMAP[2].items.includes('Tamil language services'));});
 test('Do Not Call exclusions normalize local numbers without mutating source contacts',()=>{const contacts=[{phone:'+94771234567'},{phone:'+94779876543'}];const r=screenContacts(contacts,[{number:'077 123 4567'}]);assert.equal(r.excluded.length,1);assert.equal(r.eligible[0].phone,'+94779876543');assert.equal(contacts.length,2);assert.equal(normalizePhone('077-123-4567'),'+94771234567');assert.ok(validateDraft('dnc',{name:'Example',number:''}).length);});
 test('NIC format checks and masking do not claim identity verification',()=>{assert.ok(validateNIC('123456789V'));assert.ok(validateNIC('123456789x'));assert.ok(validateNIC('200012345678'));for(const v of ['123456789','123456789A','123','2000123456789'])assert.equal(validateNIC(v),false);assert.equal(maskIdentifier('200012345678'),'••••••••5678');});

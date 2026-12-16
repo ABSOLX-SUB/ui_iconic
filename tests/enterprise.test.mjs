@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {enterpriseView,enterpriseMailto,makeEnterpriseBrief,SALES_EMAIL,ENTERPRISE_PAGES} from '../assets/platform-ui/enterprise.js';
-import {resolveWorkspaceProduct,workspaceNav} from '../assets/platform-ui/workspace-layout.js';
-import {resolveProductRoute} from '../assets/platform-ui/product-scope.js';
-import {authProducts} from '../assets/platform-ui/auth-model.js';
+import {enterpriseView,enterpriseMailto,makeEnterpriseBrief,SALES_EMAIL,ENTERPRISE_PAGES} from '../Main Web/assets/platform-ui/enterprise.js';
+import {resolveWorkspaceProduct,workspaceNav} from '../Main Web/assets/platform-ui/workspace-layout.js';
+import {resolveProductRoute} from '../Main Web/assets/platform-ui/product-scope.js';
+import {authProducts} from '../Main Web/assets/platform-ui/auth-model.js';
 test('Enterprise pages are sales-led previews, separate from public signup',()=>{
  for(const route of Object.keys(ENTERPRISE_PAGES)){
   assert.equal(resolveWorkspaceProduct(route,'api'),'enterprise');

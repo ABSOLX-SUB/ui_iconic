@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {FUNCTIONS,filterFunctions} from '../assets/platform-ui/product-catalog-data.js';
-import {catalogResults,catalogView} from '../assets/platform-ui/product-catalog.js';
-import {resolveWorkspaceProduct,workspaceNav} from '../assets/platform-ui/workspace-layout.js';
+import {FUNCTIONS,filterFunctions} from '../Main Web/assets/platform-ui/product-catalog-data.js';
+import {catalogResults,catalogView} from '../Main Web/assets/platform-ui/product-catalog.js';
+import {resolveWorkspaceProduct,workspaceNav} from '../Main Web/assets/platform-ui/workspace-layout.js';
 test('Catalog focuses on agents, APIs and shared services',()=>{
  assert.ok(FUNCTIONS.length<56);assert.equal(new Set(FUNCTIONS.map(f=>f.id)).size,FUNCTIONS.length);
  assert.ok(FUNCTIONS.every(f=>['agent','api','shared'].includes(f.product)));

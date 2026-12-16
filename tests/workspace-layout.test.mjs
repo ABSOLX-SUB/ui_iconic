@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {resolveWorkspaceProduct,readWorkspaceProduct,rememberWorkspaceProduct,workspaceNav} from '../assets/platform-ui/workspace-layout.js';
+import {resolveWorkspaceProduct,readWorkspaceProduct,rememberWorkspaceProduct,workspaceNav} from '../Main Web/assets/platform-ui/workspace-layout.js';
 
 test('product tools switch ownership while shared screens retain their originating product',()=>{
  for(const previous of ['agent','api']){

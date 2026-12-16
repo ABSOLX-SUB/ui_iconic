@@ -1,6 +1,6 @@
 import {esc} from './model.js';
-import '../config.js';
-import {authConfigured,getAuthClient} from '../assets/platform-ui/auth-client.js';
+import '../Main Web/config.js';
+import {authConfigured,getAuthClient} from '../Main Web/assets/platform-ui/auth-client.js';
 
 const roleNames={workspace_admin:'Workspace administrator',supervisor:'Team supervisor',viewer:'Read-only viewer'};
 const deliveryNames={prepared:'Prepared',preview:'Preview only · not sent',sending:'Sending',sent:'Sent to mail server',delivery_uncertain:'Delivery unconfirmed'};

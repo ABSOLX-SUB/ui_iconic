@@ -1,2 +1,2 @@
 import {build} from 'esbuild';
-await build({stdin:{contents:"export {createClient} from '@supabase/supabase-js';",resolveDir:process.cwd(),sourcefile:'supabase-entry.js'},bundle:true,format:'esm',platform:'browser',target:'es2022',outfile:'assets/vendor/supabase.js',minify:true,legalComments:'eof'});
+await build({stdin:{contents:"export {createClient} from '@supabase/supabase-js';",resolveDir:process.cwd(),sourcefile:'supabase-entry.js'},bundle:true,format:'esm',platform:'browser',target:'es2022',outfile:'Main Web/assets/vendor/supabase.js',minify:true,legalComments:'eof'});

@@ -4,7 +4,7 @@
 
 The local `org-gic` company configuration uses the supplied circular 1919 logo, orange `#ED7B13`, gold `#E9B713`, readable charcoal text and white cards. Its banner includes the supplied trilingual centre identity and shortcuts to six starter public-service teams aligned with the existing GIC planning profile. These are configurable workspace teams, not a verified government organizational chart. Open `http://localhost:5173/Client%20Dashboard/index.html?preview=org-gic#overview`.
 
-The original user-supplied PNG is stored without alteration at `assets/client-branding/gic-1919.png`. Profile logos can now reference this restricted same-origin managed PNG directory as well as bounded inline PNG uploads. External URLs, path traversal and SVG references are rejected. Managed brand files are public presentation assets; do not store private documents in that directory. AMW’s saved profile and colors are unchanged. No government systems or phone line have been connected by this visual setup.
+The original user-supplied PNG is stored without alteration at `Main Web/assets/client-branding/gic-1919.png`. Profile logos can now reference this restricted same-origin managed PNG directory as well as bounded inline PNG uploads. External URLs, path traversal and SVG references are rejected. Managed brand files are public presentation assets; do not store private documents in that directory. AMW’s saved profile and colors are unchanged. No government systems or phone line have been connected by this visual setup.
 
 ## Company colors and overview banner
 
@@ -41,7 +41,7 @@ From the project root run `npm start`. In `Super Admin/backend`, run `./start-lo
 
 ## Provider setup / release gates
 
-Public Supabase configuration belongs in the existing root `config.js`; server identity settings belong in the backend environment. Set the Supabase allowed redirect URL to the deployed Client Dashboard index URL. Enable email verification. New invitees create their account and verify their email, then reopen the invitation and sign in. The invitation secret is removed from the URL immediately and kept only in page memory. It is not included in verification redirects, analytics or browser storage.
+Public Supabase configuration belongs in the existing `Main Web/config.js`; server identity settings belong in the backend environment. Set the Supabase allowed redirect URL to the deployed Client Dashboard index URL. Enable email verification. New invitees create their account and verify their email, then reopen the invitation and sign in. The invitation secret is removed from the URL immediately and kept only in page memory. It is not included in verification redirects, analytics or browser storage.
 
 Configure `CLIENT_INVITE_ACCEPT_URL` to the deployed HTTPS index URL. Keep `CLIENT_INVITE_PORTAL_READY=false` and actual SMTP sending off until real signup, confirmation, invitation expiry, acceptance, sign-out and password change have passed end-to-end verification. No live provider credentials were configured for this milestone.
 

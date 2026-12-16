@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {speechPayload,transcriptionForm,speechError,hostedSnippet} from '../assets/platform-ui/speech-contract.js';
-import {readCreatorTheme,setCreatorTheme} from '../assets/platform-ui/creator-theme.js';
+import {speechPayload,transcriptionForm,speechError,hostedSnippet} from '../Main Web/assets/platform-ui/speech-contract.js';
+import {readCreatorTheme,setCreatorTheme} from '../Main Web/assets/platform-ui/creator-theme.js';
 test('v1 speech limits reject unsupported formats, speeds and oversized text',()=>{
  assert.equal(speechPayload('අ'.repeat(1000)).input.length,1000);
  assert.throws(()=>speechPayload('අ'.repeat(1001)),/1,000/);
