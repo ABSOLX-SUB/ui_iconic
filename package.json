@@ -5,8 +5,8 @@
   "type": "module",
   "description": "ICORENIC — voice intelligence, made for Sri Lanka",
   "scripts": {
-    "dev": "node scripts/start.mjs",
-    "start": "node scripts/start.mjs",
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
     "web": "node server.mjs",
     "build": "node scripts/build.mjs",
     "check": "node --check server.mjs && node --check scripts/start.mjs && node scripts/check-platform-ui.mjs && npm run check:components",

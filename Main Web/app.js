@@ -1,9 +1,13 @@
+import { initAgentPersistence } from './assets/platform-ui/agent-persistence.js';
+import { isServerAgent } from './assets/platform-ui/agent-mapping.js';
+import {generateSpeech,transcribeSpeech,connectSpeechKey,clearSpeechKey} from './assets/platform-ui/speech-client.js';
+import {refreshBilling,updateCreditDisplay} from './assets/platform-ui/billing-client.js';
 import {resolveProductRoute} from './assets/platform-ui/product-scope.js';
 import {speechPayload,transcriptionForm,speechError} from './assets/platform-ui/speech-contract.js';
 import {initApiWorkspace} from './assets/platform-ui/api-workspace.js';
 import {initAgentWorkspace} from './assets/platform-ui/agent-workspace.js';
 import {initWorkspaceShell} from './assets/platform-ui/workspace-shell.js';
-import {initializeAuth} from './assets/platform-ui/auth-client.js';
+import {getAccount} from './assets/platform-ui/auth-client.js';
 import {initSuite} from './assets/platform-ui/suite.js';
 import {initPlatform} from './platform.js';
 import {LANGUAGES as LANG,escapeHTML as esc,safeURL,detectLanguage,validateAgent,parseCSV,csvCell,summarizeCalls} from './core.js';
@@ -11,9 +15,41 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const iconPaths={home:'M3 10 12 3l9 7v10H3z M9 20v-7h6v7',wave:'M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4',library:'M4 4h5v16H4z M12 4h3v16h-3z M18 4l3 15',agent:'M5 8h14v12H5z M12 4v4 M9 12v2m6-2v2 M9 17h6',phone:'M7 3 3 6c1 8 7 14 15 15l3-4-5-4-3 2-4-4 2-3z',flow:'M4 3h6v5H4z M14 16h6v5h-6z M3 16h6v5H3z M7 8v4h10v4 M6 12v4',chart:'M4 20V4 M4 20h17 M8 15v-4m5 4V6m5 9v-6',book:'M3 4h7l2 2 2-2h7v16h-7l-2 1-2-1H3z M12 6v15',plug:'M8 3v5m8-5v5 M5 8h14v3a7 7 0 0 1-7 7v4 M12 18a7 7 0 0 1-7-7',code:'m8 6-6 6 6 6m8-12 6 6-6 6 M14 3l-4 18',settings:'M9 3h6l1 4 4 1v6l-4 2-1 5H9l-1-5-5-2V8l5-1z M15 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0',search:'M16 16l5 5 M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0',help:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M9 8a3 3 0 1 1 5 2c-2 1-2 2-2 3 M12 17h.01',menu:'M4 6h16M4 12h16M4 18h16',close:'m6 6 12 12M6 18 18 6',arrow:'M5 12h14m-5-5 5 5-5 5',plus:'M12 5v14M5 12h14',check:'m5 12 4 4L19 6',play:'m8 4 12 8-12 8z',save:'M4 3h13l4 4v14H3V3z M7 3v6h9V3 M7 21v-8h10v8',download:'M12 3v12m-5-5 5 5 5-5 M4 16v5h16v-5',upload:'M12 16V3m-5 5 5-5 5 5 M4 16v5h16v-5',trash:'M4 6h16M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7m4-7v7',copy:'M8 8h13v13H8z M16 8V3H3v13h5',bookmark:'M6 3h12v18l-6-4-6 4z',calendar:'M4 5h16v16H4z M8 2v6m8-6v6M4 10h16',shield:'M12 2 3 6v6c0 6 9 10 9 10s9-4 9-10V6z M8 12l3 3 5-6',mic:'M9 4a3 3 0 0 1 6 0v8a3 3 0 0 1-6 0z M5 10v2a7 7 0 0 0 14 0v-2 M12 19v3 M8 22h8',globe:'M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0 M2 12h20 M12 2c-6 6-6 14 0 20 6-6 6-14 0-20',monitor:'M3 3h18v13H3z M12 16v5 M7 21h10',spark:'m12 2 2 7 8 3-8 3-2 7-2-7-8-3 8-3z'};
 const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${iconPaths[name]||iconPaths.spark}"/></svg>`;
 const uid=()=>crypto.randomUUID();
-const key='icorenic.workspace.v2';
+const activeAccount = await getAccount().catch(() => null);
+const key = activeAccount
+  ? 'icorenic.workspace.v2.' + activeAccount.id + '.' + activeAccount.workspaceId
+  : 'icorenic.workspace.guest.v2';
+
+const protectedRoutes = new Set([
+  'home', 'studio', 'voices', 'transcribe',
+  'agent-home', 'agents', 'agent', 'agent-call',
+  'campaigns', 'workflows', 'analytics', 'monitoring',
+  'knowledge', 'integrations', 'developers',
+  'developer-hub', 'api-mcp', 'api-keys',
+  'api-playground', 'api-usage', 'api-logs',
+  'api-settings', 'balance', 'usage', 'settings',
+  'documents', 'product-sheets', 'knowledge-test',
+  'buyers', 'records', 'workspace', 'plans'
+]);
+
+function needsAccount(path) {
+  const page = path.split('/')[0];
+  return protectedRoutes.has(page) || page.startsWith('creator-');
+}
+
+function enforceAccount(path) {
+  if (activeAccount || !needsAccount(path)) return true;
+
+  const product = /^(api-|developer|balance|usage)/.test(path)
+    ? 'api'
+    : 'agent';
+
+  history.replaceState(null, '', '#sign-in/' + product);
+  return false;
+}
 const initial=()=>({version:2,workspace:{name:'My workspace',owner:'Your workspace',email:'',language:'si',plan:'Explore'},agents:[],scripts:[],campaigns:[],knowledge:[],workflows:[],calls:[],savedVoices:[],integrations:{},reviews:{}});
 let state;try{const parsed=JSON.parse(localStorage.getItem(key)||'null');state=parsed?.version===2?{...initial(),...parsed}:initial();}catch{state=initial();}
+if(activeAccount){state.workspace.owner=activeAccount.name;state.workspace.email=activeAccount.email;}
 let storageOK=true,toastTimer,cleanups=[],route='home',currentEditor=null,editorTab='identity',homeFilter='all',voiceFilter={language:'all',category:'all',query:'',saved:false},callFilter={source:'sample',language:'all',status:'all',query:'',days:'30'},plan='Explore';
 const config=window.ICORENIC_CONFIG||{};
 function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;return true;}catch{storageOK=false;toast('Storage is full or unavailable. Export your workspace to keep your changes.');return false;}}
@@ -58,12 +94,172 @@ function home(){return `<div class="welcome-heading"><div><h1>Your voice. Your w
 const greetings={si:'ආයුබෝවන්! අද අපට ඔබට උදව් කළ හැක්කේ කෙසේද?',ta:'வணக்கம்! இன்று உங்களுக்கு எப்படி உதவ முடியும்?',en:'Hello! How can I help you today?'};
 const scripts={si:{welcome:'ආයුබෝවන්! ඔබේ ව්‍යාපාරයට නව හඬක් දෙන්න. අපි ඔබේ පාරිභෝගිකයන් සමඟ ඔවුන්ගේම භාෂාවෙන් කතා කරමු.',story:'හැම කතාවකටම ආරම්භයක් තියෙනවා. ඔබේ අදහස් වචන බවටත්, ඒ වචන මතකයේ රැඳෙන හඬක් බවටත් පත් කරන්න.',care:greetings.si},ta:{welcome:'வணக்கம்! உங்கள் வணிகத்திற்கு ஒரு புதிய குரலைக் கொடுங்கள். உங்கள் வாடிக்கையாளர்களுடன் அவர்களின் சொந்த மொழியில் பேசுவோம்.',story:'ஒவ்வொரு கதைக்கும் ஒரு தொடக்கம் உண்டு. உங்கள் எண்ணங்களுக்கு ஒரு புதிய குரலைக் கொடுங்கள்.',care:greetings.ta},en:{welcome:'Hello, and welcome to ICORENIC. Your words have a world of possibility. Give your ideas a voice, and make every connection a little more human.',story:'Every great story begins with a few words. A spark of imagination. A moment worth sharing. Give your story a voice, and see how far it travels.',care:greetings.en}};
 let studioDraft={id:null,title:'Untitled voice project',language:'si',text:scripts.si.welcome,speed:1,pitch:1,style:'natural',format:'mp3',voice:'auto'},audioBlob=null,speechHandle=null,speechController=null,speechToken=0,playing=false;
-function stopSpeech(){speechToken++;if(speechController)speechController.abort();speechController=null;if('speechSynthesis'in window)speechSynthesis.cancel();if(speechHandle instanceof Audio){speechHandle.pause();if(speechHandle.src.startsWith('blob:'))URL.revokeObjectURL(speechHandle.src);}speechHandle=null;playing=false;const button=$('#play-speech');if(button)button.innerHTML=`${icon('play')} ${config.ttsEndpoint?'Generate speech':'Play device preview'}`;}
-function studio(){return heading('Make something worth hearing.','Your words, your pace, your language. A studio for every story.',btn('Save project','save-script','light','','save'))+`<div class="studio-layout"><section class="panel studio-editor"><div class="editor-header"><input id="script-title" aria-label="Project title" maxlength="80" value="${esc(studioDraft.title)}">${pill('VOICE STUDIO','purple')}</div><textarea id="speech-text" lang="${studioDraft.language}" aria-label="Text to speak" maxlength="1000">${esc(studioDraft.text)}</textarea><div class="editor-tools"><div class="script-chips">${[['welcome','Welcome'],['story','Storytelling'],['care','Customer care']].map(([id,t])=>`<button data-action="sample-script" data-id="${id}">${t}</button>`).join('')}</div><span id="char-count">${studioDraft.text.length} / 1,000</span></div><div class="studio-player"><div><strong>Your next spoken moment.</strong><small id="speech-status" role="status">${config.ttsEndpoint?'Your connected speech endpoint is ready.':'Device voice preview. ICORENIC voice service is not connected.'}</small></div><button class="btn dark" id="play-speech" data-action="play-speech">${icon('play')} ${config.ttsEndpoint?'Generate speech':'Play device preview'}</button></div></section><aside class="panel studio-settings"><div class="panel-title"><h3>A little personality.</h3>${icon('settings')}</div>${select('Language','studio-language',LANG.map(l=>[l.id,`${l.native} · ${l.name}`]),studioDraft.language)}<label class="field"><span>Voice</span><select id="device-voice" aria-label="Voice"></select><small id="voice-info"></small></label>${select('Delivery style','studio-style',[['natural','Natural & conversational'],['warm','Warm & welcoming'],['bright','Bright & expressive']],studioDraft.style)}<label class="field"><span class="range-label">Speed <output id="speed-label">${studioDraft.speed.toFixed(1)}×</output></span><input id="speed" type="range" min="0.5" max="2" step="0.1" value="${studioDraft.speed}" aria-label="Speech speed"><span class="range-ends"><span>Take your time</span><span>A little faster</span></span></label><label class="field"><span class="range-label">Pitch <output id="pitch-label">${studioDraft.pitch.toFixed(1)}</output></span><input id="pitch" type="range" min="0.5" max="1.5" step="0.1" value="${studioDraft.pitch}" aria-label="Voice pitch"></label>${field('Pause between sentences · not supported in v1','studio-pause',studioDraft.pauseMs||0,'number','min="0" max="3000" step="100"')}${select('Audio format','studio-format',[['mp3','MP3 · compressed'],['wav','WAV · uncompressed'],['flac','FLAC · lossless'],['pcm','PCM · 24 kHz, 16-bit']],studioDraft.format)}${notice('Device previews use installed voices. Downloads require a connected audio service.')}</aside></div><div class="section-title section-gap"><h2>Your voice projects.</h2>${btn('Download audio','download-audio','light small','','download')}</div>${state.scripts.length?`<div class="table-wrap"><table><thead><tr><th>Project</th><th>Language</th><th>Characters</th><th>Last updated</th><th></th></tr></thead><tbody>${state.scripts.map(s=>`<tr><td>${esc(s.title)}</td><td>${langName(s.language)}</td><td>${s.text.length}</td><td>${new Date(s.updated).toLocaleDateString('en-GB')}</td><td>${btn('Open','open-script','light small',s.id,'')}${btn('Delete','delete-script','light small',s.id,'')}</td></tr>`).join('')}</tbody></table></div>`:empty('A blank page. Endless possibilities.','Save your first script to find it here next time.')}`;}
-function bindStudio(){if(config.ttsEndpoint){if(studioDraft.language!=='si')studioDraft.language='si';if(!['mp3','wav','flac','pcm'].includes(studioDraft.format))studioDraft.format='mp3';const language=$('[name=studio-language]');language.value='si';language.disabled=true;for(const selector of ['[name=studio-style]','#pitch'])$(selector).disabled=true;}$('[name=studio-pause]').closest('.field').hidden=true;$('[name=studio-pause]').oninput=e=>{studioDraft.pauseMs=Math.min(3000,Math.max(0,Number(e.target.value)||0));audioBlob=null;};const update=()=>{studioDraft.title=$('#script-title').value;studioDraft.text=$('#speech-text').value;$('#char-count').textContent=`${studioDraft.text.length} / 1,000`;audioBlob=null;stopSpeech();};$('#speech-text').addEventListener('input',update);$('#script-title').addEventListener('input',()=>studioDraft.title=$('#script-title').value);$('[name=studio-language]').addEventListener('change',e=>{stopSpeech();studioDraft.language=e.target.value;audioBlob=null;render();});$('[name=studio-style]').addEventListener('change',e=>{studioDraft.style=e.target.value;stopSpeech();audioBlob=null;});$('[name=studio-format]').addEventListener('change',e=>{studioDraft.format=e.target.value;audioBlob=null;});for(const name of ['speed','pitch'])$('#'+name).addEventListener('input',e=>{studioDraft[name]=Number(e.target.value);$('#'+name+'-label').value=studioDraft[name].toFixed(1)+(name==='speed'?'×':'');stopSpeech();audioBlob=null;});populateVoices();}
+function stopSpeech(){speechToken++;if(speechController)speechController.abort();speechController=null;if('speechSynthesis'in window)speechSynthesis.cancel();if(speechHandle instanceof Audio){speechHandle.pause();if(speechHandle.src.startsWith('blob:'))URL.revokeObjectURL(speechHandle.src);}speechHandle=null;playing=false;const button=$('#play-speech');if(button)button.innerHTML=`${icon('play')} Generate speech`;}
+function studio(){return heading('Make something worth hearing.','Your words, your pace, your language. A studio for every story.',btn('Save project','save-script','light','','save'))+`<div class="studio-layout"><section class="panel studio-editor"><div class="editor-header"><input id="script-title" aria-label="Project title" maxlength="80" value="${esc(studioDraft.title)}">${pill('VOICE STUDIO','purple')}</div><textarea id="speech-text" lang="${studioDraft.language}" aria-label="Text to speak" maxlength="1000">${esc(studioDraft.text)}</textarea><div class="editor-tools"><div class="script-chips">${[['welcome','Welcome'],['story','Storytelling'],['care','Customer care']].map(([id,t])=>`<button data-action="sample-script" data-id="${id}">${t}</button>`).join('')}</div><span id="char-count">${studioDraft.text.length} / 1,000</span></div><div class="studio-player"><div><strong>Your next spoken moment.</strong><small id="speech-status" role="status">${config.ttsEndpoint?'Your connected speech endpoint is ready.':'Sinhala speech generation requires a workspace API key.'}</small></div><button class="btn dark" id="play-speech" data-action="play-speech">${icon('play')} Generate speech</button></div></section><aside class="panel studio-settings"><div class="panel-title"><h3>A little personality.</h3>${icon('settings')}</div>${select('Language','studio-language',LANG.map(l=>[l.id,`${l.native} · ${l.name}`]),studioDraft.language)}<label class="field"><span>Voice</span><select id="device-voice" aria-label="Voice"></select><small id="voice-info"></small></label>${select('Delivery style','studio-style',[['natural','Natural & conversational'],['warm','Warm & welcoming'],['bright','Bright & expressive']],studioDraft.style)}<label class="field"><span class="range-label">Speed <output id="speed-label">${studioDraft.speed.toFixed(1)}×</output></span><input id="speed" type="range" min="0.5" max="2" step="0.1" value="${studioDraft.speed}" aria-label="Speech speed"><span class="range-ends"><span>Take your time</span><span>A little faster</span></span></label><label class="field"><span class="range-label">Pitch <output id="pitch-label">${studioDraft.pitch.toFixed(1)}</output></span><input id="pitch" type="range" min="0.5" max="1.5" step="0.1" value="${studioDraft.pitch}" aria-label="Voice pitch"></label>${field('Pause between sentences · not supported in v1','studio-pause',studioDraft.pauseMs||0,'number','min="0" max="3000" step="100"')}${select('Audio format','studio-format',[['mp3','MP3 · compressed'],['wav','WAV · uncompressed'],['flac','FLAC · lossless'],['pcm','PCM · 24 kHz, 16-bit']],studioDraft.format)}${notice('Sinhala v1 supports the default voice and WAV output. Additional voice controls are not enabled.')}</aside></div><div class="section-title section-gap"><h2>Your voice projects.</h2>${btn('Download audio','download-audio','light small','','download')}</div>${state.scripts.length?`<div class="table-wrap"><table><thead><tr><th>Project</th><th>Language</th><th>Characters</th><th>Last updated</th><th></th></tr></thead><tbody>${state.scripts.map(s=>`<tr><td>${esc(s.title)}</td><td>${langName(s.language)}</td><td>${s.text.length}</td><td>${new Date(s.updated).toLocaleDateString('en-GB')}</td><td>${btn('Open','open-script','light small',s.id,'')}${btn('Delete','delete-script','light small',s.id,'')}</td></tr>`).join('')}</tbody></table></div>`:empty('A blank page. Endless possibilities.','Save your first script to find it here next time.')}`;}
+function bindStudio() {
+  studioDraft.language = 'si';
+  studioDraft.format = 'wav';
+  studioDraft.voice = 'default';
+  studioDraft.speed = 1;
+  studioDraft.pitch = 1;
+  studioDraft.style = 'natural';
+  studioDraft.pauseMs = 0;
+
+  const language = $('[name=studio-language]');
+  language.value = 'si';
+  language.disabled = true;
+
+  const format = $('[name=studio-format]');
+  format.innerHTML = '<option value="wav">WAV - uncompressed</option>';
+  format.value = 'wav';
+
+  format.disabled = true;
+
+  const voice = $('#device-voice');
+  voice.innerHTML = '<option value="default">Default Sinhala voice</option>';
+  voice.disabled = true;
+
+  $('#voice-info').textContent = 'ICORENIC Sinhala v1';
+
+  for (const selector of [
+    '[name=studio-style]',
+    '#speed',
+    '#pitch',
+    '[name=studio-pause]'
+  ]) {
+    const input = $(selector);
+
+    if (input) {
+      input.disabled = true;
+      input.closest('.field').hidden = true;
+    }
+  }
+
+  $('#speech-text').lang = 'si';
+
+  $('#speech-text').addEventListener('input', () => {
+    studioDraft.text = $('#speech-text').value;
+    $('#char-count').textContent =
+      studioDraft.text.length + ' / 1,000';
+
+    audioBlob = null;
+    stopSpeech();
+  });
+
+  $('#script-title').addEventListener('input', () => {
+    studioDraft.title = $('#script-title').value;
+  });
+
+  $('#play-speech').innerHTML =
+    icon('play') + ' Generate speech';
+
+  $('#speech-status').textContent =
+    'Sinhala v1 - WAV audio. Workspace API key required.';
+}
 function populateVoices(){if(!$('#device-voice'))return;const voices='speechSynthesis'in window?speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(studioDraft.language)):[];$('#device-voice').innerHTML=config.ttsEndpoint?'<option value="auto">Connected service · default voice</option>':voices.length?voices.map(v=>`<option value="${esc(v.name)}" ${studioDraft.voice===v.name?'selected':''}>${esc(v.name)}</option>`).join(''):'<option value="auto">No matching device voice</option>';$('#device-voice').disabled=!!config.ttsEndpoint||!voices.length;$('#voice-info').textContent=config.ttsEndpoint?'Sinhala v1 · one default voice. Pitch, delivery style and pauses apply to device previews only.':voices.length?`${voices.length} matching device voices available.`:`No ${langName(studioDraft.language)} device voice is installed. Try English or connect your service.`;$('#device-voice').onchange=e=>{studioDraft.voice=e.target.value;stopSpeech();audioBlob=null;};}
 if('speechSynthesis'in window)speechSynthesis.addEventListener('voiceschanged',populateVoices);
-async function playSpeech(){if(playing){stopSpeech();$('#speech-status').textContent='Playback stopped.';return;}if(!studioDraft.text.trim()){$('#speech-status').textContent='Add some words first.';return;}stopSpeech();const token=speechToken;const status=text=>{if(token===speechToken&&$('#speech-status'))$('#speech-status').textContent=text;};playing=true;$('#play-speech').innerHTML='■ Stop';if(config.ttsEndpoint){try{if(studioDraft.language!=='si')throw new Error('Sinhala v1 supports Sinhala only.');speechPayload(studioDraft.text,studioDraft.speed,studioDraft.format);}catch(error){status(error.message);stopSpeech();return;}if(!safeURL(config.ttsEndpoint)){stopSpeech();status('Update the speech endpoint in your configuration.');return;}speechController=new AbortController();const timer=setTimeout(()=>speechController?.abort(),30000);try{status('Creating your audio…');const res=await fetch(config.ttsEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(speechPayload(studioDraft.text,studioDraft.speed,studioDraft.format)),signal:speechController.signal});if(!res.ok){status(await speechError(res));stopSpeech();return;}if(!res.headers.get('content-type')?.startsWith('audio/'))throw new Error('Speech service did not return audio.');const blob=await res.blob();if(token!==speechToken)return;audioBlob=blob;if(['pcm','mulaw'].includes(studioDraft.format)){status('Raw PCM audio ready to download (24 kHz, 16-bit). Raw audio is not played in the browser.');stopSpeech();return;}const audio=new Audio(URL.createObjectURL(blob));speechHandle=audio;audio.onended=()=>{if(token===speechToken){status('Audio ready. You can download it below.');stopSpeech();}};audio.onerror=()=>{if(token===speechToken){status('The generated audio could not be played.');stopSpeech();}};await audio.play();status('Playing generated audio.');}catch(e){if(token===speechToken){status(e.name==='AbortError'?'The speech request timed out. Try again.':'Could not reach the speech service. Check the endpoint.');stopSpeech();}}finally{clearTimeout(timer);}return;}const voices='speechSynthesis'in window?speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(studioDraft.language)):[];if(!voices.length){status(`No ${langName(studioDraft.language)} voice is installed. Choose English for a device preview, or connect the ICORENIC voice service.`);stopSpeech();return;}const u=new SpeechSynthesisUtterance(studioDraft.text);speechHandle=u;u.voice=voices.find(v=>v.name===studioDraft.voice)||voices[0];u.lang=u.voice.lang;u.rate=studioDraft.speed;u.pitch=studioDraft.pitch*(studioDraft.style==='warm'?.9:studioDraft.style==='bright'?1.1:1);u.onstart=()=>status('Playing your device voice.');u.onend=()=>{if(token===speechToken){status('Preview complete. Device speech does not produce a downloadable audio file.');stopSpeech();}};u.onerror=()=>{if(token===speechToken){status('This device voice could not play. Try another voice or browser.');stopSpeech();}};status('Preparing your device voice…');speechSynthesis.speak(u);}
+async function playSpeech() {
+  if (playing) {
+    stopSpeech();
+    $('#speech-status').textContent = 'Playback stopped.';
+    return;
+  }
+
+  if (!studioDraft.text.trim()) {
+    $('#speech-status').textContent = 'Add some words first.';
+    return;
+  }
+
+  if (studioDraft.language !== 'si') {
+    $('#speech-status').textContent = 'Only Sinhala is currently supported.';
+    return;
+  }
+
+  try {
+    if (!connectSpeechKey()) {
+      $('#speech-status').textContent = 'API key connection cancelled.';
+      return;
+    }
+  } catch (error) {
+    $('#speech-status').textContent = error.message;
+    return;
+  }
+
+  stopSpeech();
+
+  audioBlob = null;
+  studioDraft.format = 'wav';
+
+  const token = speechToken;
+  const controller = new AbortController();
+
+  speechController = controller;
+  playing = true;
+
+  const status = text => {
+    if (token === speechToken && $('#speech-status')) {
+      $('#speech-status').textContent = text;
+    }
+  };
+
+  $('#play-speech').innerHTML = 'Stop';
+
+  const timer = setTimeout(() => controller.abort(), 185000);
+
+  try {
+    status('Generating Sinhala speech...');
+
+    const blob = await generateSpeech(
+      studioDraft.text,
+      controller.signal
+    );
+
+    if (token !== speechToken) return;
+
+    audioBlob = blob;
+
+    const audio = new Audio(URL.createObjectURL(blob));
+    speechHandle = audio;
+
+    audio.onended = () => {
+      if (token === speechToken) {
+        status('Audio ready. Download your WAV recording.');
+        stopSpeech();
+      }
+    };
+
+    audio.onerror = () => {
+      if (token === speechToken) {
+        status('Playback failed. You can still download the WAV file.');
+        stopSpeech();
+      }
+    };
+
+    status('Playing generated Sinhala speech.');
+
+    try {
+      await audio.play();
+    } catch {
+      if (token === speechToken) {
+        status('Audio generated. Download the WAV file to play it.');
+        stopSpeech();
+      }
+    }
+
+  } catch (error) {
+    if (token === speechToken) {
+      if (error.status === 401) clearSpeechKey();
+
+      status(error.name === 'AbortError'
+        ? 'Speech request timed out.'
+        : error.message || 'Speech generation failed.');
+
+      stopSpeech();
+    }
+  } finally {
+    clearTimeout(timer);
+  }
+}
 const voicesCatalog=[{id:'v1',name:'Seya',language:'si',category:'Conversational',art:0,desc:'Warm, familiar, and easy to listen to.'},{id:'v2',name:'Kavindu',language:'si',category:'Narration',art:2,desc:'A thoughtful voice for your next story.'},{id:'v3',name:'Anjali',language:'ta',category:'Conversational',art:1,desc:'A welcoming start to every connection.'},{id:'v4',name:'Arun',language:'ta',category:'Professional',art:4,desc:'Clear delivery for everyday information.'},{id:'v5',name:'Maya',language:'en',category:'Narration',art:5,desc:'A bright voice for a world of ideas.'},{id:'v6',name:'Alex',language:'en',category:'Professional',art:3,desc:'An even, reassuring presence.'}];
 function voices(){const list=voicesCatalog.filter(v=>(voiceFilter.language==='all'||v.language===voiceFilter.language)&&(voiceFilter.category==='all'||v.category===voiceFilter.category)&&(!voiceFilter.saved||state.savedVoices.includes(v.id))&&`${v.name} ${v.desc}`.toLowerCase().includes(voiceFilter.query.toLowerCase()));return heading('Find your kind of voice.','Explore a curated voice direction for every language and every moment.')+`<div class="filters"><label class="search-input">${icon('search')}<input id="voice-search" aria-label="Search voices" placeholder="Find a voice…" value="${esc(voiceFilter.query)}"></label><select id="voice-language" aria-label="Filter voice language">${options([['all','All languages'],...LANG.map(l=>[l.id,l.name])],voiceFilter.language)}</select><select id="voice-category" aria-label="Filter voice style">${options([['all','All styles'],'Conversational','Narration','Professional'],voiceFilter.category)}</select><button class="btn light small" data-action="saved-voices" aria-pressed="${voiceFilter.saved}">${icon('bookmark')} ${voiceFilter.saved?'Saved voices':'Show saved'}</button></div><div class="library-grid">${list.map(v=>`<article class="voice-card"><div class="voice-image art-${v.art}"><button class="bookmark ${state.savedVoices.includes(v.id)?'saved':''}" data-action="save-voice" data-id="${v.id}" aria-label="${state.savedVoices.includes(v.id)?'Unsave':'Save'} ${v.name}" aria-pressed="${state.savedVoices.includes(v.id)}">${icon('bookmark')}</button>${pill(langName(v.language))}</div><div class="voice-body"><div class="voice-body-top"><h3>${v.name}</h3><span class="muted">↗</span></div><p>${v.desc}</p><div class="voice-tags">${pill(v.category)}${pill('Voice concept')}</div>${btn('Explore in studio','use-voice','light small',v.id,'play')}</div></article>`).join('')}</div>${!list.length?empty('No voices found.','Try another language, style, or search.'):''}<div class="section-gap">${notice('These are voice concepts for your future ICORENIC catalog. Studio previews use installed device voices until your voice service is connected.')}</div>`;}
 
@@ -71,7 +267,7 @@ const templates=[{id:'support',name:'Customer care',description:'A helpful first
 function freshAgent(template=templates[0]){return {id:uid(),name:template.name,template:template.id,prompt:template.prompt,languages:['si','en'],primary:'si',mode:'auto',greetings:{...greetings},voices:{si:'default',ta:'default',en:'default'},transcribers:{si:'default',ta:'default',en:'default'},guardrails:'Do not invent facts. Ask for clarification when unsure. Identify yourself as an AI assistant. Hand off to a human when requested.',handoff:'',interruptions:true,shortReplyGuard:true,maxDuration:10,knowledge:[],steps:['Greet the caller','Understand the request','Check connected information','Confirm the next step'],status:'Draft',updated:new Date().toISOString()};}
 function agents(){return heading('A voice. A purpose. A teammate.','Build multilingual agents around the way your business speaks.',btn('Create agent','new-agent','dark','','plus'))+(state.agents.length?`<div class="agent-grid">${state.agents.map(a=>`<article class="agent-card"><div class="agent-card-top"><span class="soft-icon">${icon('agent')}</span>${pill(a.status,'purple')}</div><h3>${esc(a.name)}</h3><p>${esc(a.prompt.slice(0,105))}${a.prompt.length>105?'…':''}</p><div class="lang-pills">${a.languages.map(l=>pill(langName(l))).join('')}</div><div class="card-bottom">${link('Edit agent','agent/'+a.id,'light small','')}${btn('Test','test-agent','purple small',a.id,'play')}<button class="icon-button" data-action="clone-agent" data-id="${a.id}" aria-label="Duplicate ${esc(a.name)}">${icon('copy')}</button><button class="icon-button" data-action="delete-agent" data-id="${a.id}" aria-label="Delete ${esc(a.name)}">${icon('trash')}</button></div></article>`).join('')}</div>`:empty('Your next teammate starts here.','Choose a template below or create an agent from a blank canvas.',btn('Create your first agent','new-agent','dark','','plus')))+`<div class="section-title section-gap"><div><h2>A head start for every conversation.</h2><p>Templates you can make your own.</p></div>${pill('6 starting points')}</div><div class="library-grid">${templates.map(t=>`<article class="voice-card"><div class="voice-image art-${t.art}">${pill('Agent template')}</div><div class="voice-body"><h3>${t.name}</h3><p>${t.description}</p>${btn('Use this template','use-template','light small',t.id)}</div></article>`).join('')}</div>`;}
 function newAgentModal(templateId){const template=templates.find(t=>t.id===templateId)||templates[0];modal('Meet your next teammate.','Give your agent a name and a starting point. You can fine-tune everything in the editor.',`<form id="new-agent-form">${field('Agent name','name',template.name,'text','required maxlength="80"')}${select('Start with a template','template',templates.map(t=>[t.id,t.name]),template.id)}<div class="modal-actions"><button class="btn dark" type="submit">Create agent ${icon('arrow')}</button></div></form>`);$('#new-agent-form').onsubmit=e=>{e.preventDefault();const data=new FormData(e.currentTarget);const a=freshAgent(templates.find(t=>t.id===data.get('template')));a.name=data.get('name').trim();if(!a.name)return;state.agents.unshift(a);save();closeModal();location.hash='agent/'+a.id;toast('Your agent draft is ready to shape.');};}
-function agentEditor(){const a=currentEditor;if(!a)return empty('Agent not found.','Return to your agents to create or choose a draft.',link('Voice agents','agents'));return heading(esc(a.name),'Shape the conversation, language by language.',btn('Test conversation','test-editor','light','','play')+btn('Save changes','save-agent','dark','','save'))+`<div class="editor-tabs" aria-label="Agent settings">${[['identity','Instructions'],['languages','Languages & voices'],['flow','Conversation flow'],['knowledge','Knowledge'],['settings','Call settings'],['versions','Version history']].map(([id,t])=>`<button data-action="editor-tab" data-id="${id}" class="${editorTab===id?'active':''}" aria-pressed="${editorTab===id}">${t}</button>`).join('')}</div><div class="agent-editor-grid"><div class="agent-settings"><section class="panel" id="agent-form">${agentTab(a)}</section><div class="section-gap">${notice('This is a saved configuration draft. Browser testing is a scripted simulator. A connected agent runtime and telephony provider are required for live calls.')}</div></div><aside class="agent-preview"><div class="agent-preview-art"><h3 id="agent-preview-name">${esc(a.name)}</h3></div><div class="agent-preview-body">${pill('Draft · not deployed','purple')}<p>Sinhala and English first. Tamil services are coming soon.</p><div class="config-summary"><div><span>Primary language</span><strong>${langName(a.primary)}</strong></div><div><span>Enabled languages</span><strong>${a.languages.length}</strong></div><div><span>Language switching</span><strong>${a.mode==='auto'?'Automatic':'Fixed'}</strong></div><div><span>Knowledge sources</span><strong>${a.knowledge.length}</strong></div><div><span>Live runtime</span><strong>Not connected</strong></div></div>${btn('Export configuration','export-agent','light','','download')}${btn('Deployment checklist','deploy-agent','purple','','arrow')}</div></aside></div>`;}
+function agentEditor(){const a=currentEditor;if(!a)return empty('Agent not found.','Return to your agents to create or choose a draft.',link('Voice agents','agents'));return heading(esc(a.name),'Shape the conversation, language by language.',btn('Test conversation','test-editor','light','','play')+btn('Save changes','save-agent','dark','','save'))+`<div class="editor-tabs" aria-label="Agent settings">${[['identity','Instructions'],['languages','Languages & voices'],['flow','Conversation flow'],['knowledge','Knowledge'],['settings','Call settings'],['versions','Version history']].map(([id,t])=>`<button data-action="editor-tab" data-id="${id}" class="${editorTab===id?'active':''}" aria-pressed="${editorTab===id}">${t}</button>`).join('')}</div><div class="agent-editor-grid"><div class="agent-settings"><section class="panel" id="agent-form">${agentTab(a)}</section><div class="section-gap">${notice('Save your configuration before testing. Live Sinhala browser conversations use the connected voice runtime. Telephone calling is not enabled.')}</div></div><aside class="agent-preview"><div class="agent-preview-art"><h3 id="agent-preview-name">${esc(a.name)}</h3></div><div class="agent-preview-body">${pill('Draft · not deployed','purple')}<p>Live browser voice currently supports Sinhala. Other language configurations remain drafts.</p><div class="config-summary"><div><span>Primary language</span><strong>${langName(a.primary)}</strong></div><div><span>Enabled languages</span><strong>${a.languages.length}</strong></div><div><span>Language switching</span><strong>${a.mode==='auto'?'Automatic':'Fixed'}</strong></div><div><span>Knowledge sources</span><strong>${a.knowledge.length}</strong></div><div><span>Browser voice</span><strong>Sinhala supported</strong></div></div>${btn('Export configuration','export-agent','light','','download')}${btn('Deployment checklist','deploy-agent','purple','','arrow')}</div></aside></div>`;}
 function agentTab(a){if(editorTab==='versions')return `<h3>Saved versions</h3><p>Previous saved configurations, kept locally (latest 20).</p>${(a.versions||[]).length?`<div class="table-wrap"><table><thead><tr><th>Saved</th><th>Agent name</th><th>Instructions</th></tr></thead><tbody>${a.versions.map(v=>`<tr><td>${new Date(v.updated).toLocaleString('en-GB')}</td><td>${esc(v.name)}</td><td>${esc(v.prompt?.slice(0,180)||'')}</td></tr>`).join('')}</tbody></table></div>`:notice('Save a change to an existing agent to create its first historical version.')}`;if(editorTab==='identity')return `<h3>A little direction goes a long way.</h3><p>Tell your agent who it is, how it should help, and where its boundaries are.</p>${field('Agent name','name',a.name,'text','maxlength="80" required')}${textarea('Instructions & personality','prompt',a.prompt,'rows="8" maxlength="12000"')}${textarea('Guardrails','guardrails',a.guardrails,'rows="4" maxlength="4000"')}${select('Politeness level','politeness',['Formal and respectful','Casual and friendly'],a.politeness||'Formal and respectful')}${select('Prompt script','scriptMode',['Sinhala script','English','Romanized Sinhala','Mixed'],a.scriptMode||'Mixed')}<label class="upload-box">${icon('upload')}<strong>Start from a call script or SOP</strong><small>Import a plain text file. Its contents become your instructions.</small><input type="file" id="agent-script-upload" accept=".txt,text/plain" aria-label="Import agent instructions"></label>`;
 if(editorTab==='languages')return `<h3>Speak their language. Naturally.</h3><p>One primary language. A greeting, voice, and transcriber for each.</p>${select('Primary language','primary',LANG.map(l=>[l.id,l.name]),a.primary)}${select('Switching behavior','mode',[['auto','Switch on a full sentence in an enabled language'],['fixed','Keep the primary language']],a.mode)}${LANG.map(l=>`<div class="language-config"><header><h4>${l.native} <span class="muted small">${l.name}</span></h4><label class="check-line"><input type="checkbox" name="lang-${l.id}" ${a.languages.includes(l.id)?'checked':''}> Enabled</label></header>${textarea('Opening greeting',`greeting-${l.id}`,a.greetings[l.id],'rows="2" maxlength="1000"')}<div class="form-grid">${field('Voice ID (provider mapping)',`voice-${l.id}`,a.voices[l.id],'text','maxlength="100"')}${field('Transcriber ID',`transcriber-${l.id}`,a.transcribers[l.id],'text','maxlength="100"')}</div></div>`).join('')}<label class="switch-row"><span><strong>Protect short replies and numbers</strong><small>Keep the current language for “okay,” numbers, and short acknowledgments.</small></span><input type="checkbox" name="shortReplyGuard" ${a.shortReplyGuard?'checked':''}></label>`;
 if(editorTab==='flow')return `<h3>Give every conversation a path.</h3><p>Edit or reorder the steps. This configuration is exported for your future agent runtime.</p><div class="flow-board">${a.steps.map((s,i)=>`${i?'<div class="flow-arrow">↓</div>':''}<div class="flow-node"><span class="node-number">${i+1}</span><div><strong>Conversation step</strong><input value="${esc(s)}" data-step="${i}" aria-label="Step ${i+1}" maxlength="250"></div><button class="icon-button" data-action="move-step" data-id="${i}" aria-label="Move step ${i+1} up" ${i===0?'disabled':''}>↑</button><button class="icon-button" data-action="delete-step" data-id="${i}" aria-label="Remove step ${i+1}" ${a.steps.length<=1?'disabled':''}>${icon('close')}</button></div>`).join('')}<button class="btn light small flow-add" data-action="add-step">${icon('plus')} Add step</button></div>`;
@@ -106,9 +302,64 @@ const integrationsList=[['tts','Speech generation','Connect your Sinhala TTS bac
 function integrations(){return heading('Your tools. In good company.','Leave the right connection points for your voice, calling, and business services.')+`<div class="integration-grid">${integrationsList.map(([id,title,desc,ic])=>`<article class="integration-card"><div class="integration-heading"><span class="connection-icon">${icon(ic)}</span>${pill(state.integrations[id]?'Draft saved':'Not connected',state.integrations[id]?'purple':'')}</div><h3>${title}</h3><p>${desc}</p>${btn('Configure connection','configure-integration','light',id)}</article>`).join('')}</div><div class="section-gap">${notice('Connection drafts store public URLs and notes only. They do not authenticate, provision services, or send data. Runtime adapters belong on your server; credentials must never be stored here.')}</div>`;}
 function integrationModal(id){const item=integrationsList.find(i=>i[0]===id);if(!item)return;const draft=state.integrations[id]||{};modal(item[1],'Reserve your public connection details. No credentials or secret keys are needed in this preview.',`<form id="integration-form">${field('Provider or service name','provider',draft.provider||'','text','placeholder="Your provider" maxlength="100"')}${field('Public backend URL (optional)','url',draft.url||'','url','placeholder="https://your-backend.example.com" maxlength="500"')}${textarea('Setup notes & requirements','notes',draft.notes||'','rows="5" maxlength="3000"')}${notice('Saving this draft does not establish a live connection. Add production adapters and keys on your server.')}<div class="modal-actions"><button class="btn dark" type="submit">Save connection draft ${icon('save')}</button></div></form>`);$('#integration-form').onsubmit=e=>{e.preventDefault();state.integrations[id]=Object.fromEntries(new FormData(e.currentTarget));save();closeModal();render();toast('Connection details saved as a draft.');};}
 let transcriptFile=null;
-function transcribe(){return heading('Speech to Text','Turn your Sinhala recordings into clear, editable transcripts.')+`<div class="cr-transcribe"><div class="cx-tabs"><span class="cx-tab-current">Transcription</span></div><section class="panel cr-transcription-upload"><label class="upload-box">${icon('upload')}<strong>Upload your audio</strong><small>Choose a recording to transcribe</small><input id="transcription-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.flac" aria-label="Choose audio recording"><small>MP3, WAV, M4A, OGG, WebM or FLAC · up to 25 MB / 10 minutes</small></label><div class="cr-transcription-controls">${select('Spoken language','transcript-language',[['si','Sinhala · v1']],'si')}<div><p id="transcription-status" class="muted small" role="status">${config.sttEndpoint?'Choose a recording to start.':'Transcription service not connected. Your file stays on this device.'}</p>${btn('Transcribe audio','transcribe-audio')}</div></div></section><section class="cr-transcript-result"><div class="section-title"><h2>Your transcript</h2>${btn('Download transcript','download-transcript','light','','download')}</div><textarea id="transcript-result" aria-label="Transcript result" placeholder="Your transcript will appear here after transcription." rows="10" readonly></textarea><p class="muted small">Sinhala ASR v1 · single-speaker recordings. Live streaming and speaker labels are not available.</p></section></div>`;}
+function transcribe(){return heading('Speech to Text','Turn your Sinhala recordings into clear, editable transcripts.')+`<div class="cr-transcribe"><div class="cx-tabs"><span class="cx-tab-current">Transcription</span></div><section class="panel cr-transcription-upload"><label class="upload-box">${icon('upload')}<strong>Upload your audio</strong><small>Choose a recording to transcribe</small><input id="transcription-file" type="file" accept=".wav,audio/wav,audio/x-wav" aria-label="Choose audio recording"><small>WAV only - up to 5 MiB</small></label><div class="cr-transcription-controls">${select('Spoken language','transcript-language',[['si','Sinhala · v1']],'si')}<div><p id="transcription-status" class="muted small" role="status">${config.sttEndpoint?'Choose a recording to start.':'Choose a Sinhala WAV recording. Workspace API key required.'}</p>${btn('Transcribe audio','transcribe-audio')}</div></div></section><section class="cr-transcript-result"><div class="section-title"><h2>Your transcript</h2>${btn('Download transcript','download-transcript','light','','download')}</div><textarea id="transcript-result" aria-label="Transcript result" placeholder="Your transcript will appear here after transcription." rows="10"></textarea><p class="muted small">Sinhala ASR v1 · single-speaker recordings. Live streaming and speaker labels are not available.</p></section></div>`;}
 
-async function transcribeAudio(){const status=$('#transcription-status');if(!transcriptFile){status.textContent='Choose an audio recording first.';return;}if(!config.sttEndpoint){status.textContent='Add sttEndpoint in config.js to connect your transcription backend. Your file has not been sent.';return;}if(!safeURL(config.sttEndpoint)){status.textContent='The transcription URL is invalid.';return;}const button=$('[data-action=transcribe-audio]');button.disabled=true;let data;try{data=transcriptionForm(transcriptFile);}catch(error){status.textContent=error.message;button.disabled=false;return;}status.textContent='Transcribing your recording…';const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000);cleanups.push(()=>controller.abort());try{const res=await fetch(config.sttEndpoint,{method:'POST',body:data,signal:controller.signal});if(!res.ok){if($('#transcription-status'))status.textContent=await speechError(res);return;}const result=await res.json();if(typeof result.text!=='string')throw new Error();if($('#transcript-result'))$('#transcript-result').value=result.text;if($('#transcription-status'))status.textContent='Transcript ready.';}catch{if($('#transcription-status'))status.textContent='Transcription failed or timed out. Check your service and try again.';}finally{clearTimeout(timer);button.disabled=false;}}
+async function transcribeAudio() {
+  const status = $('#transcription-status');
+  const button = $('[data-action=transcribe-audio]');
+  const output = $('#transcript-result');
+
+  if (!transcriptFile) {
+    status.textContent = 'Choose a WAV recording first.';
+    return;
+  }
+
+  try {
+    if (!connectSpeechKey()) {
+      status.textContent = 'API key connection cancelled.';
+      return;
+    }
+  } catch (error) {
+    status.textContent = error.message;
+    return;
+  }
+
+  const file = transcriptFile;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 185000);
+
+  cleanups.push(() => controller.abort());
+
+  button.disabled = true;
+  output.value = '';
+  status.textContent = 'Transcribing your Sinhala recording...';
+
+  try {
+    const text = await transcribeSpeech(
+      file,
+      controller.signal
+    );
+
+    if (controller.signal.aborted || !output.isConnected) return;
+
+    output.value = text;
+    status.textContent = 'Transcript ready.';
+
+  } catch (error) {
+    if (error.status === 401) clearSpeechKey();
+
+    if (status.isConnected) {
+      status.textContent = error.name === 'AbortError'
+        ? 'Transcription cancelled or timed out.'
+        : error.message || 'Transcription failed.';
+    }
+
+  } finally {
+    clearTimeout(timer);
+
+    if (button.isConnected) button.disabled = false;
+  }
+}
 
 let codeLanguage='JavaScript';
 const codeExamples={JavaScript:`// Adapter example: implement this route on your server.\nconst response = await fetch('/api/tts', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({\n    text: 'ආයුබෝවන්!',\n    language: 'si-LK',\n    style: 'natural',\n    speed: 1.0,\n    format: 'mp3'\n  })\n});\nif (!response.ok) throw new Error('Speech failed');\nconst audio = await response.blob();`,Python:`# Set TTS_ENDPOINT to your backend adapter URL.\nimport os\nimport requests\n\nresponse = requests.post(\n    os.environ['TTS_ENDPOINT'],\n    json={\n        'text': 'ආයුබෝවන්!',\n        'language': 'si-LK',\n        'speed': 1.0, 'format': 'mp3'\n    }, timeout=30\n)\nresponse.raise_for_status()\nopen('voice.mp3', 'wb').write(response.content)`,cURL:`# Set TTS_ENDPOINT to your backend adapter URL.\ncurl --fail "$TTS_ENDPOINT" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    "text": "ආයුබෝවන්!",\n    "language": "si-LK",\n    "speed": 1.0,\n    "format": "mp3"\n  }' \\\n  --output voice.mp3\n\n# Keep provider credentials on the server.`};
@@ -121,8 +372,93 @@ function workspaceModal(){modal('Your next chapter starts here.','Personalize th
 function openSearch(){modal('Find your next possibility.','Jump to an agent, a call workflow, or a developer tool.',`<label class="search-input">${icon('search')}<input id="global-search" aria-label="Search the workspace" placeholder="Try agents, MCP, API, or campaigns…" autocomplete="off"></label><div class="modal-search-list" id="search-results"></div>`);const update=()=>{const query=$('#global-search').value.toLowerCase();const items=[...routes.map(([id,title,ic])=>({title,url:id,ic,type:'Tool'})),...state.agents.map(a=>({title:a.name,url:'agent/'+a.id,ic:'agent',type:'Agent'}))].filter(x=>x.title.toLowerCase().includes(query));$('#search-results').innerHTML=items.map(x=>`<a href="#${x.url}" data-action="close-modal">${icon(x.ic)}<span>${esc(x.title)}</span><small>${x.type}</small></a>`).join('')||'<p class="muted small">No matching tools or agents.</p>';};$('#global-search').oninput=update;update();$('#global-search').focus();}
 function privacy(){modal('A clear view of your data.','No hidden submissions. No pretend cloud account.',`<div class="privacy-copy"><h3>Local storage</h3><p>Workspace profiles, scripts, agents, imported contact lists, knowledge text, and test transcripts are saved in this browser’s local storage. They remain until the site’s browser data is cleared. Export the workspace before clearing browser data.</p><h3>Voice and transcription</h3><p>Browser speech previews use your device voices; some voices may use the browser vendor’s online service. A configured speech endpoint receives text and settings when you press Generate. A configured transcription endpoint receives your selected audio file only when you press Transcribe.</p><h3>Calls and integrations</h3><p>Test conversations are scripted simulations. No telephone calls or follow-up messages are sent. Integration drafts are stored locally and do not connect or authenticate services.</p><h3>External resources</h3><p>Fonts load from Google Fonts, which receives normal connection details. No analytics or advertising trackers are included. Add your production privacy policy, consent, retention, and account controls before a public service launch.</p></div>`);}
 function deploymentChecklist(){collectAgent();modal('From a draft to a real conversation.','Your agent configuration is ready to export. These services are still needed for deployment.',`<ul class="checklist">${['Agent runtime with language-model and tool execution','Sinhala, Tamil, and English voices and transcribers','An inbound number, SIP trunk, or browser call connection','Secure account access, billing, and server-side credentials','Knowledge retrieval, recording storage, and call events','Business-approved handoff and conversation policies'].map(t=>`<li>${icon('help')}${t}</li>`).join('')}</ul><div class="modal-actions">${btn('Export agent draft','export-agent','dark','','download')}${link('View integrations','integrations','light')}</div>`);}
-function confirmDelete(kind,id){const collection={agent:'agents',script:'scripts',campaign:'campaigns',workflow:'workflows',knowledge:'knowledge'}[kind];const item=state[collection].find(x=>x.id===id);if(!item)return;modal('Remove this local draft?',`“${esc(item.name||item.title)}” will be removed from this browser’s workspace.`,`${notice('You can export the item first if you would like to keep a copy.')}<div class="modal-actions">${btn('Keep draft','close-modal','light','','')}${btn('Remove draft','confirm-delete','dark',kind+':'+id,'trash')}</div>`);}
-function saveAgent(){collectAgent();const errors=validateAgent(currentEditor);if(errors.length){modal('A few details to finish.','Add these before saving your agent.',`<ul class="checklist">${errors.map(t=>`<li>${icon('help')}${esc(t)}</li>`).join('')}</ul>`);return false;}currentEditor.name=currentEditor.name.trim();currentEditor.updated=new Date().toISOString();const index=state.agents.findIndex(a=>a.id===currentEditor.id);if(index>=0){const previous={...state.agents[index]};delete previous.versions;currentEditor.versions=[previous,...(state.agents[index].versions||[])].slice(0,20);state.agents[index]=structuredClone(currentEditor);}else state.agents.unshift(structuredClone(currentEditor));save();return true;}
+function confirmDelete(kind,id){
+  const collection={
+    agent:'agents',
+    script:'scripts',
+    campaign:'campaigns',
+    workflow:'workflows',
+    knowledge:'knowledge'
+  }[kind];
+
+  const item=state[collection].find(x=>x.id===id);
+
+  if(!item)return;
+
+  const remote=kind==='agent'&&isServerAgent(item);
+
+  modal(
+    remote?'Delete saved agent?':'Remove this local draft?',
+    remote
+      ? `${esc(item.name)} will be deleted from your Platform workspace.`
+      : `${esc(item.name||item.title)} will be removed from this browser.`,
+    `${notice('Export a copy first if you want to retain this configuration.')}
+    <div class="modal-actions">
+      ${btn('Cancel','close-modal','light','','')}
+      ${btn(remote?'Delete agent':'Remove draft','confirm-delete','dark',kind+':'+id,'trash')}
+    </div>`
+  );
+}
+const agentPersistence = initAgentPersistence({
+  state,
+  freshAgent,
+  save,
+  toast
+});
+
+async function saveAgent(){
+  collectAgent();
+
+  if(!currentEditor)return false;
+
+  const errors=validateAgent(currentEditor);
+
+  if(errors.length){
+    toast(errors[0]);
+    return false;
+  }
+
+  if(agentPersistence.isBusy()){
+    toast('Another agent operation is in progress.');
+    return false;
+  }
+
+  const draft=structuredClone(currentEditor);
+  const previous=state.agents.find(a=>a.id===draft.id);
+
+  if(previous){
+    const version=structuredClone(previous);
+    delete version.versions;
+
+    draft.versions=[
+      version,
+      ...(previous.versions||[])
+    ].slice(0,20);
+  }
+
+  try{
+    const result=await agentPersistence.saveAgent(draft);
+
+    if(currentEditor?.id===draft.id){
+      currentEditor=structuredClone(result.agent);
+
+      if(result.agent.id!==draft.id){
+        location.hash='agent/'+encodeURIComponent(result.agent.id);
+      }else{
+        render();
+      }
+    }
+
+    toast(result.localSaved
+      ? 'Agent runtime settings saved to Platform.'
+      : 'Runtime settings saved. Local editor storage was not confirmed.');
+
+    return true;
+  }catch(error){
+    toast(error.message||'Agent could not be saved.');
+    return false;
+  }
+}
 const actions={
  'workspace':workspaceModal,'help':()=>modal('A place for every voice.','Create locally now. Connect production services when they’re ready.',`<ul class="checklist"><li>${icon('wave')}Save scripts and preview installed device voices.</li><li>${icon('agent')}Create agents, define languages, and test scripted conversations.</li><li>${icon('phone')}Import contact lists and save campaign plans.</li><li>${icon('chart')}Inspect sample calls and your own saved test transcripts.</li><li>${icon('plug')}Reserve integration details without exposing credentials.</li></ul><div class="modal-actions">${link('Open settings','settings','light')}${btn('Personalize workspace','workspace')}</div>`),
  'privacy':privacy,'search':openSearch,'close-modal':closeModal,
@@ -130,15 +466,113 @@ const actions={
  'hero-language':id=>{if(!heroLanguages[id])return;heroLanguage=id;$$('[data-action="hero-language"]').forEach(b=>{b.classList.toggle('active',b.dataset.id===id);b.setAttribute('aria-pressed',String(b.dataset.id===id));});$('#hero-conversation').innerHTML=heroConversation();$('#hero-detected').textContent=heroLanguages[id].name+' selected';$('.call-hero-actions [data-action="hero-test"]').innerHTML='Try the '+heroLanguages[id].name+' agent '+icon('phone');},
  'hero-test':()=>{const a=freshAgent();a.name='ICORENIC '+heroLanguages[heroLanguage].name+' call agent';a.primary=heroLanguage;a.languages=[...new Set([...a.languages,heroLanguage])];openTest(a);},
  'new-agent':()=>newAgentModal(),'use-template':newAgentModal,
- 'save-agent':()=>{if(saveAgent()){render();toast('Agent changes saved locally.');}},
+  'save-agent':async()=>{await saveAgent();},
  'editor-tab':id=>{collectAgent();editorTab=id;render();},
  'export-agent':()=>{collectAgent();if(currentEditor)download(JSON.stringify({...currentEditor,knowledgeSources:state.knowledge.filter(k=>currentEditor.knowledge.includes(k.id))},null,2),'icorenic-agent.json');},
  'deploy-agent':deploymentChecklist,
- 'test-editor':()=>{collectAgent();openTest(currentEditor);},
- 'test-agent':id=>{const a=state.agents.find(a=>a.id===id);if(a)openTest(a);},
- 'clone-agent':id=>{const old=state.agents.find(a=>a.id===id);if(!old)return;const a={...structuredClone(old),id:uid(),name:old.name+' copy',updated:new Date().toISOString()};state.agents.unshift(a);save();render();toast('Agent duplicated.');},
+ 'test-editor':()=>{
+    collectAgent();
+
+    if(!currentEditor)return;
+
+    const errors=validateAgent(currentEditor);
+
+    if(errors.length){
+      toast(errors[0]);
+      return;
+    }
+
+    if(currentEditor.primary!=='si'){
+      toast('Live voice currently supports Sinhala only.');
+      return;
+    }
+
+    const saved=state.agents.find(a=>a.id===currentEditor.id);
+
+    if(!saved||JSON.stringify(saved)!==JSON.stringify(currentEditor)){
+      toast('Save your agent changes before starting a live conversation.');
+      return;
+    }
+
+    location.hash='agent-call/'+encodeURIComponent(saved.id);
+  },
+ 'test-agent':id=>{
+    const agent=state.agents.find(a=>a.id===id);
+
+    if(!agent)return;
+
+    if(agent.primary!=='si'){
+      toast('Live voice currently supports Sinhala only.');
+      return;
+    }
+
+    location.hash='agent-call/'+encodeURIComponent(agent.id);
+  },
+  'clone-agent':async id=>{
+    try{
+      const result=await agentPersistence.duplicateAgent(id);
+      render();
+
+      toast(result.localSaved
+        ? 'Agent duplicated on Platform.'
+        : 'Agent duplicated. Local editor storage was not confirmed.');
+    }catch(error){
+      toast(error.message||'Agent could not be duplicated.');
+    }
+  },
  'delete-agent':id=>confirmDelete('agent',id),'delete-script':id=>confirmDelete('script',id),'delete-campaign':id=>confirmDelete('campaign',id),'delete-workflow':id=>confirmDelete('workflow',id),'delete-knowledge':id=>confirmDelete('knowledge',id),
- 'confirm-delete':value=>{const [kind,id]=value.split(':');const collection={agent:'agents',script:'scripts',campaign:'campaigns',workflow:'workflows',knowledge:'knowledge'}[kind];state[collection]=state[collection].filter(item=>item.id!==id);if(kind==='knowledge')state.agents.forEach(a=>a.knowledge=a.knowledge.filter(k=>k!==id));if(kind==='script'&&studioDraft.id===id)studioDraft.id=null;save();closeModal();render();toast('Local draft removed.');},
+  'confirm-delete':async value=>{
+    const [kind,id]=value.split(':');
+
+    if(kind==='agent'){
+      try{
+        const agent=state.agents.find(a=>a.id===id);
+        const serverBacked=isServerAgent(agent);
+        const result=await agentPersistence.removeAgent(id);
+
+        closeModal();
+        render();
+
+        toast(result.localSaved
+          ? (serverBacked
+              ? 'Agent removed from Platform.'
+              : 'Local agent draft removed.')
+          : 'Agent removed. Local storage was not confirmed.');
+      }catch(error){
+        toast(error.message||'Agent could not be removed.');
+      }
+
+      return;
+    }
+
+    const collection={
+      script:'scripts',
+      campaign:'campaigns',
+      workflow:'workflows',
+      knowledge:'knowledge'
+    }[kind];
+
+    if(!collection)return;
+
+    state[collection]=state[collection].filter(
+      item=>item.id!==id
+    );
+
+    if(kind==='knowledge'){
+      state.agents.forEach(a=>{
+        a.knowledge=a.knowledge.filter(k=>k!==id);
+      });
+    }
+
+    if(kind==='script'&&studioDraft.id===id){
+      studioDraft.id=null;
+    }
+
+    save();
+    closeModal();
+    render();
+    toast('Local draft removed.');
+  },
  'add-step':()=>{collectAgent();currentEditor.steps.push('New step');render();},
  'delete-step':id=>{collectAgent();if(currentEditor.steps.length>1)currentEditor.steps.splice(Number(id),1);render();},
  'move-step':id=>{collectAgent();const i=Number(id);if(i>0)[currentEditor.steps[i-1],currentEditor.steps[i]]=[currentEditor.steps[i],currentEditor.steps[i-1]];render();},
@@ -173,16 +607,31 @@ const actions={
 document.addEventListener('click',e=>{const target=e.target.closest('[data-action]');if(!target)return;const action=actions[target.dataset.action];if(action)action(target.dataset.id,target);});
 document.addEventListener('click',e=>{if(e.target.closest('#modal a[href^="#"]'))closeModal();});
 function bindFilter(selector,obj,key){$(selector)?.addEventListener('input',e=>{const caret=e.target.selectionStart;obj[key]=e.target.value;render();const input=$(selector);input?.focus();if(typeof caret==='number'&&input?.setSelectionRange)input.setSelectionRange(caret,caret);});}
-function render(){cleanups.forEach(fn=>fn());cleanups=[];stopSpeech();const path=resolveProductRoute(location.hash);if(path!==location.hash.slice(1))history.replaceState(null,'','#'+path);const raw=path.split('/');route=raw[0];if(creator.retiredRoutes.includes(route)){route='agent-home';raw[0]='agent-home';history.replaceState(null,'','#agent-home');}mobileNav(false);let content;if(route==='agent'){if(!currentEditor||currentEditor.id!==raw[1]){const found=state.agents.find(a=>a.id===raw[1]);currentEditor=found?structuredClone(found):null;editorTab='identity';}content=agentEditor();}else{const views={home,studio,voices,agents,campaigns,workflows,analytics,monitoring,knowledge,integrations,developers,plans,settings,transcribe,...platform.views,...suite.views,...creator.views,...agentWorkspace.views,...apiWorkspace.views};content=views[route]?views[route]():empty('This page is taking a different path.','Head back to your workspace.',link('Back to overview','agent-home'));}$('#main').innerHTML=content;platform.afterRender(route);$('#page-name').textContent=routes.find(r=>r[0]===location.hash.slice(1))?.[1]||({agent:'Agent editor',settings:'Settings',plans:'Plans',website:'Voice platform',products:'Products',product:'Product',solutions:'Solutions',solution:'Solution',pricing:'LKR pricing',contact:'Contact us',faq:'Common questions',resources:'Common questions',roadmap:'Common questions',status:'Common questions',records:'Solution records',workspace:'Solution workspace'})[route]||'Workspace';document.title=`${$('#page-name').textContent} — ICORENIC`;renderNav();$('#route-announcement').textContent=$('#page-name').textContent+' loaded';suite.afterRender(route);creator.afterRender(route);if(route==='studio')bindStudio();if(route==='analytics'){bindFilter('#call-search',callFilter,'query');[['#call-language','language'],['#call-status','status'],['#call-days','days']].forEach(([s,k])=>$(s).onchange=e=>{callFilter[k]=e.target.value;render();});}if(route==='agent'&&$('#agent-script-upload'))$('#agent-script-upload').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>50000){toast('Choose a plain text file smaller than 50 KB.');return;}const text=await file.text();if(text.length>12000){toast('Keep agent instructions under 12,000 characters.');return;}$('[name=prompt]',$('#agent-form')).value=text;collectAgent();toast('Instructions imported. Save changes to keep them.');};if(route==='transcribe'){transcriptFile=null;$('#transcription-file').onchange=e=>{const file=e.target.files[0];if(!file)return;if(file.size>25*1024*1024){transcriptFile=null;$('#transcription-status').textContent='Choose an audio file smaller than 25 MB.';return;}transcriptFile=file;$('#transcription-status').textContent=`${file.name} · ${(file.size/1024/1024).toFixed(2)} MB · not uploaded`;};}if(route==='settings')$('#settings-form').onsubmit=e=>{e.preventDefault();Object.assign(state.workspace,Object.fromEntries(new FormData(e.currentTarget)));save();render();toast('Workspace preferences saved.');};}
-const platform=initPlatform({state,icon,link,heading,modal,closeModal,toast,download,copy,render,config,newAgent:newAgentModal,setPlan:name=>{state.workspace.plan=name;save();},hero:()=>{const html=home(),start=html.indexOf('<section class="call-hero"');return html.slice(start,html.indexOf('</section>',start)+10);}});
-const suite=initSuite({state,save,render,modal,closeModal,toast,copy,download});
+function render(){cleanups.forEach(fn=>fn());cleanups=[];stopSpeech();const requestedPath=location.hash.slice(1);
+const speechRoutes=['studio','transcribe'];
+let path=speechRoutes.includes(requestedPath)
+  ? requestedPath
+  : resolveProductRoute(location.hash);if(!enforceAccount(path))path=location.hash.slice(1);if(path!==location.hash.slice(1))history.replaceState(null,'','#'+path);const raw=path.split('/');route=raw[0];if(creator.retiredRoutes.includes(route)&&!speechRoutes.includes(route)){route='agent-home';raw[0]='agent-home';history.replaceState(null,'','#agent-home');}mobileNav(false);let content;if(route==='agent'){if(!currentEditor||currentEditor.id!==raw[1]){const found=state.agents.find(a=>a.id===raw[1]);currentEditor=found?structuredClone(found):null;editorTab='identity';}content=agentEditor();}else{const views={home,studio,voices,agents,campaigns,workflows,analytics,monitoring,knowledge,integrations,developers,plans,settings,transcribe,...platform.views,...suite.views,...creator.views,...agentWorkspace.views,...apiWorkspace.views};content=views[route]?views[route]():empty('This page is taking a different path.','Head back to your workspace.',link('Back to overview','agent-home'));}$('#main').innerHTML=content;platform.afterRender(route);$('#page-name').textContent=routes.find(r=>r[0]===location.hash.slice(1))?.[1]||({agent:'Agent editor',settings:'Settings',plans:'Plans',website:'Voice platform',products:'Products',product:'Product',solutions:'Solutions',solution:'Solution',pricing:'LKR pricing',contact:'Contact us',faq:'Common questions',resources:'Common questions',roadmap:'Common questions',status:'Common questions',records:'Solution records',workspace:'Solution workspace'})[route]||'Workspace';document.title=`${$('#page-name').textContent} — ICORENIC`;renderNav();$('#route-announcement').textContent=$('#page-name').textContent+' loaded';suite.afterRender(route);creator.afterRender(route);if(activeAccount)updateCreditDisplay();if(route==='studio')bindStudio();if(route==='analytics'){bindFilter('#call-search',callFilter,'query');[['#call-language','language'],['#call-status','status'],['#call-days','days']].forEach(([s,k])=>$(s).onchange=e=>{callFilter[k]=e.target.value;render();});}if(route==='agent'&&$('#agent-script-upload'))$('#agent-script-upload').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>50000){toast('Choose a plain text file smaller than 50 KB.');return;}const text=await file.text();if(text.length>12000){toast('Keep agent instructions under 12,000 characters.');return;}$('[name=prompt]',$('#agent-form')).value=text;collectAgent();toast('Instructions imported. Save changes to keep them.');};if(route==='transcribe'){transcriptFile=null;$('#transcription-file').onchange=e=>{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024){transcriptFile=null;$('#transcription-status').textContent='Choose a WAV file no larger than 5 MiB.';return;}transcriptFile=file;$('#transcription-status').textContent=`${file.name} · ${(file.size/1024/1024).toFixed(2)} MB · not uploaded`;};}if(route==='settings')$('#settings-form').onsubmit=e=>{e.preventDefault();Object.assign(state.workspace,Object.fromEntries(new FormData(e.currentTarget)));save();render();toast('Workspace preferences saved.');};}
+const platform=initPlatform({accountScope:key,state,icon,link,heading,modal,closeModal,toast,download,copy,render,config,newAgent:newAgentModal,setPlan:name=>{state.workspace.plan=name;save();},hero:()=>{const html=home(),start=html.indexOf('<section class="call-hero"');return html.slice(start,html.indexOf('</section>',start)+10);}});
+const suite=initSuite({accountScope:key,state,save,render,modal,closeModal,toast,copy,download});
 routes.splice(0,routes.length,...platform.routes,...suite.routes);
 const agentWorkspace=initAgentWorkspace({state,icon,esc,templates,save,toast});
+if(activeAccount){
+  await Promise.all([
+    suite.refreshKeys(),
+    refreshBilling(),
+    agentPersistence.refresh().catch(error=>{
+      console.warn('Agent synchronization failed:',error.status||'unavailable');
+
+      toast(
+        'Saved agents could not be synchronized. Local configurations have been retained.'
+      );
+    })
+  ]);
+}
 const apiWorkspace=initApiWorkspace({config,icon,esc,copy,readKeys:suite.readApiKeys});
 const creator=initWorkspaceShell({state,icon,esc,save,toast,agentWorkspace,apiWorkspace,startScript:draft=>{studioDraft={id:null,speed:1,pitch:1,style:'natural',format:'mp3',voice:'auto',...draft};audioBlob=null;location.hash='studio';},openScript:id=>{const item=state.scripts.find(s=>s.id===id);if(item){studioDraft={...item};audioBlob=null;location.hash='studio';}}});
 routes.unshift(['agent-home','Agent overview','agent',''],['agent-call','Call agent','phone',''],...creator.routes,...apiWorkspace.routes);
 window.addEventListener('hashchange',()=>{if(route==='agent')collectAgent();if($('#modal').open)closeModal();render();window.scrollTo({top:0,behavior:'instant'});});window.addEventListener('pagehide',stopSpeech);render();
 
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();document.querySelector('#main').focus();document.querySelector('#main').scrollIntoView();});
-
-initializeAuth();
