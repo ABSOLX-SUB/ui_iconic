@@ -1,3 +1,4 @@
+import {getApiRequestLogs} from './assets/platform-ui/api-request-log-client.js';
 import {getWorkspaceAnalytics} from './assets/platform-ui/analytics-client.js';
 import {initKnowledgePersistence,isServerKnowledge} from './assets/platform-ui/knowledge-persistence.js';
 import {listConversations, getConversation} from './assets/platform-ui/conversation-client.js';
@@ -378,6 +379,52 @@ function callsTable(calls) {
       : '<tr class="table-empty"><td colspan="6">No conversations match these filters.</td></tr>'}
     </tbody>
   </table></div>`;
+}
+
+let apiRequestLogs = null;
+let apiRequestLogsLoading = false;
+let apiRequestLogsError = '';
+
+function readApiRequestLogs() {
+  return {
+    data: apiRequestLogs,
+    loading: apiRequestLogsLoading,
+    error: apiRequestLogsError
+  };
+}
+
+async function refreshApiRequestLogs() {
+  if (!activeAccount || apiRequestLogsLoading) return;
+
+  apiRequestLogsLoading = true;
+  apiRequestLogsError = '';
+  apiRequestLogs = null;
+
+  if (route === 'api-logs') render();
+
+  try {
+    apiRequestLogs = await getApiRequestLogs();
+  } catch (error) {
+    apiRequestLogs = null;
+
+    if (error.status === 401) {
+      apiRequestLogsError =
+        'Your session has expired. Please sign in again.';
+    } else if (error.status === 403) {
+      apiRequestLogsError =
+        'Only workspace owners and administrators can view request logs.';
+    } else if (error.status === 429) {
+      apiRequestLogsError =
+        'Too many requests. Please wait before refreshing.';
+    } else {
+      apiRequestLogsError =
+        'Unable to load API request logs. Please refresh.';
+    }
+  } finally {
+    apiRequestLogsLoading = false;
+
+    if (route === 'api-logs') render();
+  }
 }
 
 let workspaceAnalytics = null;
@@ -1214,7 +1261,16 @@ if(activeAccount){
     })
   ]);
 }
-const apiWorkspace=initApiWorkspace({config,icon,esc,copy,readKeys:suite.readApiKeys,readAnalytics});
+const apiWorkspace=initApiWorkspace({
+  config,
+  icon,
+  esc,
+  copy,
+  readKeys:suite.readApiKeys,
+  readAnalytics,
+  readApiRequestLogs,
+  refreshApiRequestLogs
+});
 const creator=initWorkspaceShell({state,icon,esc,save,toast,agentWorkspace,apiWorkspace,startScript:draft=>{studioDraft={id:null,speed:1,pitch:1,style:'natural',format:'mp3',voice:'auto',...draft};audioBlob=null;location.hash='studio';},openScript:id=>{const item=state.scripts.find(s=>s.id===id);if(item){studioDraft={...item};audioBlob=null;location.hash='studio';}}});
 routes.unshift(['agent-home','Agent overview','agent',''],['agent-call','Call agent','phone',''],...creator.routes,...apiWorkspace.routes);
 function loadHistoryOnNavigation() {
@@ -1222,7 +1278,9 @@ function loadHistoryOnNavigation() {
 
   const page = resolveProductRoute(location.hash).split('/')[0];
 
-  if (page === 'analytics') {
+  if (page === 'api-logs') {
+    void refreshApiRequestLogs();
+  } else if (page === 'analytics') {
     void refreshAnalyticsPage();
   } else if (isAnalyticsDashboard(page)) {
     void refreshWorkspaceAnalytics();

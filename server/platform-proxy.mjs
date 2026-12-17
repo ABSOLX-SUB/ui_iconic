@@ -19,6 +19,7 @@ const allowedRoutes = [
   ['GET', /^\/ready$/],
   ['GET', /^\/v1\/account$/],
   ['GET', /^\/v1\/tokens\/(balance|usage)$/],
+  ['GET', /^\/v1\/api-logs$/],
   ['GET', /^\/v1\/api-keys$/],
   ['POST', /^\/v1\/api-keys$/],
   ['DELETE', /^\/v1\/api-keys\/[a-zA-Z0-9-]+$/],
