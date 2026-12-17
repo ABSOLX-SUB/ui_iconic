@@ -131,4 +131,4 @@ export function connectSpeechKey() {
   return true;
 }
 
-window.addEventListener('pagehide', clearSpeechKey);
+if (typeof window !== "undefined") window.addEventListener('pagehide', clearSpeechKey);
