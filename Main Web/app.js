@@ -1,3 +1,4 @@
+import {initKnowledgePersistence,isServerKnowledge} from './assets/platform-ui/knowledge-persistence.js';
 import {listConversations, getConversation} from './assets/platform-ui/conversation-client.js';
 
 import { initAgentPersistence } from './assets/platform-ui/agent-persistence.js';
@@ -273,7 +274,7 @@ function agentEditor(){const a=currentEditor;if(!a)return empty('Agent not found
 function agentTab(a){if(editorTab==='versions')return `<h3>Saved versions</h3><p>Previous saved configurations, kept locally (latest 20).</p>${(a.versions||[]).length?`<div class="table-wrap"><table><thead><tr><th>Saved</th><th>Agent name</th><th>Instructions</th></tr></thead><tbody>${a.versions.map(v=>`<tr><td>${new Date(v.updated).toLocaleString('en-GB')}</td><td>${esc(v.name)}</td><td>${esc(v.prompt?.slice(0,180)||'')}</td></tr>`).join('')}</tbody></table></div>`:notice('Save a change to an existing agent to create its first historical version.')}`;if(editorTab==='identity')return `<h3>A little direction goes a long way.</h3><p>Tell your agent who it is, how it should help, and where its boundaries are.</p>${field('Agent name','name',a.name,'text','maxlength="80" required')}${textarea('Instructions & personality','prompt',a.prompt,'rows="8" maxlength="12000"')}${textarea('Guardrails','guardrails',a.guardrails,'rows="4" maxlength="4000"')}${select('Politeness level','politeness',['Formal and respectful','Casual and friendly'],a.politeness||'Formal and respectful')}${select('Prompt script','scriptMode',['Sinhala script','English','Romanized Sinhala','Mixed'],a.scriptMode||'Mixed')}<label class="upload-box">${icon('upload')}<strong>Start from a call script or SOP</strong><small>Import a plain text file. Its contents become your instructions.</small><input type="file" id="agent-script-upload" accept=".txt,text/plain" aria-label="Import agent instructions"></label>`;
 if(editorTab==='languages')return `<h3>Speak their language. Naturally.</h3><p>One primary language. A greeting, voice, and transcriber for each.</p>${select('Primary language','primary',LANG.map(l=>[l.id,l.name]),a.primary)}${select('Switching behavior','mode',[['auto','Switch on a full sentence in an enabled language'],['fixed','Keep the primary language']],a.mode)}${LANG.map(l=>`<div class="language-config"><header><h4>${l.native} <span class="muted small">${l.name}</span></h4><label class="check-line"><input type="checkbox" name="lang-${l.id}" ${a.languages.includes(l.id)?'checked':''}> Enabled</label></header>${textarea('Opening greeting',`greeting-${l.id}`,a.greetings[l.id],'rows="2" maxlength="1000"')}<div class="form-grid">${field('Voice ID (provider mapping)',`voice-${l.id}`,a.voices[l.id],'text','maxlength="100"')}${field('Transcriber ID',`transcriber-${l.id}`,a.transcribers[l.id],'text','maxlength="100"')}</div></div>`).join('')}<label class="switch-row"><span><strong>Protect short replies and numbers</strong><small>Keep the current language for “okay,” numbers, and short acknowledgments.</small></span><input type="checkbox" name="shortReplyGuard" ${a.shortReplyGuard?'checked':''}></label>`;
 if(editorTab==='flow')return `<h3>Give every conversation a path.</h3><p>Edit or reorder the steps. This configuration is exported for your future agent runtime.</p><div class="flow-board">${a.steps.map((s,i)=>`${i?'<div class="flow-arrow">↓</div>':''}<div class="flow-node"><span class="node-number">${i+1}</span><div><strong>Conversation step</strong><input value="${esc(s)}" data-step="${i}" aria-label="Step ${i+1}" maxlength="250"></div><button class="icon-button" data-action="move-step" data-id="${i}" aria-label="Move step ${i+1} up" ${i===0?'disabled':''}>↑</button><button class="icon-button" data-action="delete-step" data-id="${i}" aria-label="Remove step ${i+1}" ${a.steps.length<=1?'disabled':''}>${icon('close')}</button></div>`).join('')}<button class="btn light small flow-add" data-action="add-step">${icon('plus')} Add step</button></div>`;
-if(editorTab==='knowledge')return `<h3>Give your agent something to know.</h3><p>Select local knowledge drafts to include in your agent configuration.</p>${state.knowledge.length?state.knowledge.map(k=>`<label class="switch-row"><span><strong>${esc(k.name)}</strong><small>${k.text.length.toLocaleString()} characters · local source</small></span><input type="checkbox" name="kb-${k.id}" ${a.knowledge.includes(k.id)?'checked':''}></label>`).join(''):empty('A little knowledge helps.','Add a document or text source to your knowledge base.',link('Open knowledge base','knowledge','light'))}`;
+if(editorTab==='knowledge')return `<h3>Give your agent something to know.</h3><p>Select up to 20 knowledge sources, with a maximum of 2,000 characters each. Save the agent to update its runtime knowledge snapshot.</p>${state.knowledge.length?state.knowledge.map(k=>`<label class="switch-row"><span><strong>${esc(k.name)}</strong><small>${[...k.text].length.toLocaleString()} characters · ${isServerKnowledge(k)?"Platform source":"Local draft"}</small></span><input type="checkbox" name="kb-${k.id}" ${a.knowledge.includes(k.id)?'checked':''}></label>`).join(''):empty('A little knowledge helps.','Add a document or text source to your knowledge base.',link('Open knowledge base','knowledge','light'))}`;
 return `<h3>Make space for real conversations.</h3><p>Configure the behavior your live runtime will need to support.</p>${field('Human handoff number (optional)','handoff',a.handoff,'tel','placeholder="+94…" maxlength="30"')}${field('Maximum call duration (minutes)','maxDuration',a.maxDuration,'number','min="1" max="60"')}<label class="switch-row"><span><strong>Allow natural interruptions</strong><small>Let the caller interrupt the agent’s response.</small></span><input type="checkbox" name="interruptions" ${a.interruptions?'checked':''}></label><div class="section-gap">${notice('Handoff, interruptions, and duration limits are configuration only until a live runtime is connected.')}</div>`;}
 function collectAgent(){if(!currentEditor||!$('#agent-form'))return;const a=currentEditor;const value=n=>$(`[name="${n}"]`,$('#agent-form'));if(editorTab==='identity'){a.name=value('name').value;a.prompt=value('prompt').value;a.guardrails=value('guardrails').value;a.politeness=value('politeness').value;a.scriptMode=value('scriptMode').value;}if(editorTab==='languages'){a.primary=value('primary').value;a.mode=value('mode').value;a.languages=LANG.filter(l=>value('lang-'+l.id).checked).map(l=>l.id);a.shortReplyGuard=value('shortReplyGuard').checked;LANG.forEach(l=>{a.greetings[l.id]=value('greeting-'+l.id).value;a.voices[l.id]=value('voice-'+l.id).value;a.transcribers[l.id]=value('transcriber-'+l.id).value;});}if(editorTab==='flow')a.steps=$$('[data-step]').map(el=>el.value);if(editorTab==='knowledge')a.knowledge=state.knowledge.filter(k=>value('kb-'+k.id)?.checked).map(k=>k.id);if(editorTab==='settings'){a.handoff=value('handoff').value;a.maxDuration=Math.min(60,Math.max(1,Number(value('maxDuration').value)||10));a.interruptions=value('interruptions').checked;}}
 
@@ -566,8 +567,109 @@ function workflowModal(id){workflowDraft=id?structuredClone(state.workflows.find
 function drawWorkflowModal(){const w=workflowDraft;modal('A little flow. A lot of clarity.','Save the sequence and rules for your future workflow runtime. These steps do not execute here.',`<form id="workflow-form">${field('Workflow name','name',w.name,'text','required maxlength="100"')}${select('Trigger','trigger',['Campaign','Inbound call','Webhook','Manual'],w.trigger)}<div id="workflow-nodes">${w.steps.map((s,i)=>`<div class="language-config"><header><h4>Step ${i+1}</h4><div><button type="button" class="icon-button" data-action="workflow-up" data-id="${i}" aria-label="Move workflow step ${i+1} up" ${i===0?'disabled':''}>↑</button><button type="button" class="icon-button" data-action="workflow-remove" data-id="${i}" aria-label="Remove workflow step ${i+1}" ${w.steps.length===1?'disabled':''}>${icon('close')}</button></div></header>${select('Action',`type-${i}`,['AI call','Condition','Wait','Retry','Webhook','SMS draft','WhatsApp draft','Human handoff','End'],s.type)}${field('Instructions or condition',`detail-${i}`,s.detail,'text','maxlength="500"')}</div>`).join('')}</div><button type="button" class="btn light small" data-action="workflow-add">${icon('plus')} Add step</button><div class="modal-actions"><button type="submit" class="btn dark">Save workflow ${icon('save')}</button></div></form>`);$('#workflow-form').onsubmit=e=>{e.preventDefault();collectWorkflow();const index=state.workflows.findIndex(x=>x.id===w.id);if(index<0)state.workflows.unshift(w);else state.workflows[index]=w;save();closeModal();render();toast('Workflow draft saved.');};}
 function collectWorkflow(){const f=$('#workflow-form');if(!f)return;workflowDraft.name=$('[name=name]',f).value;workflowDraft.trigger=$('[name=trigger]',f).value;workflowDraft.steps=workflowDraft.steps.map((_,i)=>({type:$(`[name=type-${i}]`,f).value,detail:$(`[name=detail-${i}]`,f).value}));}
 
-function knowledge(){return heading('Good conversations start with context.','Create a knowledge source, then attach it to your agents.',btn('Add knowledge','new-knowledge','dark','','plus'))+(state.knowledge.length?`<div class="table-wrap"><table><thead><tr><th>Source</th><th>Characters</th><th>Used by</th><th>Storage</th><th></th></tr></thead><tbody>${state.knowledge.map(k=>`<tr><td>${esc(k.name)}</td><td>${k.text.length.toLocaleString()}</td><td>${state.agents.filter(a=>a.knowledge.includes(k.id)).length} agents</td><td>${pill('Local text')}</td><td>${btn('Edit','edit-knowledge','light small',k.id,'')}${btn('Delete','delete-knowledge','light small',k.id,'')}</td></tr>`).join('')}</tbody></table></div>`:empty('Give your agents a little context.','Add FAQs, product details, business hours, or a plain text document.',btn('Add your first source','new-knowledge','dark','','plus')))+`<div class="section-gap">${notice('Knowledge text is stored locally and included in agent exports. Live retrieval, indexing, and grounding require your agent backend.')}</div>`;}
-function knowledgeModal(id){const k=id?state.knowledge.find(k=>k.id===id):{id:uid(),name:'',text:''};modal('A little knowledge goes a long way.','Paste a source or import a plain text document. Maximum 100,000 characters.',`<form id="knowledge-form">${field('Source name','name',k.name,'text','required maxlength="100"')}${textarea('Knowledge content','text',k.text,'rows="10" maxlength="100000" required')}<label class="field"><span>Or import a .txt file</span><input type="file" id="knowledge-file" accept=".txt,text/plain"></label><div class="modal-actions"><button class="btn dark" type="submit">Save source ${icon('save')}</button></div></form>`);$('#knowledge-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>400000){toast('Choose a text file smaller than 400 KB.');return;}const text=await file.text();if(text.length>100000){toast('Keep this source under 100,000 characters.');return;}$('[name=text]',$('#knowledge-form')).value=text;if(!$('[name=name]',$('#knowledge-form')).value)$('[name=name]',$('#knowledge-form')).value=file.name;};$('#knowledge-form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.currentTarget);const value={id:k.id,name:d.get('name').trim(),text:d.get('text').trim()};if(!value.name||!value.text){toast('Add a source name and some content.');return;}const i=state.knowledge.findIndex(x=>x.id===k.id);if(i<0)state.knowledge.unshift(value);else state.knowledge[i]=value;save();closeModal();render();toast('Knowledge source saved.');};}
+function knowledge(){return heading('Good conversations start with context.','Create a knowledge source, then attach it to your agents.',btn('Add knowledge','new-knowledge','dark','','plus'))+(state.knowledge.length?`<div class="table-wrap"><table><thead><tr><th>Source</th><th>Characters</th><th>Used by</th><th>Storage</th><th></th></tr></thead><tbody>${state.knowledge.map(k=>`<tr><td>${esc(k.name)}</td><td>${k.text.length.toLocaleString()}</td><td>${state.agents.filter(a=>a.knowledge.includes(k.id)).length} agents</td><td>${pill(isServerKnowledge(k)?'Platform':'Local draft')}</td><td>${btn('Edit','edit-knowledge','light small',k.id,'')}${btn('Delete','delete-knowledge','light small',k.id,'')}</td></tr>`).join('')}</tbody></table></div>`:empty('Give your agents a little context.','Add FAQs, product details, business hours, or a plain text document.',btn('Add your first source','new-knowledge','dark','','plus')))+`<div class="section-gap">${notice('Platform sources are saved in your workspace. Local drafts remain on this device. Saved agents use knowledge snapshots; save the agent again to apply source changes. Semantic indexing is not enabled.')}</div>`;}
+async function knowledgeModal(id){
+  const k=id
+    ? state.knowledge.find(source=>source.id===id)
+    : {name:'',text:''};
+
+  if(!k){
+    toast('Knowledge source not found.');
+    return;
+  }
+
+  modal(
+    'A little knowledge goes a long way.',
+    'Paste text or import a TXT or Markdown document. Maximum 100,000 characters.',
+    `<form id="knowledge-form">
+      ${field('Source name','name',k.name,'text','required maxlength="100"')}
+      ${textarea('Knowledge content','text',k.text,'rows="10" required')}
+      <label class="field">
+        <span>Import a TXT or Markdown file</span>
+        <input type="file" id="knowledge-file" accept=".txt,.md,text/plain,text/markdown">
+      </label>
+      <div class="modal-actions">
+        <button class="btn dark" type="submit">
+          Save source ${icon('save')}
+        </button>
+      </div>
+    </form>`
+  );
+
+  const form=$('#knowledge-form');
+  const fileInput=$('#knowledge-file');
+  const submit=form.querySelector('[type=submit]');
+
+  fileInput.onchange=async e=>{
+    const file=e.target.files[0];
+    if(!file)return;
+
+    if(!/\.(txt|md)$/i.test(file.name)||file.size>400000){
+      toast('Choose a TXT or Markdown file under 400 KB.');
+      return;
+    }
+
+    submit.disabled=true;
+
+    try{
+      const text=await file.text();
+
+      if(!form.isConnected)return;
+
+      if(!text.trim()||[...text.trim()].length>100000){
+        toast('The document must contain 1-100,000 characters.');
+        return;
+      }
+
+      form.elements.namedItem('text').value=text;
+
+      if(!form.elements.namedItem('name').value){
+        form.elements.namedItem('name').value=file.name;
+      }
+    }catch{
+      toast('The document could not be read.');
+    }finally{
+      submit.disabled=false;
+    }
+  };
+
+  form.onsubmit=async e=>{
+    e.preventDefault();
+
+    if(submit.disabled)return;
+
+    const data=new FormData(form);
+    submit.disabled=true;
+    fileInput.disabled=true;
+
+    try{
+      await knowledgePersistence.saveSource({
+        name:String(data.get('name')??''),
+        content:String(data.get('text')??'')
+      },id);
+
+      if(form.isConnected){
+        closeModal();
+        render();
+      }
+
+      toast(
+        id&&!isServerKnowledge(k)
+          ? 'Platform copy saved. Original local draft retained.'
+          : 'Knowledge source saved to Platform.'
+      );
+    }catch(error){
+      toast(
+        error.status
+          ? 'Platform could not save the knowledge source.'
+          : error.message||'Knowledge could not be saved.'
+      );
+    }finally{
+      submit.disabled=false;
+      fileInput.disabled=false;
+    }
+  };
+}
 
 const integrationsList=[['tts','Speech generation','Connect your Sinhala TTS backend and audio generation.','wave'],['stt','Speech recognition','Connect multilingual transcription and language recognition.','mic'],['llm','Agent runtime','Map your language model, reasoning, and tool calls.','agent'],['telephony','Telephony & SIP','Connect your carrier, inbound number, or SIP trunk.','phone'],['crm','CRM & webhooks','Plan customer record updates and call outcome webhooks.','plug'],['calendar','Calendar & bookings','Connect availability and appointment confirmation tools.','calendar'],['messaging','WhatsApp, SMS & Viber','Configure consent-based follow-ups after a conversation or missed call.','flow'],['webcall','Browser calls','Connect a live voice experience for your website or app.','globe'],['enterprise','Private deployment','Plan team access, data residency, audit logs, and self-hosting.','shield']];
 function integrations(){return heading('Your tools. In good company.','Leave the right connection points for your voice, calling, and business services.')+`<div class="integration-grid">${integrationsList.map(([id,title,desc,ic])=>`<article class="integration-card"><div class="integration-heading"><span class="connection-icon">${icon(ic)}</span>${pill(state.integrations[id]?'Draft saved':'Not connected',state.integrations[id]?'purple':'')}</div><h3>${title}</h3><p>${desc}</p>${btn('Configure connection','configure-integration','light',id)}</article>`).join('')}</div><div class="section-gap">${notice('Connection drafts store public URLs and notes only. They do not authenticate, provision services, or send data. Runtime adapters belong on your server; credentials must never be stored here.')}</div>`;}
@@ -643,6 +745,26 @@ function workspaceModal(){modal('Your next chapter starts here.','Personalize th
 function openSearch(){modal('Find your next possibility.','Jump to an agent, a call workflow, or a developer tool.',`<label class="search-input">${icon('search')}<input id="global-search" aria-label="Search the workspace" placeholder="Try agents, MCP, API, or campaigns…" autocomplete="off"></label><div class="modal-search-list" id="search-results"></div>`);const update=()=>{const query=$('#global-search').value.toLowerCase();const items=[...routes.map(([id,title,ic])=>({title,url:id,ic,type:'Tool'})),...state.agents.map(a=>({title:a.name,url:'agent/'+a.id,ic:'agent',type:'Agent'}))].filter(x=>x.title.toLowerCase().includes(query));$('#search-results').innerHTML=items.map(x=>`<a href="#${x.url}" data-action="close-modal">${icon(x.ic)}<span>${esc(x.title)}</span><small>${x.type}</small></a>`).join('')||'<p class="muted small">No matching tools or agents.</p>';};$('#global-search').oninput=update;update();$('#global-search').focus();}
 function privacy(){modal('A clear view of your data.','No hidden submissions. No pretend cloud account.',`<div class="privacy-copy"><h3>Local storage</h3><p>Workspace profiles, scripts, agents, imported contact lists, knowledge text, and test transcripts are saved in this browser’s local storage. They remain until the site’s browser data is cleared. Export the workspace before clearing browser data.</p><h3>Voice and transcription</h3><p>Browser speech previews use your device voices; some voices may use the browser vendor’s online service. A configured speech endpoint receives text and settings when you press Generate. A configured transcription endpoint receives your selected audio file only when you press Transcribe.</p><h3>Calls and integrations</h3><p>Test conversations are scripted simulations. No telephone calls or follow-up messages are sent. Integration drafts are stored locally and do not connect or authenticate services.</p><h3>External resources</h3><p>Fonts load from Google Fonts, which receives normal connection details. No analytics or advertising trackers are included. Add your production privacy policy, consent, retention, and account controls before a public service launch.</p></div>`);}
 function deploymentChecklist(){collectAgent();modal('From a draft to a real conversation.','Your agent configuration is ready to export. These services are still needed for deployment.',`<ul class="checklist">${['Agent runtime with language-model and tool execution','Sinhala, Tamil, and English voices and transcribers','An inbound number, SIP trunk, or browser call connection','Secure account access, billing, and server-side credentials','Knowledge retrieval, recording storage, and call events','Business-approved handoff and conversation policies'].map(t=>`<li>${icon('help')}${t}</li>`).join('')}</ul><div class="modal-actions">${btn('Export agent draft','export-agent','dark','','download')}${link('View integrations','integrations','light')}</div>`);}
+async function deleteKnowledgeSource(id){
+  const source=state.knowledge.find(item=>item.id===id);
+
+  if(!source){
+    toast('Knowledge source not found.');
+    return;
+  }
+
+  if(!window.confirm(
+    'Delete this knowledge source? Existing saved agent runtime snapshots will not change.'
+  ))return;
+
+  try{
+    await knowledgePersistence.removeSource(id);
+    render();
+    toast('Knowledge source deleted.');
+  }catch{
+    toast('Knowledge source could not be deleted.');
+  }
+}
 function confirmDelete(kind,id){
   const collection={
     agent:'agents',
@@ -791,7 +913,7 @@ const actions={
       toast(error.message||'Agent could not be duplicated.');
     }
   },
- 'delete-agent':id=>confirmDelete('agent',id),'delete-script':id=>confirmDelete('script',id),'delete-campaign':id=>confirmDelete('campaign',id),'delete-workflow':id=>confirmDelete('workflow',id),'delete-knowledge':id=>confirmDelete('knowledge',id),
+ 'delete-agent':id=>confirmDelete('agent',id),'delete-script':id=>confirmDelete('script',id),'delete-campaign':id=>confirmDelete('campaign',id),'delete-workflow':id=>confirmDelete('workflow',id),'delete-knowledge':deleteKnowledgeSource,
   'confirm-delete':async value=>{
     const [kind,id]=value.split(':');
 
@@ -906,14 +1028,18 @@ let path=speechRoutes.includes(requestedPath)
   ? requestedPath
   : resolveProductRoute(location.hash);if(!enforceAccount(path))path=location.hash.slice(1);if(path!==location.hash.slice(1))history.replaceState(null,'','#'+path);const raw=path.split('/');route=raw[0];if(creator.retiredRoutes.includes(route)&&!speechRoutes.includes(route)){route='agent-home';raw[0]='agent-home';history.replaceState(null,'','#agent-home');}mobileNav(false);let content;if(route==='agent'){if(!currentEditor||currentEditor.id!==raw[1]){const found=state.agents.find(a=>a.id===raw[1]);currentEditor=found?structuredClone(found):null;editorTab='identity';}content=agentEditor();}else{const views={home,studio,voices,agents,campaigns,workflows,analytics,monitoring,knowledge,integrations,developers,plans,settings,transcribe,...platform.views,...suite.views,...creator.views,...agentWorkspace.views,...apiWorkspace.views};content=views[route]?views[route]():empty('This page is taking a different path.','Head back to your workspace.',link('Back to overview','agent-home'));}$('#main').innerHTML=content;platform.afterRender(route);$('#page-name').textContent=routes.find(r=>r[0]===location.hash.slice(1))?.[1]||({agent:'Agent editor',settings:'Settings',plans:'Plans',website:'Voice platform',products:'Products',product:'Product',solutions:'Solutions',solution:'Solution',pricing:'LKR pricing',contact:'Contact us',faq:'Common questions',resources:'Common questions',roadmap:'Common questions',status:'Common questions',records:'Solution records',workspace:'Solution workspace'})[route]||'Workspace';document.title=`${$('#page-name').textContent} — ICORENIC`;renderNav();$('#route-announcement').textContent=$('#page-name').textContent+' loaded';suite.afterRender(route);creator.afterRender(route);if(activeAccount)updateCreditDisplay();if(route==='studio')bindStudio();if(route==='analytics'){bindFilter('#call-search',callFilter,'query');[['#call-language','language'],['#call-status','status'],['#call-days','days']].forEach(([s,k])=>$(s).onchange=e=>{callFilter[k]=e.target.value;render();});}if(route==='agent'&&$('#agent-script-upload'))$('#agent-script-upload').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>50000){toast('Choose a plain text file smaller than 50 KB.');return;}const text=await file.text();if(text.length>12000){toast('Keep agent instructions under 12,000 characters.');return;}$('[name=prompt]',$('#agent-form')).value=text;collectAgent();toast('Instructions imported. Save changes to keep them.');};if(route==='transcribe'){transcriptFile=null;$('#transcription-file').onchange=e=>{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024){transcriptFile=null;$('#transcription-status').textContent='Choose a WAV file no larger than 5 MiB.';return;}transcriptFile=file;$('#transcription-status').textContent=`${file.name} · ${(file.size/1024/1024).toFixed(2)} MB · not uploaded`;};}if(route==='settings')$('#settings-form').onsubmit=e=>{e.preventDefault();Object.assign(state.workspace,Object.fromEntries(new FormData(e.currentTarget)));save();render();toast('Workspace preferences saved.');};}
 const platform=initPlatform({accountScope:key,state,icon,link,heading,modal,closeModal,toast,download,copy,render,config,newAgent:newAgentModal,setPlan:name=>{state.workspace.plan=name;save();},hero:()=>{const html=home(),start=html.indexOf('<section class="call-hero"');return html.slice(start,html.indexOf('</section>',start)+10);}});
-const suite=initSuite({accountScope:key,state,save,render,modal,closeModal,toast,copy,download});
+const knowledgePersistence=initKnowledgePersistence({state,save,toast});
+const suite=initSuite({accountScope:key,state,save,render,modal,closeModal,toast,copy,download,knowledgePersistence});
 routes.splice(0,routes.length,...platform.routes,...suite.routes);
 const agentWorkspace=initAgentWorkspace({state,icon,esc,templates,save,toast});
 if(activeAccount){
   await Promise.all([
     suite.refreshKeys(),
     refreshBilling(),
-    agentPersistence.refresh().catch(error=>{
+    knowledgePersistence.refresh().catch(error=>{
+      console.warn('Knowledge synchronization failed:',error.status||'unavailable');
+      toast('Knowledge could not be synchronized. Local sources retained.');
+    }).then(()=>agentPersistence.refresh()).catch(error=>{
       console.warn('Agent synchronization failed:',error.status||'unavailable');
 
       toast(

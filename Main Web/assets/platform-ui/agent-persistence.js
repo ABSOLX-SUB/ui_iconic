@@ -1,3 +1,6 @@
+import { getKnowledge } from './knowledge-client.js';
+import { isServerKnowledge } from './knowledge-persistence.js';
+
 import {
   listAgents,
   getAgent,
@@ -149,12 +152,89 @@ export function initAgentPersistence({
     });
   }
 
+  async function resolveKnowledgeForSave(agent) {
+    const ids = agent.knowledge || [];
+
+    if (!Array.isArray(ids) || ids.length > 20) {
+      throw new Error(
+        'An agent can use a maximum of 20 knowledge sources.'
+      );
+    }
+
+    if (new Set(ids).size !== ids.length) {
+      throw new Error('Duplicate knowledge sources are not allowed.');
+    }
+
+    const resolved = [];
+
+    for (const id of ids) {
+      const source = state.knowledge.find(
+        item => item.id === id
+      );
+
+      if (!source) {
+        throw new Error(
+          'A selected knowledge source is missing. Review the knowledge attachments.'
+        );
+      }
+
+      let current = source;
+
+      if (isServerKnowledge(source)) {
+        try {
+          const record = await getKnowledge(id);
+
+          current = {
+            ...source,
+            name: record.name,
+            title: record.name,
+            text: record.content,
+            updated: record.updatedAt,
+            serverUpdatedAt: record.updatedAt
+          };
+        } catch (error) {
+          if (error?.status === 404) {
+            throw new Error(
+              `Knowledge source "${source.name}" was deleted. Remove its attachment before saving.`
+            );
+          }
+
+          throw new Error(
+            `Could not retrieve "${source.name}" from Platform. Agent was not saved.`
+          );
+        }
+      }
+
+      if (
+        typeof current.text !== 'string' ||
+        !current.text.trim()
+      ) {
+        throw new Error(
+          `Knowledge source "${current.name}" has no content.`
+        );
+      }
+
+      if ([...current.text].length > 2000) {
+        throw new Error(
+          `Knowledge source "${current.name}" exceeds the agent runtime limit of 2,000 characters.`
+        );
+      }
+
+      resolved.push(current);
+    }
+
+    return resolved;
+  }
+
   async function saveAgent(agent) {
     return execute(async () => {
       const draft = structuredClone(agent);
+      const resolvedKnowledge =
+        await resolveKnowledgeForSave(draft);
+
       const settings = toRuntimeSettings(
         draft,
-        state.knowledge
+        resolvedKnowledge
       );
 
       const record = isServerAgent(draft)
@@ -162,6 +242,25 @@ export function initAgentPersistence({
         : await createAgent(settings);
 
       const saved = attachServerRecord(draft, record);
+
+      for (const source of resolvedKnowledge) {
+        if (!isServerKnowledge(source)) continue;
+
+        const sourceIndex = state.knowledge.findIndex(
+          item => item.id === source.id
+        );
+
+        if (sourceIndex >= 0) {
+          const cached = state.knowledge[sourceIndex];
+
+          if (
+            Date.parse(source.serverUpdatedAt) >=
+            Date.parse(cached.serverUpdatedAt)
+          ) {
+            state.knowledge[sourceIndex] = source;
+          }
+        }
+      }
 
       const index = state.agents.findIndex(
         item => item.id === draft.id

@@ -177,7 +177,7 @@ export function initSuite(ctx){
     );
   };
   const sheetsView=()=>shell('CALL CENTER','The details behind every answer.','Keep your product rates and validity dates ready for an agent.',notice(localNotice)+`<div class="suite-actions">${button('Add product sheet','new-sheet')}${link('Knowledge test','knowledge-test')}</div>`+table(['Product','Rate','Valid dates','Details',''],data.sheets.map(s=>[esc(s.name),money(s.rate),`${esc(s.from)} → ${esc(s.to)}`,esc(s.description),`${button('Edit','edit-sheet',`data-id="${esc(s.id)}"`)} ${button('Delete','delete-sheet',`data-id="${esc(s.id)}"`)}`]),'No product sheets yet.'));
-  const documentView=()=>shell('KNOWLEDGE','Give your agent the right context.','Upload business information to your existing knowledge library.',notice('Plain text and Markdown only, up to 400 KB and 100,000 characters per file. PDF processing, cloud storage and semantic indexing need the backend.')+`<div class="suite-two"><section class="panel"><h2>Add documents</h2><label class="field suite-file"><span>Choose .txt or .md documents</span><input id="suite-documents" type="file" accept=".txt,.md,text/plain,text/markdown" multiple></label><p id="suite-upload-status" class="suite-status" role="status"></p><small>Files are saved as text in this browser. Use non-sensitive sample content.</small></section><section class="panel"><h2>Your knowledge library</h2><p>${state.knowledge.length} saved sources. Edit or delete them in the existing knowledge library.</p><div class="suite-actions">${link('Open library','knowledge')}${link('Test knowledge','knowledge-test')}</div></section></div>`);
+  const documentView=()=>shell('KNOWLEDGE','Give your agent the right context.','Upload business information to your existing knowledge library.',notice('Plain text and Markdown only, up to 400 KB and 100,000 characters per file. PDF extraction and semantic indexing are not supported.')+`<div class="suite-two"><section class="panel"><h2>Add documents</h2><label class="field suite-file"><span>Choose .txt or .md documents</span><input id="suite-documents" type="file" accept=".txt,.md,text/plain,text/markdown" multiple></label><p id="suite-upload-status" class="suite-status" role="status"></p><small>Document text is saved in your authenticated Platform workspace.</small></section><section class="panel"><h2>Your knowledge library</h2><p>${state.knowledge.length} saved sources. Edit or delete them in the existing knowledge library.</p><div class="suite-actions">${link('Open library','knowledge')}${link('Test knowledge','knowledge-test')}</div></section></div>`);
   const knowledgeView=()=>shell('KNOWLEDGE TEST','Check the answer before the conversation.','Find relevant passages in your saved documents and product sheets.',notice('Local keyword matching, not an AI answer. Results show source excerpts so you can check what information is available.')+`<section class="panel"><form id="suite-knowledge-form">${field('Question or keywords','query',{extra:'maxlength="200"',value:''})}<button class="btn dark" type="submit">Find matching sources →</button></form><div id="suite-knowledge-results" aria-live="polite"></div></section><div class="suite-actions">${link('Upload documents','documents')}${link('Product sheets','product-sheets')}</div>`);
   let demoTurns=[],demoAgent='support',lastResult=null;
   const demoResult=()=>wrap(intro('DEMO RESULT','A conversation, made clearer.','Review what happened in your fictional example.')+(lastResult?`<div class="suite-two"><section class="panel"><h2>${esc(lastResult.name)}</h2><p>${esc(lastResult.outcome)}</p><span class="suite-tag">${lastResult.turns.length} message${lastResult.turns.length===1?'':'s'} · scripted demo</span><p class="section-gap">No real customer records, payment, order or handoff was created.</p><div class="suite-actions">${link('Try another demo','call-demo')}${link('Explore plans','call-center')}</div></section><section class="panel"><h2>Conversation summary</h2>${lastResult.turns.map(t=>`<div class="suite-results"><strong>You</strong><p>${esc(t.question)}</p><strong>Demo agent</strong><p>${esc(t.reply)}</p></div>`).join('')}</section></div>`:notice('No demo result yet. Start a demo to see a conversation summary.')+link('Start demo','call-demo')));
@@ -276,7 +276,55 @@ export function initSuite(ctx){
     if($('#suite-topup'))$('#suite-topup').onsubmit=e=>{e.preventDefault();const amount=Number(new FormData(e.currentTarget).get('amount'));if(!Number.isFinite(amount)||amount<100||amount>100000)return;$('#suite-topup-status').textContent=`${money(amount)} selected. PayHere is not connected, so checkout is unavailable and no charge was made.`;};
     if($('#suite-buyers-search'))$('#suite-buyers-search').oninput=e=>{const q=e.target.value.toLowerCase();$('#suite-buyers-results').innerHTML=buyersTable(data.buyers.filter(b=>(b.business+' '+b.plan).toLowerCase().includes(q)));};
     if($('#suite-knowledge-form'))$('#suite-knowledge-form').onsubmit=e=>{e.preventDefault();const q=new FormData(e.currentTarget).get('query');const sources=[...state.knowledge,...data.sheets.map(s=>({id:s.id,name:s.name,text:`${s.name}. ${money(s.rate)}. Valid ${s.from} to ${s.to}. ${s.description}`}))];const matches=searchKnowledge(sources,q);$('#suite-knowledge-results').innerHTML=matches.length?matches.map(m=>`<section class="suite-results"><h3>${esc(m.name)}</h3><p>${esc(m.excerpt)}</p><small>Source excerpt · keyword match</small></section>`).join(''):'<p class="suite-status">No matching source found. Add information or try different keywords.</p>';};
-    if($('#suite-documents'))$('#suite-documents').onchange=async e=>{const files=[...e.target.files];const status=$('#suite-upload-status');if(files.length>5){status.textContent='Choose up to 5 documents at a time.';return;}const added=[],issues=[];for(const file of files){if(!/\.(txt|md)$/i.test(file.name)||file.size>400000){issues.push(`${file.name}: use .txt or .md, under 400 KB.`);continue;}const text=await file.text();if(signal.aborted)return;if(!text.trim()||text.length>100000){issues.push(`${file.name}: empty or longer than 100,000 characters.`);continue;}added.push({id:crypto.randomUUID(),name:file.name,text});}if(signal.aborted)return;const original=state.knowledge;state.knowledge=[...added,...original];if(!save()){state.knowledge=original;status.textContent='Storage is full. No documents were added.';return;}status.textContent=`${added.length} document(s) saved locally. ${issues.join(' ')}`;e.target.value='';};
+    if($('#suite-documents'))$('#suite-documents').onchange=async e=>{
+      const input=e.target;
+      const files=[...input.files];
+      const status=$('#suite-upload-status');
+
+      if(files.length>5){
+        status.textContent='Choose up to 5 documents at a time.';
+        return;
+      }
+
+      input.disabled=true;
+      status.textContent='Saving documents to Platform...';
+
+      let added=0;
+      const issues=[];
+
+      try{
+        for(const file of files){
+          if(signal.aborted)break;
+
+          if(!/\.(txt|md)$/i.test(file.name)||file.size>400000){
+            issues.push(`${file.name}: use TXT or Markdown under 400 KB.`);
+            continue;
+          }
+
+          try{
+            const text=await file.text();
+
+            if(signal.aborted)break;
+
+            await ctx.knowledgePersistence.saveSource({
+              name:file.name,
+              content:text
+            });
+
+            added++;
+          }catch{
+            issues.push(`${file.name}: could not be saved.`);
+          }
+        }
+
+        if(!signal.aborted){
+          status.textContent=`${added} document(s) saved to Platform. ${issues.join(' ')}`;
+        }
+      }finally{
+        input.disabled=false;
+        input.value='';
+      }
+    };
     if($('#suite-buy-form'))$('#suite-buy-form').onsubmit=e=>{e.preventDefault();const values=Object.fromEntries(new FormData(e.currentTarget));if(!values.business.trim()||!values.contact.trim())return;modal('Review your call-center request.','This saves a draft only. It does not submit an order or start a subscription.',`<div class="suite-page"><p><strong>${esc(values.business)}</strong></p><p>${esc(values.contact)} · ${esc(values.email)}</p><p>Plan: ${esc(plans.find(p=>p.id===values.plan)?.name)}<br>Monthly conversations: ${esc(values.volume)}</p><p>Price: to be confirmed</p>${button('Save draft request','save-buyer')}</div>`);$('[data-suite=save-buyer]').onclick=()=>{if(persist({...data,buyers:[{...values,id:crypto.randomUUID(),at:new Date().toISOString()},...data.buyers]})){closeModal();location.hash='buyers';}};};
     if(route==='call-demo'){demoTurns=[];demoAgent='support';$('#suite-demo-agent').onchange=e=>{demoAgent=e.target.value;demoTurns=[];const a=demoAgents.find(x=>x.id===demoAgent);$('#suite-demo-company').textContent=a.company;$('#suite-demo-form [name=question]').value=a.question;$('#suite-demo-transcript').textContent='Your conversation will appear here.';$('#suite-demo-status').textContent='';};$('#suite-demo-form').onsubmit=e=>{e.preventDefault();const question=String(new FormData(e.currentTarget).get('question')).trim();if(!question)return;if(demoTurns.length>=5){$('#suite-demo-status').textContent='Demo limit reached. End the demo to review your result.';return;}const answer=demoReply(demoAgent,question);demoTurns.push({question,...answer});$('#suite-demo-transcript').textContent=demoTurns.map(t=>`You: ${t.question}\nDemo agent: ${t.reply}`).join('\n\n');$('#suite-demo-status').textContent=`${demoTurns.length} of 5 messages used${answer.fallback?' · fallback response':''}.`;e.currentTarget.querySelector('input').value='';};}
     document.addEventListener('click',async e=>{

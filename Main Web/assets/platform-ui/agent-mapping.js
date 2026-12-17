@@ -9,11 +9,25 @@ export function toRuntimeSettings(agent, knowledgeSources = []) {
     throw new Error('The connected voice runtime currently supports Sinhala only.');
   }
 
-  const knowledge = (agent.knowledge || []).map(id => {
+  const ids = agent.knowledge || [];
+
+  if (!Array.isArray(ids) || ids.length > 20) {
+    throw new Error(
+      'An agent can use a maximum of 20 knowledge sources.'
+    );
+  }
+
+  const knowledge = ids.map(id => {
     const source = knowledgeSources.find(item => item.id === id);
 
     if (!source || typeof source.text !== 'string' || !source.text.trim()) {
       throw new Error('A selected knowledge source is missing or has no text.');
+    }
+
+    if ([...source.text].length > 2000) {
+      throw new Error(
+        `Knowledge source "${source.name}" exceeds 2,000 characters.`
+      );
     }
 
     return source.text;

@@ -1,6 +1,11 @@
 import http from 'node:http';
 
 const allowedRoutes = [
+  ['GET', /^\/v1\/knowledge$/],
+  ['POST', /^\/v1\/knowledge$/],
+  ['GET', /^\/v1\/knowledge\/[a-zA-Z0-9-]+$/],
+  ['PUT', /^\/v1\/knowledge\/[a-zA-Z0-9-]+$/],
+  ['DELETE', /^\/v1\/knowledge\/[a-zA-Z0-9-]+$/],
   ['GET', /^\/v1\/conversations$/],
   ['GET', /^\/v1\/conversations\/[a-zA-Z0-9-]+$/],
   ['GET', /^\/v1\/agents$/],
@@ -86,9 +91,11 @@ export function platformProxy(req, res) {
 
   const limit = target === '/v1/speech-to-text'
     ? 7100000
-    : /^\/v1\/agents(?:\/[a-zA-Z0-9-]+)?$/.test(target)
-      ? 524288
-      : 65536;
+    : /^\/v1\/knowledge(?:\/[a-zA-Z0-9-]+)?$/.test(target)
+      ? 2097152
+      : /^\/v1\/agents(?:\/[a-zA-Z0-9-]+)?$/.test(target)
+        ? 524288
+        : 65536;
 
   const length = req.headers['content-length'];
 
