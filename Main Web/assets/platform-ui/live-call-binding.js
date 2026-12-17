@@ -36,7 +36,7 @@ export function bindLiveCall({state, sample, icon, esc, toast, save, validateAge
     ).join('');
 
     transcript.scrollTop = transcript.scrollHeight;
-    saveButton.disabled = !record.messages.length || !!current || record.saved;
+    saveButton.disabled = !!current || !record.sessionCreated || record.status !== "Completed";
   }
 
   function setStatus(message) {
@@ -129,7 +129,7 @@ export function bindLiveCall({state, sample, icon, esc, toast, save, validateAge
       source: 'Live browser voice',
       summary: 'Browser voice session transcript.',
       messages: [],
-      saved: false
+      sessionCreated: false
     };
 
     start.hidden = true;
@@ -179,6 +179,7 @@ export function bindLiveCall({state, sample, icon, esc, toast, save, validateAge
       if (current !== run || disposed) return;
 
       record.id = session.sessionId;
+      record.sessionCreated = true;
       setStatus('Connecting to voice service...');
 
       run.socket = connectVoiceSession(session, {
@@ -324,20 +325,11 @@ export function bindLiveCall({state, sample, icon, esc, toast, save, validateAge
   }, {signal});
 
   saveButton.addEventListener('click', () => {
-    if (!record || current || record.saved || !record.messages.length) return;
+    if (!record || current ||
+        !record.sessionCreated ||
+        record.status !== 'Completed') return;
 
-    const copy = structuredClone(record);
-    delete copy.saved;
-
-    state.calls.unshift(copy);
-
-    if (save()) {
-      record.saved = true;
-      saveButton.disabled = true;
-      toast('Transcript saved locally.');
-    } else {
-      state.calls.shift();
-    }
+    location.hash = 'analytics';
   }, {signal});
 
   return () => {

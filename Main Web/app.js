@@ -1,3 +1,5 @@
+import {listConversations, getConversation} from './assets/platform-ui/conversation-client.js';
+
 import { initAgentPersistence } from './assets/platform-ui/agent-persistence.js';
 import { isServerAgent } from './assets/platform-ui/agent-mapping.js';
 import {generateSpeech,transcribeSpeech,connectSpeechKey,clearSpeechKey} from './assets/platform-ui/speech-client.js';
@@ -50,7 +52,7 @@ function enforceAccount(path) {
 const initial=()=>({version:2,workspace:{name:'My workspace',owner:'Your workspace',email:'',language:'si',plan:'Explore'},agents:[],scripts:[],campaigns:[],knowledge:[],workflows:[],calls:[],savedVoices:[],integrations:{},reviews:{}});
 let state;try{const parsed=JSON.parse(localStorage.getItem(key)||'null');state=parsed?.version===2?{...initial(),...parsed}:initial();}catch{state=initial();}
 if(activeAccount){state.workspace.owner=activeAccount.name;state.workspace.email=activeAccount.email;}
-let storageOK=true,toastTimer,cleanups=[],route='home',currentEditor=null,editorTab='identity',homeFilter='all',voiceFilter={language:'all',category:'all',query:'',saved:false},callFilter={source:'sample',language:'all',status:'all',query:'',days:'30'},plan='Explore';
+let storageOK=true,toastTimer,cleanups=[],route='home',currentEditor=null,editorTab='identity',homeFilter='all',voiceFilter={language:'all',category:'all',query:'',saved:false},callFilter={source:'own',language:'all',status:'all',query:'',days:'30'},plan='Explore';
 const config=window.ICORENIC_CONFIG||{};
 function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;return true;}catch{storageOK=false;toast('Storage is full or unavailable. Export your workspace to keep your changes.');return false;}}
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),4000);}
@@ -280,10 +282,279 @@ function bubble(m){return `<div class="bubble ${m.role==='customer'?'customer':'
 function openTest(agent){const errors=validateAgent(agent);if(errors.length){toast(errors[0]);return;}testSession={agent:structuredClone(agent),language:agent.primary,switches:0,started:Date.now(),messages:[{role:'agent',language:agent.primary,text:agent.greetings[agent.primary]}]};modal('A conversation, before the call.','Try a sample conversation with prepared replies. This text demo does not place a call or use your microphone.',`<div class="call-detail-meta">${pill(agent.name,'purple')}<span id="test-lang">${pill(langName(agent.primary))}</span></div><div class="transcript" id="test-transcript">${bubble(testSession.messages[0])}</div><form id="test-form" class="test-footer"><div class="form-grid"><label class="field"><span>Try a message in an enabled language</span><input id="test-input" placeholder="I would like to book an appointment." maxlength="500" required autocomplete="off"></label><button class="btn dark" type="submit">Send ${icon('arrow')}</button></div><div class="script-chips"><button type="button" data-action="test-preset" data-id="si">සිංහල</button><button type="button" data-action="test-preset" data-id="ta">தமிழ்</button><button type="button" data-action="test-preset" data-id="en">English</button><button type="button" data-action="test-preset" data-id="short">Try “okay”</button><button type="button" data-action="test-preset" data-id="number">Try a number</button></div></form><div class="modal-actions">${btn('Save test transcript','save-test','light','','save')}</div>`);$('#test-form').onsubmit=e=>{e.preventDefault();if(!testSession)return;const input=$('#test-input').value.trim();if(!input)return;const t=testSession;let next=detectLanguage(input,t.language,t.agent.mode,t.agent.languages);if(!t.agent.shortReplyGuard&&t.agent.mode==='auto'){const detected=/[\u0D80-\u0DFF]/.test(input)?'si':/[\u0B80-\u0BFF]/.test(input)?'ta':'en';next=t.agent.languages.includes(detected)?detected:t.language;}if(next!==t.language)t.switches++;t.language=next;t.messages.push({role:'customer',language:next,text:input});const replies={si:'ඔබේ ඉල්ලීම සටහන් කර ගත්තා. ඔබට උදව් කිරීමට තවත් තොරතුරු ලබා දිය හැකිද?',ta:'உங்கள் கோரிக்கை பதிவு செய்யப்பட்டது. மேலும் விவரங்களைப் பகிர முடியுமா?',en:'Thanks for sharing. Could you tell me a little more about what you need?'};t.messages.push({role:'agent',language:next,text:replies[next]});$('#test-transcript').innerHTML=t.messages.map(bubble).join('');$('#test-lang').innerHTML=pill(langName(next));$('#test-input').value='';$('#test-transcript').scrollTop=$('#test-transcript').scrollHeight;};}
 
 const sampleCalls=Array.from({length:12},(_,i)=>{const language=['si','en','si','ta'][i%4];return {id:'sample-'+(i+1),name:['Appointment assistant','Customer care','Order confirmation'][i%3],contact:`Example caller ${String(i+1).padStart(2,'0')}`,language,status:i===4||i===9?'Needs review':'Completed',duration:64+i*13,switches:i%3===0?1:0,date:new Date(Date.now()-(i%7)*86400000-i*180000).toISOString(),source:'Sample',score:i===4?58:i===9?66:88+(i%10),summary:i===4?'Example issue: the caller asked for a human, but the handoff was not confirmed.':i===9?'Example issue: the last response needs a clearer next step.':'Example conversation: customer intent was captured and the next step was confirmed.',messages:[{role:'agent',language,text:greetings[language]},{role:'customer',language:'en',text:'Can I confirm my appointment for tomorrow?'},{role:'agent',language:'en',text:'Let’s check your preferred time and confirm the details together.'}]};});
-function filteredCalls(){return (callFilter.source==='sample'?sampleCalls:state.calls).filter(c=>(callFilter.language==='all'||c.language===callFilter.language)&&(callFilter.status==='all'||c.status===callFilter.status)&&`${c.name} ${c.contact} ${c.id}`.toLowerCase().includes(callFilter.query.toLowerCase())&&(Date.now()-new Date(c.date).getTime()<=Number(callFilter.days)*86400000));}
-function callsTable(calls){return `<div class="table-wrap"><table><thead><tr><th>Conversation</th><th>Language</th><th>Status</th><th>Duration</th><th>Switches</th><th>Source</th><th></th></tr></thead><tbody>${calls.length?calls.map(c=>`<tr><td>${esc(c.name)}<small>${esc(c.contact)} · ${new Date(c.date).toLocaleDateString('en-GB')}</small></td><td>${langName(c.language)}</td><td>${pill(c.status,c.status==='Completed'?'green':'orange')}</td><td>${Math.floor(c.duration/60)}m ${c.duration%60}s</td><td>${c.switches||0}</td><td>${pill(c.source)}</td><td>${btn('View','call-detail','light small',c.id,'arrow')}</td></tr>`).join(''):'<tr class="table-empty"><td colspan="7">No conversations match these filters.</td></tr>'}</tbody></table></div>`;}
-function analytics(){const calls=filteredCalls(),stats=summarizeCalls(calls);const dayCounts=Array.from({length:7},(_,i)=>{const date=new Date(Date.now()-(6-i)*86400000);return {label:date.toLocaleDateString('en-GB',{weekday:'short'}),count:calls.filter(c=>new Date(c.date).toDateString()===date.toDateString()).length};});const max=Math.max(1,...dayCounts.map(d=>d.count));return heading('Every conversation has a story.','Listen to the details. Understand the outcome. Find the next opportunity.',btn('Export CSV','export-calls','light','','download'))+`<div class="filters"><div class="segmented">${[['sample','Sample data'],['own','My test calls']].map(([id,t])=>`<button class="${callFilter.source===id?'active':''}" data-action="call-source" data-id="${id}" aria-pressed="${callFilter.source===id}">${t}</button>`).join('')}</div><label class="search-input">${icon('search')}<input id="call-search" placeholder="Search conversations…" aria-label="Search calls" value="${esc(callFilter.query)}"></label><select id="call-language" aria-label="Call language">${options([['all','All languages'],...LANG.map(l=>[l.id,l.name])],callFilter.language)}</select><select id="call-status" aria-label="Call status">${options([['all','All outcomes'],'Completed','Needs review'],callFilter.status)}</select><select id="call-days" aria-label="Date range">${options([['7','Last 7 days'],['30','Last 30 days'],['365','Last year']],callFilter.days)}</select></div><div class="stat-grid">${[['Conversations',stats.total,callFilter.source==='sample'?'Illustrative sample records':'Saved simulator sessions'],['Completed',stats.completed,'Within the selected filters'],['Minutes',stats.minutes,'Total conversation duration'],['Language switches',stats.switches,'Across selected conversations']].map(([title,value,desc])=>`<div class="stat"><span>${title}</span><strong>${value}</strong><small>${desc}</small></div>`).join('')}</div><div class="content-grid"><section class="panel"><div class="panel-title"><h3>Conversation activity</h3>${pill('Last 7 days')}</div><div class="chart" role="img" aria-label="${dayCounts.map(d=>`${d.label}: ${d.count} conversations`).join(', ')}">${dayCounts.map(d=>`<div class="chart-column"><strong>${d.count}</strong><div class="bar" style="--height:${d.count/max*115}px"></div><span>${d.label}</span></div>`).join('')}</div></section><section class="panel"><div class="panel-title"><h3>A world of languages.</h3>${icon('globe')}</div><div class="language-stats">${LANG.map(l=>{const count=calls.filter(c=>c.language===l.id).length;return `<div><div><span>${l.native} · ${l.name}</span><span>${count} conversations</span></div><div class="track"><i style="width:${calls.length?count/calls.length*100:0}%"></i></div></div>`;}).join('')}</div></section></div><div class="section-title section-gap"><h2>The conversation log.</h2>${pill(callFilter.source==='sample'?'Illustrative sample data':'Local test records','purple')}</div>${callsTable(calls)}`;}
-function callDetail(id){const c=[...state.calls,...sampleCalls].find(c=>c.id===id);if(!c)return;modal('Inside the conversation.',`${esc(c.name)} · ${esc(c.contact)}`,`<div class="call-detail-meta">${pill(c.source,'purple')}${pill(c.status,'green')}${pill(`${c.duration} seconds`)}${pill(`${c.switches||0} language switches`)}</div><div class="call-summary"><strong>Conversation summary</strong>${esc(c.summary)}</div><div class="transcript">${c.messages.map(bubble).join('')}</div><div class="section-gap">${notice('No audio recording is attached to this '+(c.source==='Sample'?'sample':'scripted test')+'. Connect a call provider to receive real recordings and transcripts.')}</div><div class="modal-actions">${btn('Export transcript','export-transcript','light',id,'download')}</div>`);}
+let platformHistory = null;
+let historyLoading = false;
+let historyError = '';
+let historyRequest = 0;
+let detailRequest = 0;
+
+function historyDuration(seconds) {
+  return seconds === null
+    ? 'Unavailable'
+    : `${Math.floor(seconds / 60)}m ${seconds % 60}s`;
+}
+
+function historyStatus(status) {
+  return status.charAt(0).toUpperCase() + status.slice(1);
+}
+
+async function refreshConversationHistory() {
+  if (historyLoading) return;
+
+  const request = ++historyRequest;
+  historyLoading = true;
+  historyError = '';
+
+  if (route === 'analytics') render();
+
+  try {
+    const items = await listConversations();
+
+    if (request !== historyRequest) return;
+
+    platformHistory = items.map(item => ({
+      id: item.sessionId,
+      name: item.agentName ?? 'Unnamed agent',
+      language: item.language,
+      status: historyStatus(item.status),
+      duration: item.durationSeconds,
+      date: item.startedAt,
+      endedAt: item.endedAt,
+      resultReady: item.resultReady,
+      source: 'Platform'
+    }));
+  } catch {
+    if (request !== historyRequest) return;
+
+    platformHistory = null;
+    historyError = 'Unable to load conversation history. Please refresh.';
+  } finally {
+    if (request === historyRequest) {
+      historyLoading = false;
+
+      if (route === 'analytics') render();
+    }
+  }
+}
+
+function filteredCalls() {
+  return (platformHistory ?? []).filter(c =>
+    (callFilter.language === 'all' ||
+      c.language === callFilter.language) &&
+    (callFilter.status === 'all' ||
+      c.status === callFilter.status) &&
+    `${c.name} ${c.id}`.toLowerCase()
+      .includes(callFilter.query.toLowerCase()) &&
+    (Date.now() - new Date(c.date).getTime() <=
+      Number(callFilter.days) * 86400000)
+  );
+}
+
+function callsTable(calls) {
+  return `<div class="table-wrap"><table>
+    <thead><tr>
+      <th>Conversation</th>
+      <th>Language</th>
+      <th>Status</th>
+      <th>Duration</th>
+      <th>Source</th>
+      <th></th>
+    </tr></thead>
+    <tbody>${calls.length ? calls.map(c => `
+      <tr>
+        <td>${esc(c.name)}
+          <small>${new Date(c.date).toLocaleString('en-GB')}</small>
+        </td>
+        <td>${c.language ? esc(langName(c.language)) : 'Unavailable'}</td>
+        <td>${pill(c.status, c.status === 'Completed' ? 'green' : 'orange')}</td>
+        <td>${historyDuration(c.duration)}</td>
+        <td>${pill(c.source)}</td>
+        <td>${c.resultReady
+          ? btn('View', 'call-detail', 'light small', c.id, 'arrow')
+          : '<small>Result not ready</small>'}</td>
+      </tr>`).join('')
+      : '<tr class="table-empty"><td colspan="6">No conversations match these filters.</td></tr>'}
+    </tbody>
+  </table></div>`;
+}
+
+function analytics() {
+  const refresh = btn('Refresh', 'refresh-conversations', 'light');
+
+  const pageHeading = heading(
+    'Every conversation has a story.',
+    'Review actual conversations recorded by Platform.',
+    refresh
+  );
+
+  if (historyLoading) {
+    return pageHeading + notice('Loading conversation history...');
+  }
+
+  if (historyError) {
+    return pageHeading + notice(esc(historyError));
+  }
+
+  if (platformHistory === null) {
+    return pageHeading + notice('Conversation history has not been loaded.');
+  }
+
+  const calls = filteredCalls();
+
+  const knownDuration = calls
+    .filter(c => c.duration !== null)
+    .reduce((sum, c) => sum + c.duration, 0);
+
+  const completed = calls.filter(c => c.status === 'Completed').length;
+  const active = calls.filter(c => c.status === 'Active').length;
+
+  const dayCounts = Array.from({length: 7}, (_, i) => {
+    const date = new Date(Date.now() - (6 - i) * 86400000);
+
+    return {
+      label: date.toLocaleDateString('en-GB', {weekday: 'short'}),
+      count: calls.filter(c =>
+        new Date(c.date).toDateString() === date.toDateString()
+      ).length
+    };
+  });
+
+  const max = Math.max(1, ...dayCounts.map(d => d.count));
+
+  return pageHeading + `
+    <div class="filters">
+      ${pill('Platform history', 'purple')}
+      <label class="search-input">
+        ${icon('search')}
+        <input id="call-search"
+          placeholder="Search conversations..."
+          aria-label="Search calls"
+          value="${esc(callFilter.query)}">
+      </label>
+      <select id="call-language" aria-label="Call language">
+        ${options([['all','All languages'], ...LANG.map(l => [l.id,l.name])], callFilter.language)}
+      </select>
+      <select id="call-status" aria-label="Call status">
+        ${options([['all','All statuses'],'Completed','Active','Failed','Cancelled'], callFilter.status)}
+      </select>
+      <select id="call-days" aria-label="Date range">
+        ${options([['7','Last 7 days'],['30','Last 30 days'],['365','Last year']], callFilter.days)}
+      </select>
+      ${btn('Export CSV','export-calls','light','','download')}
+    </div>
+    <div class="stat-grid">
+      ${[
+        ['Conversations', calls.length, 'Within loaded history'],
+        ['Completed', completed, 'Completed sessions'],
+        ['Minutes', (knownDuration / 60).toFixed(1), 'Known session durations'],
+        ['Active', active, 'Sessions marked active']
+      ].map(([title,value,desc]) => `
+        <div class="stat">
+          <span>${title}</span>
+          <strong>${value}</strong>
+          <small>${desc}</small>
+        </div>`).join('')}
+    </div>
+    <div class="content-grid">
+      <section class="panel">
+        <div class="panel-title">
+          <h3>Conversation activity</h3>${pill('Last 7 days')}
+        </div>
+        <div class="chart" role="img"
+          aria-label="${dayCounts.map(d => `${d.label}: ${d.count} conversations`).join(', ')}">
+          ${dayCounts.map(d => `
+            <div class="chart-column">
+              <strong>${d.count}</strong>
+              <div class="bar" style="--height:${d.count / max * 115}px"></div>
+              <span>${d.label}</span>
+            </div>`).join('')}
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-title">
+          <h3>Conversation languages</h3>${icon('globe')}
+        </div>
+        <div class="language-stats">
+          ${LANG.map(l => {
+            const count = calls.filter(c => c.language === l.id).length;
+
+            return `<div>
+              <div><span>${esc(l.name)}</span><span>${count} conversations</span></div>
+              <div class="track">
+                <i style="width:${calls.length ? count / calls.length * 100 : 0}%"></i>
+              </div>
+            </div>`;
+          }).join('')}
+          <small>${calls.filter(c => c.language === null).length} with unknown language</small>
+        </div>
+      </section>
+    </div>
+    <div class="section-title section-gap">
+      <h2>The conversation log.</h2>
+      ${pill('Platform records','purple')}
+    </div>
+    <p>Showing up to 100 recent workspace conversations. Filters apply to loaded records.</p>
+    ${callsTable(calls)}`;
+}
+
+async function callDetail(id) {
+  const item = platformHistory?.find(c => c.id === id);
+
+  if (!item?.resultReady) {
+    toast('Conversation result is not ready.');
+    return;
+  }
+
+  const request = ++detailRequest;
+
+  modal('Conversation details', esc(item.name),
+    notice('Loading transcript...'));
+
+  try {
+    const c = await getConversation(id);
+
+    if (request !== detailRequest ||
+        route !== 'analytics' ||
+        !document.querySelector('#modal')?.open) return;
+
+    modal('Inside the conversation.', esc(c.agentName ?? 'Unnamed agent'), `
+      <div class="call-detail-meta">
+        ${pill('Platform','purple')}
+        ${pill(historyStatus(c.status))}
+        ${pill(historyDuration(c.durationSeconds))}
+        ${pill(c.llmTokensUsed === null
+          ? 'LLM tokens unavailable'
+          : `${c.llmTokensUsed.toLocaleString()} LLM tokens`)}
+      </div>
+      <div class="call-summary">
+        <strong>Session information</strong>
+        <p>Session ID: ${esc(c.sessionId)}</p>
+        <p>Started: ${new Date(c.startedAt).toLocaleString('en-GB')}</p>
+        <p>Ended: ${c.endedAt ? new Date(c.endedAt).toLocaleString('en-GB') : 'Unavailable'}</p>
+      </div>
+      <div class="transcript">
+        ${c.transcript.length ? c.transcript.map(m => `
+          <div class="ag-bubble ${m.speaker === 'user' ? 'ag-bubble-user' : ''}">
+            <small>${m.speaker === 'user' ? 'User' : 'Agent'} · ${new Date(m.timestamp).toLocaleTimeString('en-GB')}</small>
+            <p>${esc(m.text)}</p>
+          </div>`).join('') : notice('No conversation turns were recorded.')}
+      </div>
+      ${notice('Audio recordings and generated summaries are not available. LLM token usage is not a wallet charge.')}
+      <div class="modal-actions">
+        ${btn('Export transcript','export-platform-transcript','light',c.sessionId,'download')}
+      </div>`);
+  } catch {
+    if (request !== detailRequest ||
+        route !== 'analytics' ||
+        !document.querySelector('#modal')?.open) return;
+
+    modal('Conversation details', esc(item.name),
+      notice('Unable to retrieve this conversation. Please refresh history.'));
+  }
+}
+
+
+
 function monitoring(){const flagged=sampleCalls.filter(c=>c.status==='Needs review');return heading('A little attention. A better agent.','Review conversations, keep notes, and shape the next version.')+notice('Monitoring shows two sample issues. Review decisions are saved locally; they do not modify or retrain a live agent.')+`<div class="section-gap stack">${flagged.map(c=>`<section class="panel"><div class="panel-title"><h3>${c.name}</h3>${pill(state.reviews[c.id]?.status||'Needs review',state.reviews[c.id]?.status==='Reviewed'?'green':'orange')}</div><p class="muted small">${esc(c.summary)}</p><div class="call-detail-meta">${pill('Sample issue')}${pill('Quality score '+c.score+'/100')}${pill(langName(c.language))}</div>${textarea('Reviewer notes',`review-${c.id}`,state.reviews[c.id]?.notes||'','rows="2" maxlength="1000"')}<div class="heading-actions">${btn('Read transcript','call-detail','light small',c.id)}${btn('Mark reviewed','review-call','purple small',c.id,'check')}</div></section>`).join('')}</div>`;}
 
 let campaignDraft=null,workflowDraft=null;
@@ -594,8 +865,30 @@ const actions={
  'workflow-up':id=>{collectWorkflow();const i=Number(id);if(i>0)[workflowDraft.steps[i-1],workflowDraft.steps[i]]=[workflowDraft.steps[i],workflowDraft.steps[i-1]];drawWorkflowModal();},
  'export-workflow':id=>{const w=state.workflows.find(w=>w.id===id);if(w)download(JSON.stringify(w,null,2),'icorenic-workflow.json');},
  'new-knowledge':()=>knowledgeModal(),'edit-knowledge':knowledgeModal,
- 'call-source':id=>{callFilter.source=id;render();},'call-detail':callDetail,
- 'export-calls':()=>{const calls=filteredCalls();const headers=['id','name','contact','language','status','duration','switches','date','source'];download([headers.map(csvCell).join(','),...calls.map(c=>headers.map(k=>csvCell(c[k])).join(','))].join('\r\n'),'icorenic-call-log.csv','text/csv;charset=utf-8');},
+ 'refresh-conversations':refreshConversationHistory,
+ 'call-detail':callDetail,
+ 'export-platform-transcript':async id=>{
+   try {
+     const c = await getConversation(id);
+     download(JSON.stringify(c,null,2),
+       `icorenic-conversation-${c.sessionId}.json`,
+       'application/json');
+   } catch {
+     toast('Unable to export conversation transcript.');
+   }
+ },
+ 'export-calls':()=>{
+   const calls = filteredCalls();
+   const headers = ['id','name','language','status','duration','date','endedAt','source'];
+   const safeCell = value => {
+     const text = String(value ?? '');
+     return csvCell(/^[\s]*[=+\-@]/.test(text) ? "'" + text : text);
+   };
+   download([
+     headers.map(safeCell).join(','),
+     ...calls.map(c=>headers.map(k=>safeCell(c[k])).join(','))
+   ].join('\r\n'),'icorenic-call-log.csv','text/csv;charset=utf-8');
+ },
  'export-transcript':id=>{const c=[...state.calls,...sampleCalls].find(c=>c.id===id);if(c)download(`${c.name}\nSource: ${c.source}\n${c.summary}\n\n`+c.messages.map(m=>`${m.role.toUpperCase()} [${langName(m.language)}]\n${m.text}`).join('\n\n'),'icorenic-transcript.txt','text/plain;charset=utf-8');},
  'review-call':id=>{state.reviews[id]={status:'Reviewed',notes:$(`[name="review-${id}"]`).value,updated:new Date().toISOString()};save();render();toast('Review saved. No live agent was changed.');},
  'configure-integration':integrationModal,'transcribe-audio':transcribeAudio,
@@ -632,6 +925,14 @@ if(activeAccount){
 const apiWorkspace=initApiWorkspace({config,icon,esc,copy,readKeys:suite.readApiKeys});
 const creator=initWorkspaceShell({state,icon,esc,save,toast,agentWorkspace,apiWorkspace,startScript:draft=>{studioDraft={id:null,speed:1,pitch:1,style:'natural',format:'mp3',voice:'auto',...draft};audioBlob=null;location.hash='studio';},openScript:id=>{const item=state.scripts.find(s=>s.id===id);if(item){studioDraft={...item};audioBlob=null;location.hash='studio';}}});
 routes.unshift(['agent-home','Agent overview','agent',''],['agent-call','Call agent','phone',''],...creator.routes,...apiWorkspace.routes);
+function loadHistoryOnNavigation() {
+  if (location.hash.slice(1).split('/')[0] === 'analytics' && activeAccount) {
+    void refreshConversationHistory();
+  }
+}
+window.addEventListener('hashchange', loadHistoryOnNavigation);
+loadHistoryOnNavigation();
+
 window.addEventListener('hashchange',()=>{if(route==='agent')collectAgent();if($('#modal').open)closeModal();render();window.scrollTo({top:0,behavior:'instant'});});window.addEventListener('pagehide',stopSpeech);render();
 
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();document.querySelector('#main').focus();document.querySelector('#main').scrollIntoView();});

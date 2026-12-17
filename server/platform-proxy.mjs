@@ -1,6 +1,8 @@
 import http from 'node:http';
 
 const allowedRoutes = [
+  ['GET', /^\/v1\/conversations$/],
+  ['GET', /^\/v1\/conversations\/[a-zA-Z0-9-]+$/],
   ['GET', /^\/v1\/agents$/],
   ['POST', /^\/v1\/agents$/],
   ['GET', /^\/v1\/agents\/[a-zA-Z0-9-]+$/],
