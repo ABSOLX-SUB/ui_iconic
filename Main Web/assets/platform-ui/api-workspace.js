@@ -4,7 +4,7 @@ import {developerOverview,mcpContent,BUILD_PROMPT} from './developer-overview.js
 export const API_PAGES={'developer-hub':'Overview','api-mcp':'MCP','api-keys':'API keys','api-playground':'Request builder','api-usage':'Usage','api-logs':'Request log','api-settings':'API settings',balance:'Billing'};
 const MODELS={tts:{name:'Text to speech',icon:'wave',description:'Turn your words into expressive speech.',config:'ttsEndpoint',route:'api-playground',method:'sinhala-tts-1'},stt:{name:'Speech to text',icon:'mic',description:'Transcribe clear Sinhala speech into text.',config:'sttEndpoint',route:'api-playground',method:'sinhala-asr-1'}};
 export const apiSnippet=hostedSnippet;
-export function initApiWorkspace({config,icon,esc,copy,readKeys}){
+export function initApiWorkspace({config,icon,esc,copy,readKeys,readAnalytics}){
  let model='tts',language='javascript';
  const keys=()=>readKeys();
  const button=(text,href,primary=false)=>'<a class="aw-button '+(primary?'is-primary':'')+'" href="#'+href+'">'+text+'</a>';
@@ -19,28 +19,28 @@ export function initApiWorkspace({config,icon,esc,copy,readKeys}){
  const connectionRows=()=>Object.values(MODELS).map(m=>'<div class="aw-connection-row"><span>'+icon(m.icon)+m.name+'</span><span class="aw-status">'+(config[m.config]?'Configured · unverified':'Not connected')+'</span></div>').join('');
  const metrics=()=> {
    const b = readBilling();
-   const total = b.items.reduce((n,item)=>n+item.tokensUsed,0);
+   const {data,loading,error}=readAnalytics(); const value=n=>loading?"Loading...":error||n==null?"Unavailable":formatTokens(n);
 
    return '<div class="adx-metrics">'+[
      [
-       'Recorded deductions',
+       'Recent deduction records',
        b.loaded ? String(b.items.length) : 'Unavailable',
        'Up to 100 recent records'
      ],
      [
        'Available tokens',
-       formatTokens(b.balance),
+       value(data?.usage.availableTokenBalance),
        'Platform wallet'
      ],
      [
-       'Active API keys',
-       String(keys().filter(k=>!k.revoked).length),
-       'Platform-issued keys'
+       'Recorded LLM tokens',
+       value(data?.usage.recordedLlmTokens),
+       'Known raw LLM usage only'
      ],
      [
-       'Recent tokens used',
-       b.loaded ? formatTokens(total) : 'Unavailable',
-       'Recorded deductions only'
+       'Billable tokens consumed',
+       value(data?.usage.billableTokensConsumed),
+       'All recorded workspace deductions'
      ]
    ].map(([title,value,note])=>
      '<section><span>'+esc(title)+'</span><strong>'+

@@ -1,3 +1,4 @@
+import {getWorkspaceAnalytics} from './assets/platform-ui/analytics-client.js';
 import {initKnowledgePersistence,isServerKnowledge} from './assets/platform-ui/knowledge-persistence.js';
 import {listConversations, getConversation} from './assets/platform-ui/conversation-client.js';
 
@@ -92,7 +93,7 @@ const heroLanguages = {
 };
 let heroLanguage='si';
 function heroConversation(){const l=heroLanguages[heroLanguage];return `<div class="call-message agent-message"><span class="message-label">ICORENIC AGENT</span><strong lang="${heroLanguage}">${l.greeting}</strong><p lang="${heroLanguage}">${l.message}</p><small>${l.translation}</small></div><div class="call-message caller-message"><span class="message-label">CUSTOMER</span><p lang="${heroLanguage}">${l.customer}</p></div>`;}
-function home(){return `<div class="welcome-heading"><div><h1>Your voice. Your workspace.</h1><p>Built for the way Sri Lanka speaks.</p></div><span class="home-edition">THE ICORENIC PLATFORM <span>01 / OVERVIEW</span></span></div><section class="call-hero" aria-labelledby="call-hero-title"><div class="call-hero-copy"><span class="hero-kicker"><i></i> SINHALA-FIRST VOICE AI</span><h2 id="call-hero-title">Your next<br>call agent.<br><span>Speaks Sinhala.</span></h2><p>Make every conversation feel closer. Sinhala-first voice agents for customer support, COD orders, recruitment, and finance.</p><div class="call-hero-actions">${btn('Try the '+heroLanguages[heroLanguage].name+' agent','hero-test','hero-primary','','phone')}${btn('Build your agent','new-agent','hero-secondary','','arrow')}</div><div class="hero-language-line"><span lang="si">සිංහල</span><span lang="ta">தமிழ்</span><span>English</span><b>Sinhala · Tamil · English</b></div></div><div class="call-stage"><div class="signal-grid" aria-hidden="true"></div><span class="stage-caption">LOCAL LANGUAGE. HUMAN CONNECTION.</span><div class="hero-call-card"><div class="call-card-heading"><span class="call-agent-symbol">${icon('agent')}</span><div><strong>Meet your AI call agent</strong><span>ICORENIC / CONVERSATION PREVIEW</span></div><span class="preview-dot" title="Interactive preview"></span></div><div class="call-language-tabs" aria-label="Preview language">${Object.entries(heroLanguages).map(([key,l])=>`<button data-action="hero-language" data-id="${key}" lang="${key}" aria-pressed="${heroLanguage===key}" class="${heroLanguage===key?'active':''}">${l.label}</button>`).join('')}</div><div class="hero-conversation" id="hero-conversation" aria-live="polite">${heroConversation()}</div><div class="call-wave" aria-hidden="true">${Array.from({length:35},(_,i)=>`<i style="--bar:${10+Math.round(Math.abs(Math.sin(i*1.7))*25)}px;--delay:${i*.045}s"></i>`).join('')}</div><div class="call-card-footer"><span>${icon('globe')}<span id="hero-detected">${heroLanguages[heroLanguage].name} selected</span></span><button data-action="hero-test" aria-label="Test selected language agent">${icon('arrow')}</button></div></div><span class="hero-preview-note">Interactive text preview · no live call</span></div></section><div class="hero-capabilities"><a href="#agents"><span>01</span><div><strong>Start in their language.</strong><small>Sinhala, Tamil & English agent setup</small></div>${icon('arrow')}</a><a href="#workflows"><span>02</span><div><strong>Keep the conversation going.</strong><small>Calling journeys & follow-up workflows</small></div>${icon('arrow')}</a><a href="#analytics"><span>03</span><div><strong>Make every call count.</strong><small>Transcripts, outcomes & conversation insights</small></div>${icon('arrow')}</a></div><div class="section-toolbar"><h2>One platform. Every conversation.</h2><div class="segmented" aria-label="Filter tools">${[['all','All tools'],['create','Create'],['converse','Converse']].map(([v,t])=>`<button data-action="home-filter" data-id="${v}" class="${homeFilter===v?'active':''}" aria-pressed="${homeFilter===v}">${t}</button>`).join('')}</div></div><div class="service-grid">${serviceTiles.filter(t=>homeFilter==='all'||t.group===homeFilter).map(t=>`<a class="service-card" href="#${t.id}"><div class="service-art art-${t.art}"></div><span class="service-tag">${t.tag}</span><div class="service-card-content"><span class="service-num">0${t.art+1}</span><h3>${t.title}</h3><p>${t.desc}</p><span class="service-arrow">↗</span></div></a>`).join('')}</div><div class="home-bottom"><section class="panel"><div class="panel-title"><h3>Pick up where inspiration left off.</h3><a class="text-btn" href="#agents">View all ↗</a></div>${state.agents.length?state.agents.slice(0,3).map(a=>`<a class="recent-row" href="#agent/${a.id}"><span class="soft-icon">${icon('agent')}</span><div><strong>${esc(a.name)}</strong><small>${a.languages.map(langName).join(' · ')}</small></div><span>Draft ↗</span></a>`).join(''):`<a class="recent-row" href="#agents"><span class="soft-icon">${icon('agent')}</span><div><strong>Your first multilingual teammate</strong><small>Start with a customer support template</small></div><span>Explore ↗</span></a><a class="recent-row" href="#studio"><span class="soft-icon peach">${icon('wave')}</span><div><strong>A story waiting for its voice</strong><small>Open the Sinhala speech playground</small></div><span>Create ↗</span></a><a class="recent-row" href="#analytics"><span class="soft-icon blue">${icon('chart')}</span><div><strong>What a conversation can tell you</strong><small>Explore clearly labeled sample call data</small></div><span>Discover ↗</span></a>`}</section><section class="panel"><div class="panel-title"><h3>A good place to start.</h3><span class="pill">${[state.workspace.owner!=='Your workspace',!!state.agents.length,!!state.scripts.length].filter(Boolean).length} / 3</span></div><a class="quick-row ${state.workspace.owner!=='Your workspace'?'complete':''}" href="#settings"><span>${state.workspace.owner!=='Your workspace'?'✓':'1'}</span>Make this space yours<span>↗</span></a><a class="quick-row ${state.scripts.length?'complete':''}" href="#studio"><span>${state.scripts.length?'✓':'2'}</span>Create your first voice project<span>↗</span></a><a class="quick-row ${state.agents.length?'complete':''}" href="#agents"><span>${state.agents.length?'✓':'3'}</span>Meet your first AI agent<span>↗</span></a></section></div><div class="welcome-strip"><span>✧</span><p><strong>Designed for your voice. Ready for your services.</strong>Your drafts stay on this device. Connect your voice and calling services when you’re ready.</p><a class="text-btn" href="#integrations">Explore integrations ↗</a></div>`;}
+function home(){return `<div class="welcome-heading"><div><h1>Your voice. Your workspace.</h1><p>Built for the way Sri Lanka speaks.</p></div><span class="home-edition">THE ICORENIC PLATFORM <span>01 / OVERVIEW</span></span></div><section class="call-hero" aria-labelledby="call-hero-title"><div class="call-hero-copy"><span class="hero-kicker"><i></i> SINHALA-FIRST VOICE AI</span><h2 id="call-hero-title">Your next<br>call agent.<br><span>Speaks Sinhala.</span></h2><p>Make every conversation feel closer. Sinhala-first voice agents for customer support, COD orders, recruitment, and finance.</p><div class="call-hero-actions">${btn('Try the '+heroLanguages[heroLanguage].name+' agent','hero-test','hero-primary','','phone')}${btn('Build your agent','new-agent','hero-secondary','','arrow')}</div><div class="hero-language-line"><span lang="si">සිංහල</span><span lang="ta">தமிழ்</span><span>English</span><b>Sinhala · Tamil · English</b></div></div><div class="call-stage"><div class="signal-grid" aria-hidden="true"></div><span class="stage-caption">LOCAL LANGUAGE. HUMAN CONNECTION.</span><div class="hero-call-card"><div class="call-card-heading"><span class="call-agent-symbol">${icon('agent')}</span><div><strong>Meet your AI call agent</strong><span>ICORENIC / CONVERSATION PREVIEW</span></div><span class="preview-dot" title="Interactive preview"></span></div><div class="call-language-tabs" aria-label="Preview language">${Object.entries(heroLanguages).map(([key,l])=>`<button data-action="hero-language" data-id="${key}" lang="${key}" aria-pressed="${heroLanguage===key}" class="${heroLanguage===key?'active':''}">${l.label}</button>`).join('')}</div><div class="hero-conversation" id="hero-conversation" aria-live="polite">${heroConversation()}</div><div class="call-wave" aria-hidden="true">${Array.from({length:35},(_,i)=>`<i style="--bar:${10+Math.round(Math.abs(Math.sin(i*1.7))*25)}px;--delay:${i*.045}s"></i>`).join('')}</div><div class="call-card-footer"><span>${icon('globe')}<span id="hero-detected">${heroLanguages[heroLanguage].name} selected</span></span><button data-action="hero-test" aria-label="Test selected language agent">${icon('arrow')}</button></div></div><span class="hero-preview-note">Interactive text preview · no live call</span></div></section><div class="hero-capabilities"><a href="#agents"><span>01</span><div><strong>Start in their language.</strong><small>Sinhala, Tamil & English agent setup</small></div>${icon('arrow')}</a><a href="#workflows"><span>02</span><div><strong>Keep the conversation going.</strong><small>Calling journeys & follow-up workflows</small></div>${icon('arrow')}</a><a href="#analytics"><span>03</span><div><strong>Make every call count.</strong><small>Transcripts, durations & conversation insights</small></div>${icon('arrow')}</a></div><div class="section-toolbar"><h2>One platform. Every conversation.</h2><div class="segmented" aria-label="Filter tools">${[['all','All tools'],['create','Create'],['converse','Converse']].map(([v,t])=>`<button data-action="home-filter" data-id="${v}" class="${homeFilter===v?'active':''}" aria-pressed="${homeFilter===v}">${t}</button>`).join('')}</div></div><div class="service-grid">${serviceTiles.filter(t=>homeFilter==='all'||t.group===homeFilter).map(t=>`<a class="service-card" href="#${t.id}"><div class="service-art art-${t.art}"></div><span class="service-tag">${t.tag}</span><div class="service-card-content"><span class="service-num">0${t.art+1}</span><h3>${t.title}</h3><p>${t.desc}</p><span class="service-arrow">↗</span></div></a>`).join('')}</div><div class="home-bottom"><section class="panel"><div class="panel-title"><h3>Pick up where inspiration left off.</h3><a class="text-btn" href="#agents">View all ↗</a></div>${state.agents.length?state.agents.slice(0,3).map(a=>`<a class="recent-row" href="#agent/${a.id}"><span class="soft-icon">${icon('agent')}</span><div><strong>${esc(a.name)}</strong><small>${a.languages.map(langName).join(' · ')}</small></div><span>${a.persistence==="server"?"Platform":"Local draft"} ↗</span></a>`).join(''):`<a class="recent-row" href="#agents"><span class="soft-icon">${icon('agent')}</span><div><strong>Your first multilingual teammate</strong><small>Start with a customer support template</small></div><span>Explore ↗</span></a><a class="recent-row" href="#studio"><span class="soft-icon peach">${icon('wave')}</span><div><strong>A story waiting for its voice</strong><small>Open the Sinhala speech playground</small></div><span>Create ↗</span></a><a class="recent-row" href="#analytics"><span class="soft-icon blue">${icon('chart')}</span><div><strong>What a conversation can tell you</strong><small>Explore recorded workspace conversation data</small></div><span>Discover ↗</span></a>`}</section><section class="panel"><div class="panel-title"><h3>A good place to start.</h3><span class="pill">${[state.workspace.owner!=='Your workspace',!!state.agents.length,!!state.scripts.length].filter(Boolean).length} / 3</span></div><a class="quick-row ${state.workspace.owner!=='Your workspace'?'complete':''}" href="#settings"><span>${state.workspace.owner!=='Your workspace'?'✓':'1'}</span>Make this space yours<span>↗</span></a><a class="quick-row ${state.scripts.length?'complete':''}" href="#studio"><span>${state.scripts.length?'✓':'2'}</span>Create your first voice project<span>↗</span></a><a class="quick-row ${state.agents.length?'complete':''}" href="#agents"><span>${state.agents.length?'✓':'3'}</span>Meet your first AI agent<span>↗</span></a></section></div><div class="welcome-strip"><span>✧</span><p><strong>Designed for your voice. Ready for your services.</strong>Saved agents and knowledge sources use Platform storage. Unsaved drafts remain on this device. Connect your voice and calling services when you’re ready.</p><a class="text-btn" href="#integrations">Explore integrations ↗</a></div>`;}
 
 const greetings={si:'ආයුබෝවන්! අද අපට ඔබට උදව් කළ හැක්කේ කෙසේද?',ta:'வணக்கம்! இன்று உங்களுக்கு எப்படி உதவ முடியும்?',en:'Hello! How can I help you today?'};
 const scripts={si:{welcome:'ආයුබෝවන්! ඔබේ ව්‍යාපාරයට නව හඬක් දෙන්න. අපි ඔබේ පාරිභෝගිකයන් සමඟ ඔවුන්ගේම භාෂාවෙන් කතා කරමු.',story:'හැම කතාවකටම ආරම්භයක් තියෙනවා. ඔබේ අදහස් වචන බවටත්, ඒ වචන මතකයේ රැඳෙන හඬක් බවටත් පත් කරන්න.',care:greetings.si},ta:{welcome:'வணக்கம்! உங்கள் வணிகத்திற்கு ஒரு புதிய குரலைக் கொடுங்கள். உங்கள் வாடிக்கையாளர்களுடன் அவர்களின் சொந்த மொழியில் பேசுவோம்.',story:'ஒவ்வொரு கதைக்கும் ஒரு தொடக்கம் உண்டு. உங்கள் எண்ணங்களுக்கு ஒரு புதிய குரலைக் கொடுங்கள்.',care:greetings.ta},en:{welcome:'Hello, and welcome to ICORENIC. Your words have a world of possibility. Give your ideas a voice, and make every connection a little more human.',story:'Every great story begins with a few words. A spark of imagination. A moment worth sharing. Give your story a voice, and see how far it travels.',care:greetings.en}};
@@ -379,8 +380,172 @@ function callsTable(calls) {
   </table></div>`;
 }
 
+let workspaceAnalytics = null;
+let workspaceAnalyticsLoading = false;
+let workspaceAnalyticsError = '';
+
+function readAnalytics() {
+  return {
+    data: workspaceAnalytics,
+    loading: workspaceAnalyticsLoading,
+    error: workspaceAnalyticsError
+  };
+}
+
+function isAnalyticsDashboard(page) {
+  return ['analytics', 'agent-home', 'developer-hub', 'api-usage']
+    .includes(page);
+}
+
+async function refreshWorkspaceAnalytics() {
+  if (!activeAccount || workspaceAnalyticsLoading) return;
+
+  workspaceAnalyticsLoading = true;
+  workspaceAnalyticsError = '';
+
+  if (isAnalyticsDashboard(route)) render();
+
+  try {
+    workspaceAnalytics = await getWorkspaceAnalytics();
+  } catch {
+    workspaceAnalytics = null;
+    workspaceAnalyticsError =
+      'Unable to load workspace analytics. Please refresh.';
+  } finally {
+    workspaceAnalyticsLoading = false;
+    if (isAnalyticsDashboard(route)) render();
+  }
+}
+
+async function refreshAnalyticsPage() {
+  await Promise.all([
+    refreshWorkspaceAnalytics(),
+    refreshConversationHistory()
+  ]);
+}
+
+function workspaceAnalyticsSummary() {
+  if (workspaceAnalyticsLoading) {
+    return notice('Loading workspace analytics...');
+  }
+
+  if (workspaceAnalyticsError) {
+    return notice(esc(workspaceAnalyticsError));
+  }
+
+  if (!workspaceAnalytics) {
+    return notice('Workspace analytics have not been loaded.');
+  }
+
+  const a = workspaceAnalytics;
+  const c = a.conversations;
+  const u = a.usage;
+
+  const number = value => value === null
+    ? 'Unavailable'
+    : value.toLocaleString('en-GB');
+
+  const duration = value => value === null
+    ? 'Unavailable'
+    : (value / 60).toFixed(1) + ' min';
+
+  const metrics = [
+    ['Total conversations', number(c.total)],
+    ['Completed', number(c.completed)],
+    ['Failed', number(c.failed)],
+    ['Cancelled', number(c.cancelled)],
+    ['Active', number(c.active)],
+    ['Completion rate', c.completionRate === null
+      ? 'Unavailable'
+      : c.completionRate.toFixed(1) + '%'],
+    ['Total duration', duration(c.totalDurationSeconds)],
+    ['Average duration', duration(c.averageDurationSeconds)],
+    ['Recorded LLM tokens', number(u.recordedLlmTokens)],
+    ['Billable tokens consumed', number(u.billableTokensConsumed)],
+    ['Available tokens', number(u.availableTokenBalance)],
+    ['Saved agents', number(a.resources.savedAgents)],
+    ['Knowledge sources', number(a.resources.knowledgeSources)]
+  ];
+
+  const max = Math.max(
+    1,
+    ...a.dailyConversations.map(d => d.total)
+  );
+
+  return `
+    <div class="section-title">
+      <h2>Workspace analytics</h2>
+      ${pill('Platform data', 'purple')}
+    </div>
+
+    <p>All-time workspace totals, independent of history filters.</p>
+
+    <div class="stat-grid">
+      ${metrics.map(([title,value]) => `
+        <div class="stat">
+          <span>${esc(title)}</span>
+          <strong>${esc(value)}</strong>
+          <small>Platform data</small>
+        </div>
+      `).join('')}
+    </div>
+
+    <section class="panel">
+      <h3>Conversation activity - Last 30 days (UTC)</h3>
+
+      <div style="overflow-x:auto">
+        <div style="display:flex;align-items:flex-end;
+          gap:5px;min-width:780px;height:180px">
+
+          ${a.dailyConversations.map(d => `
+            <div style="flex:1;text-align:center;
+              min-width:20px;font-size:10px"
+              title="${esc(d.date)}: ${number(d.total)}">
+
+              <div>${number(d.total)}</div>
+
+              <div style="height:${d.total / max * 120}px;
+                background:#7965e8;border-radius:3px 3px 0 0">
+              </div>
+
+              <span>${esc(d.date.slice(5))}</span>
+            </div>
+          `).join('')}
+
+        </div>
+      </div>
+
+      <small>Dates are displayed in UTC.</small>
+    </section>
+
+    <section class="panel">
+      <h3>Token usage coverage</h3>
+
+      <p>Turns with recorded usage:
+        ${number(u.turnsWithTokenUsage)}</p>
+
+      <p>Turns without recorded usage:
+        ${number(u.turnsWithoutTokenUsage)}</p>
+
+      <small>Raw LLM tokens and billable wallet tokens
+        are different measurements.</small>
+
+      <p><small>Updated:
+        ${esc(new Date(a.generatedAt).toLocaleString('en-GB'))}
+      </small></p>
+    </section>
+
+    <div class="section-title">
+      <h2>Conversation history</h2>
+    </div>
+
+    <p>Filters and exports apply to up to 100 recent
+      recorded conversations.</p>
+  `;
+}
+
 function analytics() {
-  const refresh = btn('Refresh', 'refresh-conversations', 'light');
+  const refresh = btn('Refresh', 'refresh-analytics', 'light');
 
   const pageHeading = heading(
     'Every conversation has a story.',
@@ -389,15 +554,15 @@ function analytics() {
   );
 
   if (historyLoading) {
-    return pageHeading + notice('Loading conversation history...');
+    return pageHeading + workspaceAnalyticsSummary() + notice('Loading conversation history...');
   }
 
   if (historyError) {
-    return pageHeading + notice(esc(historyError));
+    return pageHeading + workspaceAnalyticsSummary() + notice(esc(historyError));
   }
 
   if (platformHistory === null) {
-    return pageHeading + notice('Conversation history has not been loaded.');
+    return pageHeading + workspaceAnalyticsSummary() + notice('Conversation history has not been loaded.');
   }
 
   const calls = filteredCalls();
@@ -422,7 +587,7 @@ function analytics() {
 
   const max = Math.max(1, ...dayCounts.map(d => d.count));
 
-  return pageHeading + `
+  return pageHeading + workspaceAnalyticsSummary() + `
     <div class="filters">
       ${pill('Platform history', 'purple')}
       <label class="search-input">
@@ -445,10 +610,10 @@ function analytics() {
     </div>
     <div class="stat-grid">
       ${[
-        ['Conversations', calls.length, 'Within loaded history'],
-        ['Completed', completed, 'Completed sessions'],
-        ['Minutes', (knownDuration / 60).toFixed(1), 'Known session durations'],
-        ['Active', active, 'Sessions marked active']
+        ['Filtered conversations', calls.length, 'Within loaded history'],
+        ['Filtered completed', completed, 'Within loaded history'],
+        ['Filtered minutes', (knownDuration / 60).toFixed(1), 'Known loaded durations'],
+        ['Filtered active', active, 'Within loaded history']
       ].map(([title,value,desc]) => `
         <div class="stat">
           <span>${title}</span>
@@ -988,6 +1153,7 @@ const actions={
  'export-workflow':id=>{const w=state.workflows.find(w=>w.id===id);if(w)download(JSON.stringify(w,null,2),'icorenic-workflow.json');},
  'new-knowledge':()=>knowledgeModal(),'edit-knowledge':knowledgeModal,
  'refresh-conversations':refreshConversationHistory,
+  'refresh-analytics':refreshAnalyticsPage,
  'call-detail':callDetail,
  'export-platform-transcript':async id=>{
    try {
@@ -1026,12 +1192,12 @@ function render(){cleanups.forEach(fn=>fn());cleanups=[];stopSpeech();const requ
 const speechRoutes=['studio','transcribe'];
 let path=speechRoutes.includes(requestedPath)
   ? requestedPath
-  : resolveProductRoute(location.hash);if(!enforceAccount(path))path=location.hash.slice(1);if(path!==location.hash.slice(1))history.replaceState(null,'','#'+path);const raw=path.split('/');route=raw[0];if(creator.retiredRoutes.includes(route)&&!speechRoutes.includes(route)){route='agent-home';raw[0]='agent-home';history.replaceState(null,'','#agent-home');}mobileNav(false);let content;if(route==='agent'){if(!currentEditor||currentEditor.id!==raw[1]){const found=state.agents.find(a=>a.id===raw[1]);currentEditor=found?structuredClone(found):null;editorTab='identity';}content=agentEditor();}else{const views={home,studio,voices,agents,campaigns,workflows,analytics,monitoring,knowledge,integrations,developers,plans,settings,transcribe,...platform.views,...suite.views,...creator.views,...agentWorkspace.views,...apiWorkspace.views};content=views[route]?views[route]():empty('This page is taking a different path.','Head back to your workspace.',link('Back to overview','agent-home'));}$('#main').innerHTML=content;platform.afterRender(route);$('#page-name').textContent=routes.find(r=>r[0]===location.hash.slice(1))?.[1]||({agent:'Agent editor',settings:'Settings',plans:'Plans',website:'Voice platform',products:'Products',product:'Product',solutions:'Solutions',solution:'Solution',pricing:'LKR pricing',contact:'Contact us',faq:'Common questions',resources:'Common questions',roadmap:'Common questions',status:'Common questions',records:'Solution records',workspace:'Solution workspace'})[route]||'Workspace';document.title=`${$('#page-name').textContent} — ICORENIC`;renderNav();$('#route-announcement').textContent=$('#page-name').textContent+' loaded';suite.afterRender(route);creator.afterRender(route);if(activeAccount)updateCreditDisplay();if(route==='studio')bindStudio();if(route==='analytics'){bindFilter('#call-search',callFilter,'query');[['#call-language','language'],['#call-status','status'],['#call-days','days']].forEach(([s,k])=>$(s).onchange=e=>{callFilter[k]=e.target.value;render();});}if(route==='agent'&&$('#agent-script-upload'))$('#agent-script-upload').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>50000){toast('Choose a plain text file smaller than 50 KB.');return;}const text=await file.text();if(text.length>12000){toast('Keep agent instructions under 12,000 characters.');return;}$('[name=prompt]',$('#agent-form')).value=text;collectAgent();toast('Instructions imported. Save changes to keep them.');};if(route==='transcribe'){transcriptFile=null;$('#transcription-file').onchange=e=>{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024){transcriptFile=null;$('#transcription-status').textContent='Choose a WAV file no larger than 5 MiB.';return;}transcriptFile=file;$('#transcription-status').textContent=`${file.name} · ${(file.size/1024/1024).toFixed(2)} MB · not uploaded`;};}if(route==='settings')$('#settings-form').onsubmit=e=>{e.preventDefault();Object.assign(state.workspace,Object.fromEntries(new FormData(e.currentTarget)));save();render();toast('Workspace preferences saved.');};}
+  : resolveProductRoute(location.hash);if(!enforceAccount(path))path=location.hash.slice(1);if(path!==location.hash.slice(1))history.replaceState(null,'','#'+path);const raw=path.split('/');route=raw[0];if(creator.retiredRoutes.includes(route)&&!speechRoutes.includes(route)){route='agent-home';raw[0]='agent-home';history.replaceState(null,'','#agent-home');}mobileNav(false);let content;if(route==='agent'){if(!currentEditor||currentEditor.id!==raw[1]){const found=state.agents.find(a=>a.id===raw[1]);currentEditor=found?structuredClone(found):null;editorTab='identity';}content=agentEditor();}else{const views={home,studio,voices,agents,campaigns,workflows,analytics,monitoring,knowledge,integrations,developers,plans,settings,transcribe,...platform.views,...suite.views,...creator.views,...agentWorkspace.views,...apiWorkspace.views};content=views[route]?views[route]():empty('This page is taking a different path.','Head back to your workspace.',link('Back to overview','agent-home'));}$('#main').innerHTML=content;platform.afterRender(route);$('#page-name').textContent=routes.find(r=>r[0]===location.hash.slice(1))?.[1]||({agent:'Agent editor',settings:'Settings',plans:'Plans',website:'Voice platform',products:'Products',product:'Product',solutions:'Solutions',solution:'Solution',pricing:'LKR pricing',contact:'Contact us',faq:'Common questions',resources:'Common questions',roadmap:'Common questions',status:'Common questions',records:'Solution records',workspace:'Solution workspace'})[route]||'Workspace';document.title=`${$('#page-name').textContent} — ICORENIC`;renderNav();$('#route-announcement').textContent=$('#page-name').textContent+' loaded';suite.afterRender(route);creator.afterRender(route);if(activeAccount)updateCreditDisplay();if(route==='studio')bindStudio();if(route==='analytics'){bindFilter('#call-search',callFilter,'query');[['#call-language','language'],['#call-status','status'],['#call-days','days']].forEach(([s,k])=>$(s)?.addEventListener("change",e=>{callFilter[k]=e.target.value;render();}));}if(route==='agent'&&$('#agent-script-upload'))$('#agent-script-upload').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>50000){toast('Choose a plain text file smaller than 50 KB.');return;}const text=await file.text();if(text.length>12000){toast('Keep agent instructions under 12,000 characters.');return;}$('[name=prompt]',$('#agent-form')).value=text;collectAgent();toast('Instructions imported. Save changes to keep them.');};if(route==='transcribe'){transcriptFile=null;$('#transcription-file').onchange=e=>{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024){transcriptFile=null;$('#transcription-status').textContent='Choose a WAV file no larger than 5 MiB.';return;}transcriptFile=file;$('#transcription-status').textContent=`${file.name} · ${(file.size/1024/1024).toFixed(2)} MB · not uploaded`;};}if(route==='settings')$('#settings-form').onsubmit=e=>{e.preventDefault();Object.assign(state.workspace,Object.fromEntries(new FormData(e.currentTarget)));save();render();toast('Workspace preferences saved.');};}
 const platform=initPlatform({accountScope:key,state,icon,link,heading,modal,closeModal,toast,download,copy,render,config,newAgent:newAgentModal,setPlan:name=>{state.workspace.plan=name;save();},hero:()=>{const html=home(),start=html.indexOf('<section class="call-hero"');return html.slice(start,html.indexOf('</section>',start)+10);}});
 const knowledgePersistence=initKnowledgePersistence({state,save,toast});
 const suite=initSuite({accountScope:key,state,save,render,modal,closeModal,toast,copy,download,knowledgePersistence});
 routes.splice(0,routes.length,...platform.routes,...suite.routes);
-const agentWorkspace=initAgentWorkspace({state,icon,esc,templates,save,toast});
+const agentWorkspace=initAgentWorkspace({state,icon,esc,templates,save,toast,readAnalytics});
 if(activeAccount){
   await Promise.all([
     suite.refreshKeys(),
@@ -1048,12 +1214,18 @@ if(activeAccount){
     })
   ]);
 }
-const apiWorkspace=initApiWorkspace({config,icon,esc,copy,readKeys:suite.readApiKeys});
+const apiWorkspace=initApiWorkspace({config,icon,esc,copy,readKeys:suite.readApiKeys,readAnalytics});
 const creator=initWorkspaceShell({state,icon,esc,save,toast,agentWorkspace,apiWorkspace,startScript:draft=>{studioDraft={id:null,speed:1,pitch:1,style:'natural',format:'mp3',voice:'auto',...draft};audioBlob=null;location.hash='studio';},openScript:id=>{const item=state.scripts.find(s=>s.id===id);if(item){studioDraft={...item};audioBlob=null;location.hash='studio';}}});
 routes.unshift(['agent-home','Agent overview','agent',''],['agent-call','Call agent','phone',''],...creator.routes,...apiWorkspace.routes);
 function loadHistoryOnNavigation() {
-  if (location.hash.slice(1).split('/')[0] === 'analytics' && activeAccount) {
-    void refreshConversationHistory();
+  if (!activeAccount) return;
+
+  const page = resolveProductRoute(location.hash).split('/')[0];
+
+  if (page === 'analytics') {
+    void refreshAnalyticsPage();
+  } else if (isAnalyticsDashboard(page)) {
+    void refreshWorkspaceAnalytics();
   }
 }
 window.addEventListener('hashchange', loadHistoryOnNavigation);
