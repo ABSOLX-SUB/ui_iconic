@@ -1,6 +1,6 @@
 import {platformRequest} from './auth-client.js';
 
-export async function createVoiceSession(agent, signal) {
+export async function createVoiceSession(agent, signal, agentId) {
   if (agent.language !== 'si') {
     throw new Error('Live voice currently supports Sinhala only.');
   }
@@ -23,7 +23,7 @@ export async function createVoiceSession(agent, signal) {
   const result = await platformRequest('/v1/voice-agent/sessions', {
     method: 'POST',
     bearer: browserToken,
-    body: {agent},
+    body: agentId ? {agent, agentId} : {agent},
     signal
   });
 

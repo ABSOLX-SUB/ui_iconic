@@ -173,7 +173,8 @@ export function bindLiveCall({state, sample, icon, esc, toast, save, validateAge
 
       const session = await createVoiceSession(
         payload,
-        run.abort.signal
+        run.abort.signal,
+        isServerAgent(agent) ? agent.id : undefined
       );
 
       if (current !== run || disposed) return;
