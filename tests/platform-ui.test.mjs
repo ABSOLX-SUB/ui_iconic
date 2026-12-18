@@ -19,19 +19,48 @@ test('all four demo agents provide matching scripted and fallback replies',()=>{
  for(const agent of demoAgents){assert.equal(demoReply(agent.id,agent.question).fallback,false);assert.equal(demoReply(agent.id,'unrelated question xyz').fallback,true);}
  assert.equal(demoReply('unknown','hello'),null);
 });
-test('account and policy pages disclose unavailable services, docs identify draft routes',(t)=>{
- const previous=Object.getOwnPropertyDescriptor(globalThis,'location');
- const previousWindow=Object.getOwnPropertyDescriptor(globalThis,'window');
- Object.defineProperty(globalThis,'location',{value:{hash:'#sign-in/creative'},configurable:true});
- Object.defineProperty(globalThis,'window',{value:{ICORENIC_CONFIG:{}},configurable:true});
- t.after(()=>{if(previous)Object.defineProperty(globalThis,'location',previous);else delete globalThis.location;});
- t.after(()=>{if(previousWindow)Object.defineProperty(globalThis,'window',previousWindow);else delete globalThis.window;});
- for(const product of ['creative','agent','api']){
-  globalThis.location.hash=`#sign-in/${product}`;
-  assert.match(auth('sign-in'),/Account access is coming soon/);
-  assert.match(auth('reset-password'),/Account access is coming soon/);
- }
- assert.match(docs(),/audio\/speech/);assert.match(docs(),/pending backend/);assert.doesNotMatch(docs(),/v1\/text-to-speech/);
- for(const route of ['terms','privacy','acceptable-use'])assert.match(legal(route),/Draft for review/);
- assert.ok(publicRoutes.includes('voice-samples'));
+test('Account pages expose sign-in, docs use Platform routes and policies remain drafts', t => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'location');
+  const previousWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+
+  Object.defineProperty(globalThis, 'location', {
+    value: {hash: '#sign-in/agent'},
+    configurable: true
+  });
+
+  Object.defineProperty(globalThis, 'window', {
+    value: {ICORENIC_CONFIG: {}},
+    configurable: true
+  });
+
+  t.after(() => {
+    if (previous) Object.defineProperty(globalThis, 'location', previous);
+    else delete globalThis.location;
+
+    if (previousWindow) Object.defineProperty(globalThis, 'window', previousWindow);
+    else delete globalThis.window;
+  });
+
+  for (const product of ['agent', 'api']) {
+    globalThis.location.hash = '#sign-in/' + product;
+
+    const html = auth('sign-in');
+
+    assert.match(html, /Welcome back/);
+    assert.match(html, /type="email"/);
+    assert.match(html, /type="password"/);
+    assert.doesNotMatch(html, /Account access is coming soon/);
+  }
+
+  const documentation = docs();
+
+  assert.match(documentation, /v1\/text-to-speech/);
+  assert.match(documentation, /v1\/speech-to-text/);
+  assert.doesNotMatch(documentation, /v1\/audio\/speech/);
+
+  for (const route of ['terms', 'privacy', 'acceptable-use']) {
+    assert.match(legal(route), /Draft for review/);
+  }
+
+  assert.ok(publicRoutes.includes('voice-samples'));
 });

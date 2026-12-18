@@ -45,7 +45,35 @@ export function initCreatorWorkspace({state,icon,esc,save,toast,startScript,open
     document.querySelector('.sidebar-bottom').append(productSwitcher);
     const banner=document.createElement('a');banner.className='iv-side-banner';
     const bannerCopy=isApi?['api-playground','BUILD WITH ICORENIC','From idea to API.','Explore speech requests and code examples.','Open request builder','code']:isAgent?['agents','YOUR NEXT CONVERSATION','Give your business a voice.','Start with an agent and shape its instructions.','Explore agents','agent']:['voices','MEET YOUR NEXT VOICE','Voices made to connect.','Sinhala, Tamil & English. Find your shortlist.','Browse the collection','wave'];
-    banner.href='#'+bannerCopy[0];banner.innerHTML='<span class="iv-banner-art" aria-hidden="true">'+icon(bannerCopy[5])+'</span><small>'+bannerCopy[1]+'</small><strong>'+bannerCopy[2]+'</strong><p>'+bannerCopy[3]+'</p><span class="iv-banner-link">'+bannerCopy[4]+' '+icon('arrow')+'</span>';nav.append(banner);
+    banner.href='#'+bannerCopy[0];banner.innerHTML='<span class="iv-banner-art" aria-hidden="true">'+icon(bannerCopy[5])+'</span><small>'+bannerCopy[1]+'</small><strong>'+bannerCopy[2]+'</strong><p>'+bannerCopy[3]+'</p><span class="iv-banner-link">'+bannerCopy[4]+' '+icon('arrow')+'</span>';if(isApi || route==='studio' || route==='transcribe'){
+  const speechNav=document.createElement('div');
+  speechNav.style.cssText='display:grid;gap:6px;padding:12px 8px;';
+
+  const label=document.createElement('small');
+  label.textContent='SPEECH TOOLS';
+  speechNav.append(label);
+
+  for(const [destination,title,symbol] of [
+    ['studio','Text to Speech','wave'],
+    ['transcribe','Speech to Text','mic']
+  ]){
+    const item=document.createElement('a');
+    item.href='#'+destination;
+    item.className='cx-top-link';
+    item.style.cssText='display:flex;align-items:center;gap:8px;padding:8px;';
+    item.innerHTML=icon(symbol)+'<span>'+title+'</span>';
+
+    if(route===destination){
+      item.setAttribute('aria-current','page');
+      item.style.fontWeight='600';
+    }
+
+    speechNav.append(item);
+  }
+
+  nav.append(speechNav);
+}
+nav.append(banner);
     document.querySelector('#page-name').textContent=SHARED_WORKSPACE_PAGES[route]||API_PAGES[route]||AGENT_PAGES[route]||pageNames[route];
     document.title=`${document.querySelector('#page-name').textContent} · icorenic ${productName}`;
     const productLabel=document.createElement('span');productLabel.className='ws-top-product';productLabel.textContent=productName;document.querySelector('#page-name').before(productLabel);

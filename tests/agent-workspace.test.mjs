@@ -2,37 +2,212 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {initAgentWorkspace} from '../Main Web/assets/platform-ui/agent-workspace.js';
 import {escapeHTML} from '../Main Web/core.js';
-const fixture=()=>({agents:[],knowledge:[],calls:[]});
-const create=(state,save=()=>true)=>initAgentWorkspace({state,icon:()=>'<svg></svg>',esc:escapeHTML,templates:[],save,toast:()=>{}});
-test('Agent overview uses real local counts and labels the disconnected call service',()=>{
- const state=fixture();state.knowledge.push({id:'k'});const html=create(state).views['agent-home']();
- assert.match(html,/Not connected/);assert.match(html,/Saved configuration drafts/);assert.match(html,/Knowledge sources<\/span><strong>1/);
+
+const fixture = () => ({
+  agents: [],
+  knowledge: [],
+  calls: []
 });
-test('Agent names are escaped in management cards',()=>{
- const state=fixture();state.agents.push({id:'a',name:'<img src=x onerror=alert(1)>',languages:['si'],knowledge:[]});
- const html=create(state).views.agents();assert.ok(html.includes('&lt;img'));assert.ok(!html.includes('<img src=x'));
+
+const create = (state, options = {}) => initAgentWorkspace({
+  state,
+  icon: () => '<svg></svg>',
+  esc: escapeHTML,
+  templates: [],
+  save: () => true,
+  toast: () => {},
+  ...options
 });
-class Element extends EventTarget{
- constructor(){super();this.value='';this.disabled=false;this.hidden=false;this.innerHTML='';this.textContent='';this.classList={add(){},remove(){}};this.child=null;}
- querySelector(){return this.child;}
- focus(){}
- click(){this.dispatchEvent(new Event('click'));}
+
+test('Agent overview uses Platform analytics instead of local counts', () => {
+  const state = fixture();
+  state.knowledge.push({id: 'local-only'});
+
+  let analytics = {
+    data: null,
+    loading: false,
+    error: ''
+  };
+
+  const workspace = create(state, {
+    readAnalytics: () => analytics
+  });
+
+  const unavailable = workspace.views['agent-home']();
+
+  assert.match(unavailable, /Knowledge sources<\/span><strong>Unavailable/);
+  assert.match(unavailable, /Telephone calling<\/span><strong>Not connected/);
+  assert.match(unavailable, /Browser voice available/);
+
+  analytics = {
+    loading: false,
+    error: '',
+    data: {
+      resources: {
+        savedAgents: 3,
+        knowledgeSources: 7
+      },
+      conversations: {
+        total: 12,
+        completed: 10
+      },
+      dailyConversations: [{total: 4}, {total: 2}]
+    }
+  };
+
+  const html = workspace.views['agent-home']();
+
+  assert.match(html, /Agents<\/span><strong>3/);
+  assert.match(html, /Knowledge sources<\/span><strong>7/);
+  assert.match(html, /Conversations<\/span><strong>12/);
+  assert.match(html, /6 conversations in the last 30/);
+  assert.match(html, /10 completed sessions/);
+});
+
+test('Agent names are escaped in management cards', () => {
+  const state = fixture();
+
+  state.agents.push({
+    id: 'a',
+    name: '<img src=x onerror=alert(1)>',
+    languages: ['si'],
+    knowledge: []
+  });
+
+  const html = create(state).views.agents();
+
+  assert.ok(html.includes('&lt;img'));
+  assert.ok(!html.includes('<img src=x'));
+});
+
+class Element extends EventTarget {
+  constructor() {
+    super();
+    this.value = '';
+    this.disabled = false;
+    this.hidden = false;
+    this.innerHTML = '';
+    this.textContent = '';
+    this.classList = {
+      add() {},
+      remove() {}
+    };
+  }
+
+  click() {
+    this.dispatchEvent(new Event('click'));
+  }
 }
-test('Call preview starts explicitly, saves once per snapshot, ends, and cleans up',()=>{
- const original=globalThis.document;const elements=new Map();const $=key=>{if(!elements.has(key))elements.set(key,new Element());return elements.get(key);};
- globalThis.document={querySelector:$};$('#ag-select').value='sample';$('#ag-message-form').child=new Element();
- const state=fixture();let writes=0;const clean=create(state,()=>{writes++;return true;}).bind('agent-call');
- try{
-  assert.equal(state.calls.length,0);$('#ag-start').click();assert.equal($('#ag-select').disabled,true);assert.match($('#ag-transcript').innerHTML,/ආයුබෝවන්/);
-  $('#ag-save').click();assert.equal(writes,0);
-  $('#ag-message').value='I would like to book an appointment.';$('#ag-message-form').dispatchEvent(new Event('submit',{cancelable:true}));
-  assert.equal($('#ag-save').disabled,false);assert.match($('#ag-transcript').innerHTML,/prepared example reply/);
-  $('#ag-save').click();$('#ag-save').click();assert.equal(writes,1);assert.equal(state.calls.length,1);assert.equal(state.calls[0].source,'Scripted test');assert.equal(state.calls[0].messages.length,3);assert.equal(state.calls[0].switches,1);
-  $('#ag-end').click();assert.equal($('#ag-select').disabled,false);assert.equal($('#ag-message').disabled,true);assert.equal($('#ag-call-state').textContent,'Preview ended');
-  clean();$('#ag-start').click();assert.equal($('#ag-call-state').textContent,'Preview ended');
- }finally{clean();globalThis.document=original;}
+
+function setupCall(t) {
+  const previousDocument = globalThis.document;
+  const previousLocation = globalThis.location;
+
+  const elements = new Map();
+
+  const $ = key => {
+    if (!elements.has(key)) {
+      elements.set(key, new Element());
+    }
+
+    return elements.get(key);
+  };
+
+  globalThis.document = {querySelector: $};
+  globalThis.location = {
+    hash: '#agent-call',
+    origin: 'http://localhost:5173'
+  };
+
+  t.after(() => {
+    if (previousDocument === undefined) {
+      delete globalThis.document;
+    } else {
+      globalThis.document = previousDocument;
+    }
+
+    if (previousLocation === undefined) {
+      delete globalThis.location;
+    } else {
+      globalThis.location = previousLocation;
+    }
+  });
+
+  const state = fixture();
+  const messages = [];
+  let writes = 0;
+
+  state.agents.push({
+    id: 'local-draft',
+    name: 'Unsaved agent',
+    primary: 'si',
+    languages: ['si'],
+    knowledge: []
+  });
+
+  $('#ag-select').value = 'local-draft';
+  $('#ag-save').disabled = true;
+
+  const workspace = create(state, {
+    toast: message => messages.push(message),
+    save: () => {
+      writes++;
+      return true;
+    }
+  });
+
+  const cleanup = workspace.bind('agent-call');
+  t.after(cleanup);
+
+  return {
+    $,
+    state,
+    messages,
+    workspace,
+    cleanup,
+    writes: () => writes
+  };
+}
+
+test('Live call requires a saved agent and removes handlers on cleanup', async t => {
+  const call = setupCall(t);
+  const {$, state, messages, cleanup} = call;
+
+  assert.equal($('#ag-message-form').hidden, true);
+
+  $('#ag-start').click();
+
+  await Promise.resolve();
+
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /Save this agent to Platform/);
+  assert.equal($('#ag-select').disabled, false);
+  assert.equal(state.calls.length, 0);
+  assert.equal(call.writes(), 0);
+
+  cleanup();
+
+  $('#ag-start').click();
+
+  assert.equal(messages.length, 1);
 });
-test('Failed transcript persistence does not leave a phantom saved record',()=>{
- const original=globalThis.document;const elements=new Map();const $=key=>{if(!elements.has(key))elements.set(key,new Element());return elements.get(key);};globalThis.document={querySelector:$};$('#ag-select').value='sample';$('#ag-message-form').child=new Element();const state=fixture();const clean=create(state,()=>false).bind('agent-call');
- try{$('#ag-start').click();$('#ag-message').value='Hello there';$('#ag-message-form').dispatchEvent(new Event('submit',{cancelable:true}));$('#ag-save').click();assert.equal(state.calls.length,0);assert.equal($('#ag-save').disabled,false);}finally{clean();globalThis.document=original;}
+
+test('Conversation history cannot be opened or fabricated before a completed session', t => {
+  const call = setupCall(t);
+  const {$, state, workspace} = call;
+
+  const html = workspace.views['agent-call']();
+
+  assert.match(html, /Start voice conversation/);
+  assert.match(html, /View conversation/);
+  assert.match(html, /id="ag-save" disabled/);
+  assert.match(html, /Live conversation transcript/);
+
+  $('#ag-save').click();
+  $('#ag-end').click();
+
+  assert.equal(globalThis.location.hash, '#agent-call');
+  assert.equal(state.calls.length, 0);
+  assert.equal(call.writes(), 0);
+  assert.equal($('#ag-save').disabled, true);
 });

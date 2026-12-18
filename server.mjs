@@ -1,6 +1,4 @@
-import {DataStore} from './server/client-data.mjs';
-import {createDataRouter} from './server/data-router.mjs';
-import {voiceProxy} from './server/voice-proxy.mjs';
+import {platformProxy} from './server/platform-proxy.mjs';
 import {SITE_FILES} from './server/site-files.mjs';
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -9,13 +7,29 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 try { process.loadEnvFile(path.join(root,'.env')); } catch(error) { if(error.code!=='ENOENT')throw error; }
 const port = Number(process.env.PORT || 5173);
-const dataStore=new DataStore(process.env.ICORENIC_DATA_DB || path.join(root,'server','private','client-data.sqlite'));
-const dataRouter=createDataRouter(dataStore);
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
 http.createServer(async (req, res) => {
   try {
-    if(voiceProxy(req,res))return;
-    if(await dataRouter(req,res))return;
+    if(platformProxy(req,res))return;
+
+    // All other API routes are disabled until migrated to Platform.
+    const apiPath = new URL(req.url, 'http://localhost').pathname;
+
+    if(apiPath === '/api' || apiPath.startsWith('/api/')){
+      res.writeHead(404, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store'
+      });
+
+      res.end(JSON.stringify({
+        error: {
+          code: 'ENDPOINT_NOT_AVAILABLE',
+          message: 'This endpoint is not available in the Platform integration.'
+        }
+      }));
+
+      return;
+    }
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     // Main Web is the site root. The two dashboards keep their own addresses.
     const [first, ...rest] = pathname.split('/').filter(Boolean);

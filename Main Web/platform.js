@@ -15,7 +15,7 @@ import {PRODUCTS,SOLUTIONS,MODULES,GROUPS} from './platform-data.js';
 import {validateDraft,normalizePhone,validateNIC,maskIdentifier,screenContacts,summarizeSolution,TTS_PLANS,API_RATE,estimateSpeechCost} from './platform-core.js';
 export function initPlatform(ctx){
  const {icon,link,heading,modal,closeModal,toast,download}=ctx;
- const $=s=>document.querySelector(s),key='icorenic.platform.v1';
+ const $=s=>document.querySelector(s),key='icorenic.platform.v1'+'.'+(ctx.accountScope||'guest');
  let data={records:{},contact:{},usage:{},audit:[]};try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved?.records)data={...data,...saved};}catch{}
  let currency='LKR',activeTabs={},filter='',lastKind='';
  const records=k=>data.records[k]||[];
