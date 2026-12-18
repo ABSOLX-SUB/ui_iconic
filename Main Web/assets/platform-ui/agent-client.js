@@ -125,3 +125,26 @@ export async function deleteAgent(id, signal) {
 
   return true;
 }
+// The agent's own AI provider ("brain"). The API key is sent once and is
+// never returned by Platform; only its last 4 characters come back.
+export async function getAgentLlm(id, signal) {
+  return platformRequest(`${agentPath(id)}/llm`, { signal });
+}
+
+export async function saveAgentLlm(id, { provider, model, apiKey }, signal) {
+  const body = { provider, model: String(model || '').trim() };
+  const key = String(apiKey || '').trim();
+  if (key) body.apiKey = key;
+  return platformRequest(`${agentPath(id)}/llm`, {
+    method: 'PUT',
+    body,
+    signal
+  });
+}
+
+export async function deleteAgentLlm(id, signal) {
+  return platformRequest(`${agentPath(id)}/llm`, {
+    method: 'DELETE',
+    signal
+  });
+}
