@@ -7,6 +7,15 @@ import {
   signOutClient
 } from '/assets/platform-ui/client-dashboard-client.js';
 
+import {summaryMessage} from '/assets/platform-ui/conversation-client.js';
+import {getBranding} from '/assets/platform-ui/workspace-admin-client.js';
+import {isBusyEditing} from '/assets/platform-ui/dashboard-kit.js';
+import {
+  teamView,
+  brandingView,
+  supportView
+} from '/assets/platform-ui/client-workspace-views.js';
+
 const root = document.querySelector('#app');
 
 const sections = [
@@ -17,11 +26,15 @@ const sections = [
   ['reports', 'Reports & insights'],
   ['credits', 'Credits & usage'],
   ['api-logs', 'API request logs'],
+  ['team', 'Team'],
+  ['branding', 'Company branding'],
+  ['support', 'Support'],
   ['settings', 'Workspace settings'],
   ['unavailable', 'Other services']
 ];
 
 let snapshot = null;
+let branding = null;
 let generation = 0;
 let controller = null;
 let busy = false;
@@ -225,6 +238,21 @@ function conversationDetails(item) {
         element('p', `Duration: ${duration(result.durationSeconds)}`),
         element('p', `Recorded LLM tokens: ${format(result.llmTokensUsed)}`)
       );
+
+      parent.append(
+        element('h3', 'Call summary'),
+        element('p', result.summary ?? summaryMessage(result.analysisStatus))
+      );
+
+      if (result.outcome) {
+        parent.append(element('p', `Outcome: ${result.outcome.replaceAll('_', ' ')}`));
+      }
+
+      if (result.followUpActions.length) {
+        const list = element('ul');
+        for (const action of result.followUpActions) list.append(element('li', action));
+        parent.append(element('p', 'Next steps:'), list);
+      }
 
       if (!result.transcript.length) {
         parent.append(element('p', 'No transcript recorded.'));
@@ -434,13 +462,11 @@ function unavailable(parent) {
   const list = element('ul');
 
   for (const name of [
-    'Company branding and department management',
-    'Team invitations and member administration',
+    'Department management',
     'CRM / ERP integrations',
     'Campaign execution',
     'Bookings, orders and follow-ups',
     'Customer outcomes and enquiries',
-    'Support ticket management',
     'Phone numbers, IVR and licensing',
     'Workspace assistant and notifications'
   ]) {
@@ -450,7 +476,40 @@ function unavailable(parent) {
   section.append(list);
 }
 
+const workspaceContext = () => ({
+  account: snapshot.account,
+  signal: controller.signal,
+  onBranding: value => {
+    branding = value;
+    showBranding();
+  }
+});
+
+// Company name, logo and colour from the workspace settings.
+function showBranding() {
+  const title = document.querySelector('.pc-sidebar h2');
+  if (!title || !branding) return;
+
+  const name = branding.displayName || 'icorenic';
+
+  if (branding.logoUrl) {
+    const logo = element('img', undefined, 'dk-brand-logo');
+    logo.src = branding.logoUrl;
+    logo.alt = name;
+    logo.referrerPolicy = 'no-referrer';
+    logo.addEventListener('error', () => { title.textContent = name; });
+    title.replaceChildren(logo);
+  } else {
+    title.textContent = name;
+  }
+
+  title.style.borderBottom = `3px solid ${branding.primaryColor}`;
+}
+
 const renderers = {
+  team: parent => teamView(parent, workspaceContext()),
+  branding: parent => brandingView(parent, workspaceContext()),
+  support: parent => supportView(parent, workspaceContext()),
   overview,
   calls: conversations,
   agents,
@@ -510,6 +569,7 @@ function render() {
 
   layout.append(sidebar, main);
   root.replaceChildren(layout);
+  showBranding();
 }
 
 function showLogin(message = '') {
@@ -575,6 +635,7 @@ function invalidate() {
   controller?.abort();
   controller = null;
   snapshot = null;
+  branding = null;
   clearDetails();
 }
 
@@ -595,6 +656,13 @@ async function refresh() {
 
     snapshot = data;
     render();
+
+    // Branding is decoration, so the workspace still opens without it.
+    getBranding(controller.signal).then(value => {
+      if (active !== generation) return;
+      branding = value;
+      showBranding();
+    }).catch(() => {});
 
   } catch (error) {
     if (active !== generation) return;
@@ -653,7 +721,7 @@ window.addEventListener('pageshow', event => {
 });
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && snapshot) {
+  if (document.visibilityState === 'visible' && snapshot && !isBusyEditing()) {
     void refresh();
   }
 });

@@ -113,9 +113,36 @@ export async function getConversation(sessionId, signal) {
     };
   });
 
+  // A summary is shown only after Platform has finished writing it.
+  const ready = response.analysisStatus === 'completed';
+
   return {
     ...base,
     llmTokensUsed: response.llmTokensUsed,
-    transcript
+    transcript,
+    analysisStatus: typeof response.analysisStatus === 'string'
+      ? response.analysisStatus
+      : null,
+    summary: ready && typeof response.summary === 'string'
+      ? response.summary
+      : null,
+    outcome: ready && typeof response.outcome === 'string'
+      ? response.outcome
+      : null,
+    followUpActions: ready && Array.isArray(response.followUpActions)
+      ? response.followUpActions
+        .filter(item => typeof item?.reason === 'string')
+        .map(item => `${item.type === 'lead' ? 'Lead' : 'Ticket'}: ${item.reason}`)
+      : []
   };
+}
+
+export function summaryMessage(status) {
+  if (status === 'pending' || status === 'processing') {
+    return 'The summary is being written. Open this call again in a moment.';
+  }
+
+  return status === 'failed'
+    ? 'The summary could not be written for this call.'
+    : 'No summary is available for this call.';
 }

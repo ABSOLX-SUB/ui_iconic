@@ -117,7 +117,10 @@ const client = {
       authenticate('/v1/auth/sign-up', {
         name: options?.data?.full_name || '',
         email,
-        password
+        password,
+        ...(options?.data?.invitation_token
+          ? {invitationToken: options.data.invitation_token}
+          : {})
       }),
 
     signInWithPassword: ({email, password}) =>

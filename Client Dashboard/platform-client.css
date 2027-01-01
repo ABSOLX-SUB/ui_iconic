@@ -117,9 +117,8 @@
 }
 
 .pc-metric strong {
-  font-size: 30px;
+  font-size: clamp(18px, 1.7vw, 26px);
   font-weight: 650;
-  overflow-wrap: anywhere;
 }
 
 .pc-table-wrap {

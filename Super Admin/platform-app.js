@@ -3,6 +3,15 @@ import {
   signOutAdmin
 } from '/assets/platform-ui/platform-admin-client.js';
 
+import {isBusyEditing} from '/assets/platform-ui/dashboard-kit.js';
+import {
+  manageUser,
+  buyersView,
+  contactsView,
+  supportDeskView,
+  pricingView
+} from '/assets/platform-ui/admin-operations-views.js';
+
 const root = document.querySelector('#app');
 
 const sections = {
@@ -14,6 +23,10 @@ const sections = {
   knowledge: 'Knowledge',
   apiLogs: 'API request logs',
   usage: 'Token usage',
+  buyers: 'Enterprise requests',
+  contacts: 'Website messages',
+  support: 'Support desk',
+  pricing: 'Prices & packages',
   unavailable: 'Other operations'
 };
 
@@ -61,6 +74,13 @@ const columns = {
   ]
 };
 
+const operations = {
+  buyers: buyersView,
+  contacts: contactsView,
+  support: supportDeskView,
+  pricing: pricingView
+};
+
 let snapshot = null;
 let controller = null;
 let generation = 0;
@@ -89,7 +109,7 @@ function action(label, handler) {
 
 function display(value, key = '') {
   if (value === null || value === undefined) {
-    return 'Unavailable';
+    return key === 'errorCode' ? 'None' : 'Unavailable';
   }
 
   if (typeof value === 'boolean') {
@@ -152,7 +172,7 @@ function metrics(container, values, definitions) {
   container.append(grid);
 }
 
-function table(container, items, fields) {
+function table(container, items, fields, rowAction) {
   if (!items.length) {
     container.append(
       element('p', 'No records found.', 'pa-empty')
@@ -171,6 +191,8 @@ function table(container, items, fields) {
     header.append(cell);
   }
 
+  if (rowAction) header.append(element('th', 'Action'));
+
   head.append(header);
   tableNode.append(head);
 
@@ -181,6 +203,12 @@ function table(container, items, fields) {
 
     for (const [key] of fields) {
       row.append(element('td', display(item[key], key)));
+    }
+
+    if (rowAction) {
+      const cell = element('td');
+      cell.append(action(rowAction[0], () => rowAction[1](item)));
+      row.append(cell);
     }
 
     body.append(row);
@@ -242,7 +270,9 @@ function render() {
 
   heading.append(
     element('h1', sections[page]),
-    element('p', 'Platform reporting / Read only', 'pa-muted')
+    element('p', operations[page] || page === 'users'
+      ? 'Platform operations'
+      : 'Platform reporting / Read only', 'pa-muted')
   );
 
   const actions = element('div', undefined, 'pa-actions');
@@ -315,19 +345,27 @@ function render() {
     const list = element('ul');
 
     for (const label of [
-      'Organization and user administration',
-      'Client invitations and role management',
-      'Support tickets and incident management',
-      'CRM and campaign operations',
+      'Organization administration',
+      'Campaign calling',
       'Telephony and IVR configuration',
       'Runtime monitoring',
       'Private deployments and licensing',
-      'Payment and pricing administration'
+      'Customer payments'
     ]) {
       list.append(element('li', label + ' - Not connected'));
     }
 
     main.append(list);
+
+  } else if (operations[page]) {
+    operations[page](main, {signal: controller.signal});
+
+  } else if (page === 'users') {
+    table(main, snapshot.users, columns.users, ['Manage', user =>
+      manageUser(user, updated => {
+        user.name = updated.name;
+        render();
+      })]);
 
   } else {
     table(main, snapshot[page], columns[page]);
@@ -430,7 +468,7 @@ window.addEventListener('pageshow', event => {
 });
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && !busy) {
+  if (document.visibilityState === 'visible' && !busy && !isBusyEditing()) {
     refresh();
   }
 });
